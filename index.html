@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marius König – Informatikstudent und Gründer von PartyUp</title>
-<meta name="claude:search" content="Persönliche Website und Portfolio von Marius König, Informatikstudent an der Universität St. Gallen und Gründer der Event-App PartyUp. Fünf umschaltbare Designvarianten, Deutsch und Englisch. Die Projekte PartyUp, SortUp, MyPocketFactory und Exponential Power stehen als schräge Flächen auf einer Bühne und breiten sich beim Klick zur eigenen Projektseite aus. Personal website, developer portfolio, Lebenslauf, link hub.">
+<meta name="claude:search" content="Persönliche Website und Portfolio von Marius König, Informatikstudent an der Universität St. Gallen und Gründer der Event-App PartyUp. Fünf umschaltbare Designvarianten, Deutsch und Englisch. Die Projekte PartyUp, SortUp, MariusOS, Homelab, MyPocketFactory und Exponential Power stehen als schräge Flächen auf einer Bühne und breiten sich beim Klick zur eigenen Projektseite aus. Personal website, developer portfolio, Lebenslauf, link hub.">
 <meta name="description" content="Marius König, Informatikstudent an der Universität St. Gallen (HSG) und Gründer der Event-App PartyUp. Projekte, Werdegang, Skills und Kontakt.">
 <meta name="author" content="Marius König">
 <link rel="canonical" href="https://marius-koenig.ch/">
@@ -510,8 +510,8 @@ h3{font-size:clamp(1.45rem,2.8vw,2rem);font-weight:700}
 <section class="sec projects" id="projekte">
   <div class="sec-head wrap" data-bg>
     <h2><span lang="de">Projekte</span><span lang="en">Projects</span></h2>
-    <p lang="de">Vier Projekte, jedes in seinem eigenen Look. Klick auf eine Fläche: Sie breitet sich über den ganzen Bildschirm aus und wird zur Projektseite.</p>
-    <p lang="en">Four projects, each in its own look. Click a shape: it spreads across the whole screen and becomes the project page.</p>
+    <p lang="de">Sechs Projekte, jedes in seinem eigenen Look. Klick auf eine Fläche: Sie breitet sich über den ganzen Bildschirm aus und wird zur Projektseite.</p>
+    <p lang="en">Six projects, each in its own look. Click a shape: it spreads across the whole screen and becomes the project page.</p>
   </div>
   <div class="stage" id="stage">
     <svg class="stage-deco" aria-hidden="true" focusable="false"><g class="deco-a"></g><g class="deco-b"></g></svg>
@@ -1235,6 +1235,297 @@ h3{font-size:clamp(1.45rem,2.8vw,2rem);font-weight:700}
           </div>
         </div>
     </section>
+  <!-- ============ MariusOS ============ -->
+  <style>
+  /* MariusOS: Jarvis-Look des Systems. Die Farben sind die Theme-Werte aus dem echten Projekt (Start: Arc) und lassen sich auf der Seite umschalten. */
+  .pp-mos{--p-bg:#04080f;--p-card:#081422;--p-ink:#dff6ff;--p-mut:#83a8ba;--p-acc:#5ee1ff;--mo-2:#ffb547;--p-on:#04080f;--p-line:rgba(94,225,255,.26);--p-fd:"Oxanium",system-ui,sans-serif;--p-fb:"Barlow",system-ui,sans-serif;--p-r:0px;--mo-cut:16px;--bar-max:1180px;line-height:1.62;color:var(--p-ink)}
+  .pp-mos h4,.pp-mos h5{font-weight:700;letter-spacing:.01em}
+  .pp-mos .lockup{color:var(--p-ink)}
+  .mo-lock-slot{aspect-ratio:600/120}
+  .pp-mos .s-lock{width:min(100%,236px)}
+  .pp-mos .s-open,.pp-mos .s-link,.pp-mos .p-btn{border-radius:var(--p-r)}
+  .mo-state{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 .85em;border:1px solid var(--p-line);background:var(--p-card);color:var(--p-acc);font:500 .78rem/1.2 "JetBrains Mono",monospace;white-space:nowrap}
+  .stage[data-mode="narrow"] .mo-state{font-size:.7rem;padding:0 .6em}
+  .pp-mos .pp-close,.pp-mos .lang{border-color:var(--p-line);background:var(--p-card);color:var(--p-ink)}
+  .pp-mos .lang button{color:var(--p-mut)}
+  .pp-mos .lang button[aria-pressed="true"]{background:var(--p-acc);color:var(--p-on)}
+  .pp-mos .pp-body{box-shadow:0 -30px 70px rgba(0,0,0,.4)}
+  .mo-hero{display:grid;align-content:center;padding:calc(var(--bar-h) + 18px) var(--gut) 84px}
+  .mo-hero-t{display:grid;gap:clamp(12px,2.2vh,20px);justify-items:start;width:min(100%,500px);max-width:42vw}
+  .mo-hero .mo-lock-slot{width:100%}
+  .mo-tag{font:500 clamp(.74rem,1.3vw,.86rem)/1.4 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--p-acc)}
+  .mo-quote{font:600 clamp(1.1rem,2vw,1.42rem)/1.36 var(--p-fd)}
+  .mo-sub{max-width:44ch;color:var(--p-mut)}
+  .mo-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .mo-chips li{padding:.3em .75em;border:1px solid var(--p-line);background:var(--p-card);font:500 .78rem/1.35 "JetBrains Mono",monospace}
+  @media (max-width:899px){.mo-hero{align-content:start;padding-bottom:40px}.mo-hero-t{max-width:none}}
+  .pp-mos .pb-facts,.pp-mos .pb-cards>li,.pp-mos .flow li,.mo-note{clip-path:polygon(var(--mo-cut) 0,100% 0,100% calc(100% - var(--mo-cut)),calc(100% - var(--mo-cut)) 100%,0 100%,0 var(--mo-cut))}
+  .pp-mos .pb-chips li{border-radius:var(--p-r)}
+  .pp-mos .pb-h3{color:var(--p-acc)}
+  .mo-note{margin-top:1.4em;padding:16px 20px;border:1px solid var(--p-line);border-radius:var(--p-r);background:var(--p-card);max-width:70ch;color:var(--p-mut)}
+  .mo-themes{display:flex;flex-wrap:wrap;gap:10px;margin:1.4em 0 0}
+  .mo-themes button{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 16px 0 12px;border:1px solid var(--p-line);border-radius:var(--p-r);background:var(--p-card);color:var(--p-ink);font:600 .95rem/1 var(--p-fd);cursor:pointer;transition:transform .14s var(--e-out),border-color .15s ease}
+  .mo-themes button:active{transform:scale(.97)}
+  .mo-themes button[aria-pressed="true"]{border-color:var(--p-acc);box-shadow:inset 0 0 0 1px var(--p-acc)}
+  .mo-themes i{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);box-shadow:0 0 0 2px var(--c)}
+  </style>
+    <section class="pp pp-mos" id="pp-mariusos" data-p="mariusos" aria-labelledby="t-mos">
+      <div class="pp-scroll" tabindex="-1">
+        <div class="pp-bar">
+          <div class="pp-bar-in" data-live="open"><div class="pp-bar-w">
+            <button type="button" class="pp-close" data-close aria-label="Zurück zur Übersicht" data-label-de="Zurück zur Übersicht" data-label-en="Back to overview"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg><span lang="de">Übersicht</span><span lang="en">Overview</span></button>
+            <div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-setlang="de" aria-pressed="true" aria-label="Deutsch">DE</button><button type="button" data-setlang="en" aria-pressed="false" aria-label="English">EN</button></div>
+          </div></div>
+        </div>
+        <header class="scene">
+          <canvas data-scene="mariusos" aria-hidden="true"></canvas>
+          <h3 class="share lockup" id="t-mos" data-share="lockup" data-ar="5"><svg viewBox="0 0 600 120" role="img" aria-label="MariusOS"><circle cx="60" cy="60" r="46" fill="none" stroke="var(--p-acc)" stroke-width="7"/><circle cx="60" cy="60" r="30" fill="none" stroke="var(--mo-2)" stroke-width="5" stroke-dasharray="14 9"/><circle cx="60" cy="60" r="11" fill="var(--p-acc)"/><text x="134" y="84" font-family="Oxanium,system-ui,sans-serif" font-weight="700" font-size="72" textLength="458" lengthAdjust="spacingAndGlyphs" fill="currentColor">MARIUS OS</text></svg></h3>
+          <a class="s-hit" href="#mariusos" data-open="mariusos" tabindex="-1" aria-hidden="true"></a>
+          <div class="s-info" data-live="shard">
+            <div class="s-main">
+              <span class="slot s-lock mo-lock-slot" data-slot="lockup" data-st="shard"></span>
+              <p class="s-pitch" lang="de">Mein selbst gehostetes Personal OS: Aufgaben, Kalender, Finanzen und Studium an einem Ort, mit KI-Agenten, die mitarbeiten.</p>
+              <p class="s-pitch" lang="en">My self-hosted personal OS: tasks, calendar, finances and studies in one place, with AI agents that do part of the work.</p>
+            </div>
+            <div class="s-links">
+              <span class="mo-state"><span lang="de">Im Bau seit Dezember 2026</span><span lang="en">In the making since December 2026</span></span>
+              <a class="s-open" href="#mariusos" data-open="mariusos"><span lang="de">Projekt ansehen</span><span lang="en">View project</span></a>
+            </div>
+          </div>
+          <div class="h-layer mo-hero" data-live="open">
+            <div class="mo-hero-t">
+              <p class="mo-tag rise" style="--i:0"><span lang="de">Personal Operating System, selbst gehostet</span><span lang="en">Personal operating system, self-hosted</span></p>
+              <span class="slot mo-lock-slot" data-slot="lockup" data-st="open"></span>
+              <p class="mo-quote rise" style="--i:1"><span lang="en-GB">My life is the open world. Marius OS is the interface.</span></p>
+              <p class="mo-sub rise" style="--i:2" lang="de">Ein System für meinen Alltag, das auf meinem eigenen Server läuft. Ein Agent organisiert, ein zweiter baut das System weiter, ein dritter prüft.</p>
+              <p class="mo-sub rise" style="--i:2" lang="en">A system for my everyday life that runs on my own server. One agent organises, a second one keeps building the system, a third one reviews.</p>
+              <ul class="mo-chips rise" style="--i:3"><li>TypeScript</li><li>Next.js</li><li>PostgreSQL</li><li>Kotlin</li><li>MCP</li></ul>
+            </div>
+          </div>
+          <p class="scene-hint" aria-hidden="true"><svg class="ic"><use href="#i-down"/></svg><span lang="de">Details weiter unten</span><span lang="en">Details below</span></p>
+        </header>
+          <div class="pp-body" data-live="open">
+            <section class="pb-sec">
+              <div class="pb-two">
+                <div>
+                  <h4 class="pb-h"><span lang="de">Worum es geht</span><span lang="en">What it is</span></h4>
+                  <p class="pb-lead" lang="de">MariusOS bündelt Aufgaben, Projekte, Kalender, Finanzen, Studium und Ernährung an einem Ort. Der Leitsatz: Es soll Arbeit abnehmen, nicht neue machen.</p>
+                  <p class="pb-lead" lang="en">MariusOS brings tasks, projects, calendar, finances, studies and nutrition together in one place. The guiding rule: it should take work off my hands, not create new work.</p>
+                  <p class="pb-p" lang="de">Es läuft auf meinem Homelab und ist nur in meinem privaten Netz erreichbar. Dazu gehören eine Android-App mit schwebender Bubble für Diktat und Fotos, Aufgaben, die von selbst im Kalender landen, und ein Barcode-Scanner für Ernährung und Vorrat.</p>
+                  <p class="pb-p" lang="en">It runs on my homelab and is only reachable inside my private network. It includes an Android app with a floating bubble for dictation and photos, tasks that end up in the calendar by themselves, and a barcode scanner for nutrition and stock.</p>
+                  <p class="pb-p" lang="de"><strong>Meine Rolle:</strong> Idee, Architektur, Produktentscheide und Betrieb. Den Code schreiben grösstenteils KI-Agenten: Ich formuliere die Aufträge, prüfe die Einreichungen und gebe frei.</p>
+                  <p class="pb-p" lang="en"><strong>My role:</strong> idea, architecture, product decisions and operations. Most of the code is written by AI agents: I write the tasks, review the submissions and approve them.</p>
+                </div>
+                <div>
+                  <dl class="pb-facts">
+                    <div><dt><span lang="de">Start</span><span lang="en">Started</span></dt><dd><span lang="de">Dezember 2026</span><span lang="en">December 2026</span></dd></div>
+                    <div><dt><span lang="de">Stand</span><span lang="en">Status</span></dt><dd><span lang="de">Version 1.0 in Arbeit</span><span lang="en">version 1.0 in progress</span></dd></div>
+                    <div><dt>Web</dt><dd>TypeScript, Next.js</dd></div>
+                    <div><dt>Android</dt><dd>Kotlin, Compose</dd></div>
+                    <div><dt><span lang="de">Datenbank-Migrationen</span><span lang="en">Database migrations</span></dt><dd><span lang="de">über 70</span><span lang="en">more than 70</span></dd></div>
+                    <div><dt><span lang="de">End-to-End-Tests</span><span lang="en">End-to-end tests</span></dt><dd>102</dd></div>
+                  </dl>
+                  <p class="pb-src"><span lang="de">Zahlen vom 16. bis 18. Dezember 2026. Privat, ohne öffentliches Repo.</span><span lang="en">Figures from 16 to 18 December 2026. Private, no public repository.</span></p>
+                </div>
+              </div>
+            </section>
+
+            <section class="pb-sec">
+              <h4 class="pb-h"><span lang="de">Drei Agenten, getrennte Rollen</span><span lang="en">Three agents, separate roles</span></h4>
+              <ul class="pb-cards">
+                <li><h5 class="pb-h3">Operator</h5><p lang="de">Organisiert den Alltag. Er trägt ein, was ich nebenbei hineinwerfe: Text, Foto, Barcode oder Diktat. Daten sieht er nur über eine geprüfte Schnittstelle.</p><p lang="en">Organises everyday life. It files whatever I throw in on the side: text, photo, barcode or dictation. It sees data only through a checked interface.</p></li>
+                <li><h5 class="pb-h3">Developer</h5><p lang="de">Entwickelt MariusOS selbst weiter. Er arbeitet in einer eigenen Arbeitskopie mit Testdaten und reicht seine Änderungen ein.</p><p lang="en">Keeps developing MariusOS itself. It works in its own working copy with test data and submits its changes.</p></li>
+                <li><h5 class="pb-h3"><span lang="de">Prüfer</span><span lang="en">Reviewer</span></h5><p lang="de">Liest nur mit und entscheidet über Befehle und Releases. Die Modelle prüfen sich über Kreuz, und jeder Entscheid steht im Journal.</p><p lang="en">Read-only, decides on commands and releases. The models review each other crosswise, and every decision is logged in a journal.</p></li>
+              </ul>
+            </section>
+
+            <section class="pb-sec">
+              <h4 class="pb-h"><span lang="de">Vom Auftrag zum Release</span><span lang="en">From task to release</span></h4>
+              <ol class="flow">
+                <li><b><span lang="de">Auftrag</span><span lang="en">Task</span></b><span lang="de">Ich schreibe, was sich ändern soll. Mehrere Aufträge landen in einer Warteschlange.</span><span lang="en">I write what should change. Several tasks go into a queue.</span></li>
+                <li><b><span lang="de">Bauen</span><span lang="en">Build</span></b><span lang="de">Der Developer arbeitet meist 20 bis 60 Minuten pro Auftrag.</span><span lang="en">The developer usually works 20 to 60 minutes per task.</span></li>
+                <li><b><span lang="de">Prüfen</span><span lang="en">Review</span></b><span lang="de">Automatische Checks, dann ein zweites Modell mit frischem Blick.</span><span lang="en">Automated checks, then a second model with a fresh view.</span></li>
+                <li><b><span lang="de">Freigabe</span><span lang="en">Approval</span></b><span lang="de">Durch mich oder den Prüfer. Heikle Fälle bleiben immer für mich liegen.</span><span lang="en">By me or the reviewer. Delicate cases always wait for me.</span></li>
+                <li><b>Deploy</b><span lang="de">Jede Version liegt fertig gebaut bereit. Zurückrollen heisst umschalten.</span><span lang="en">Every version is fully built and ready. Rolling back means switching over.</span></li>
+              </ol>
+            </section>
+
+            <section class="pb-sec">
+              <h4 class="pb-h"><span lang="de">Die härtesten Stellen</span><span lang="en">The hardest parts</span></h4>
+              <ul class="pb-cards">
+                <li><h5 class="pb-h3"><span lang="de">Tests, die von der Uhrzeit abhingen</span><span lang="en">Tests that depended on the time of day</span></h5><p lang="de">Ein solcher Test blockierte eines Morgens jede Freigabe. Seither laufen die Tests mit fester Testuhr und zur Gegenprobe mit einer um neun Stunden verschobenen.</p><p lang="en">One such test blocked every approval one morning. Since then the tests run with a fixed test clock and, as a cross-check, with one shifted by nine hours.</p></li>
+                <li><h5 class="pb-h3"><span lang="de">Agenten sicher arbeiten lassen</span><span lang="en">Letting agents work safely</span></h5><p lang="de">Die Trennung sitzt im Betriebssystem, nicht im Prompt: eigene Benutzer pro Rolle, eigene Netzregeln, und der Developer sieht nur Testdaten. Löschen können Agenten nichts.</p><p lang="en">The separation lives in the operating system, not in the prompt: separate users per role, separate network rules, and the developer only sees test data. Agents cannot delete anything.</p></li>
+                <li><h5 class="pb-h3"><span lang="de">Tempo und blockierte Nächte</span><span lang="en">Speed and blocked nights</span></h5><p lang="de">Messungen zeigten: Die meiste Zeit ging fürs Warten auf meine Freigaben drauf. Die Lösung waren grössere Aufträge, gezielte Tests und der Prüfer als Autopilot.</p><p lang="en">Measurements showed that most of the time went into waiting for my approvals. The fix: larger tasks, targeted tests and the reviewer as autopilot.</p></li>
+              </ul>
+            </section>
+
+            <section class="pb-sec">
+              <h4 class="pb-h"><span lang="de">Fünf Themes zum Umschalten</span><span lang="en">Five themes to switch between</span></h4>
+              <p class="pb-p" lang="de">MariusOS hat ein festes Layout und darüber umschaltbare Themes. Probier sie aus: Die Seite und der Kern oben wechseln mit.</p>
+              <p class="pb-p" lang="en">MariusOS has a fixed layout with switchable themes on top. Try them: this page and the core above change with them.</p>
+              <div class="mo-themes" role="group" aria-label="Theme">
+                <button type="button" data-mos="arc" aria-pressed="true"><i style="--a:#5ee1ff;--b:#ffb547;--c:#04080f"></i>Arc</button>
+                <button type="button" data-mos="aurora" aria-pressed="false"><i style="--a:#a99bff;--b:#5fe3c0;--c:#0b0a1a"></i>Aurora</button>
+                <button type="button" data-mos="tactical" aria-pressed="false"><i style="--a:#ffb347;--b:#ff6a4d;--c:#0b0a08"></i>Tactical</button>
+                <button type="button" data-mos="neon" aria-pressed="false"><i style="--a:#ff4df0;--b:#3de7ff;--c:#09040f"></i>Neon</button>
+                <button type="button" data-mos="holo" aria-pressed="false"><i style="--a:#0a6cff;--b:#d9601a;--c:#e8eef5"></i>Holo</button>
+              </div>
+              <p class="mo-note" lang="de">Die Farbwerte stammen aus dem echten System. Schriften und Details sind hier vereinfacht, und Screenshots zeige ich keine, weil darin private Daten stehen.</p>
+              <p class="mo-note" lang="en">The colour values come from the real system. Fonts and details are simplified here, and I show no screenshots because they contain private data.</p>
+              <ul class="pb-chips" style="margin-top:1.6em"><li>TypeScript</li><li>Next.js</li><li>Drizzle ORM</li><li>PostgreSQL</li><li>Kotlin</li><li>Jetpack Compose</li><li>MCP</li><li>Playwright</li><li>systemd</li><li>Tailscale</li></ul>
+            </section>
+
+            <section class="pb-sec">
+              <div class="pb-end">
+                <p class="pb-p"><span lang="de">Privates System ohne öffentliche Adresse. Einblicke gibt es auf Anfrage.</span><span lang="en">Private system without a public address. Happy to show it on request.</span></p>
+                <button type="button" class="p-btn" data-close><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg><span lang="de">Zurück zur Übersicht</span><span lang="en">Back to overview</span></button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+  <!-- ============ Homelab ============ -->
+  <style>
+  /* Homelab: Serverraum von oben. Dunkler Doppelboden, Maschinen mit LEDs, Kabel mit Paketen. Beschriftung wie auf Rack-Etiketten (Barlow Condensed, JetBrains Mono). */
+  .pp-lab{--p-bg:#0B1117;--p-card:#131C24;--p-ink:#E8EEF2;--p-mut:#93A4B1;--p-acc:#FFB020;--p-on:#1A1200;--p-line:rgba(147,164,177,.24);--p-fd:"Barlow Condensed","Barlow",system-ui,sans-serif;--p-fb:"Barlow",system-ui,sans-serif;--p-r:6px;--bar-max:1180px;line-height:1.6;color:var(--p-ink)}
+  .pp-lab h4,.pp-lab h5{font-weight:600;letter-spacing:.01em}
+  .pp-lab .pb-h{font-size:clamp(1.9rem,4.2vw,2.9rem)}
+  .pp-lab .pb-h3{font-size:1.3rem}
+  .pp-lab .lockup{color:var(--p-ink)}
+  .lb-lock-slot{aspect-ratio:520/120}
+  .pp-lab .s-lock{width:min(100%,206px)}
+  .pp-lab .s-open,.pp-lab .s-link,.pp-lab .p-btn{border-radius:6px}
+  .lb-state{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 .85em;border:1px solid var(--p-line);border-radius:6px;background:#131C24;font:500 .76rem/1.2 "JetBrains Mono",monospace;white-space:nowrap}
+  .lb-state::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DFF9A;box-shadow:0 0 8px #3DFF9A}
+  .stage[data-mode="narrow"] .lb-state{font-size:.7rem;padding:0 .6em}
+  .lb-hero{display:grid;align-content:center;padding:calc(var(--bar-h) + 18px) var(--gut) 84px}
+  .lb-hero-t{display:grid;gap:clamp(12px,2.2vh,18px);justify-items:start;width:min(100%,440px);max-width:36vw}
+  .lb-hero .lb-lock-slot{width:min(100%,400px)}
+  .lb-tag{font:500 clamp(.74rem,1.3vw,.84rem)/1.4 "JetBrains Mono",monospace;color:var(--p-acc)}
+  .lb-sub{font:500 clamp(1.04rem,1.8vw,1.24rem)/1.45 var(--p-fb)}
+  .lb-legend{display:grid;gap:6px;margin:0;padding:12px 14px;border:1px solid var(--p-line);border-radius:6px;background:rgba(19,28,36,.86);list-style:none;font:500 .8rem/1.3 "JetBrains Mono",monospace;color:var(--p-mut)}
+  .lb-legend li{display:flex;align-items:center;gap:10px}
+  .lb-legend i{flex:none;width:22px;height:4px;border-radius:2px;background:var(--c);box-shadow:0 0 8px var(--c)}
+  @media (max-width:899px){.lb-hero{align-content:start;padding-bottom:40px}.lb-hero-t{max-width:none}.lb-legend{grid-template-columns:1fr 1fr;width:100%}}
+  .lb-nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin:1.4em 0 0;padding:0;list-style:none}
+  .lb-nodes li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 16px;border:1px solid var(--p-line);border-left:3px solid var(--p-acc);border-radius:6px;background:var(--p-card)}
+  .lb-nodes b{font:600 1.24rem/1.2 var(--p-fd)}
+  .lb-nodes em{align-self:start;padding:.2em .55em;border:1px solid var(--p-line);border-radius:4px;font:500 .7rem/1.3 "JetBrains Mono",monospace;font-style:normal;color:var(--p-acc)}
+  .lb-nodes span{grid-column:1/-1;color:var(--p-mut);font-size:.95rem}
+  .lb-nodes small{grid-column:1/-1;font:500 .74rem/1.3 "JetBrains Mono",monospace;color:var(--p-mut);opacity:.8}
+  .lb-note{margin-top:1.4em;padding:14px 18px;border-left:3px solid var(--p-acc);background:var(--p-card);max-width:70ch;color:var(--p-mut)}
+  </style>
+    <section class="pp pp-lab" id="pp-homelab" data-p="homelab" aria-labelledby="t-lab">
+      <div class="pp-scroll" tabindex="-1">
+        <div class="pp-bar">
+          <div class="pp-bar-in" data-live="open"><div class="pp-bar-w">
+            <button type="button" class="pp-close" data-close aria-label="Zurück zur Übersicht" data-label-de="Zurück zur Übersicht" data-label-en="Back to overview"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg><span lang="de">Übersicht</span><span lang="en">Overview</span></button>
+            <div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-setlang="de" aria-pressed="true" aria-label="Deutsch">DE</button><button type="button" data-setlang="en" aria-pressed="false" aria-label="English">EN</button></div>
+          </div></div>
+        </div>
+        <header class="scene">
+          <canvas data-scene="homelab" aria-hidden="true"></canvas>
+          <h3 class="share lockup" id="t-lab" data-share="lockup" data-ar="4.3333"><svg viewBox="0 0 520 120" role="img" aria-label="Homelab"><g fill="none" stroke="currentColor" stroke-width="5"><rect x="6" y="12" width="92" height="26" rx="4"/><rect x="6" y="47" width="92" height="26" rx="4"/><rect x="6" y="82" width="92" height="26" rx="4"/></g><circle cx="24" cy="25" r="5" fill="#3DFF9A"/><circle cx="24" cy="60" r="5" fill="#3DFF9A"/><circle cx="24" cy="95" r="5" fill="#FFB020"/><text x="122" y="96" font-family="'Barlow Condensed',Barlow,system-ui,sans-serif" font-weight="600" font-size="112" textLength="390" lengthAdjust="spacingAndGlyphs" fill="currentColor">HOMELAB</text></svg></h3>
+          <a class="s-hit" href="#homelab" data-open="homelab" tabindex="-1" aria-hidden="true"></a>
+          <div class="s-info" data-live="shard">
+            <div class="s-main">
+              <span class="slot s-lock lb-lock-slot" data-slot="lockup" data-st="shard"></span>
+              <p class="s-pitch" lang="de">Mein Serverraum im Kleinformat: ein Mini-PC mit Proxmox, darauf sieben Container und zwei virtuelle Maschinen.</p>
+              <p class="s-pitch" lang="en">My server room in miniature: one mini PC running Proxmox, with seven containers and two virtual machines on it.</p>
+            </div>
+            <div class="s-links">
+              <span class="lb-state"><span lang="de">In Betrieb seit Sommer 2026</span><span lang="en">Running since summer 2026</span></span>
+              <a class="s-open" href="#homelab" data-open="homelab"><span lang="de">Projekt ansehen</span><span lang="en">View project</span></a>
+            </div>
+          </div>
+          <div class="h-layer lb-hero" data-live="open">
+            <div class="lb-hero-t">
+              <p class="lb-tag rise" style="--i:0"><span lang="de">Selbst gehostet, nur privat erreichbar</span><span lang="en">Self-hosted, reachable privately only</span></p>
+              <span class="slot lb-lock-slot" data-slot="lockup" data-st="open"></span>
+              <p class="lb-sub rise" style="--i:1" lang="de">Ein Server, viele Dienste. Jede Maschine im Raum ist ein Container oder eine VM, jedes Kabel ein Datenweg, den es wirklich gibt.</p>
+              <p class="lb-sub rise" style="--i:1" lang="en">One server, many services. Every machine in the room is a container or a VM, every cable a data path that really exists.</p>
+              <ul class="lb-legend rise" style="--i:2">
+                <li><i style="--c:#FFB020"></i><span lang="de">Dateien und Speicher</span><span lang="en">Files and storage</span></li>
+                <li><i style="--c:#FF5CA8"></i><span lang="de">Medien und Fotos</span><span lang="en">Media and photos</span></li>
+                <li><i style="--c:#4FD8FF"></i><span lang="de">SQL und Entwicklung</span><span lang="en">SQL and development</span></li>
+                <li><i style="--c:#3DFF9A"></i><span lang="de">Status und Steuerung</span><span lang="en">Status and control</span></li>
+                <li><i style="--c:#E8EEF2"></i><span lang="de">Ausgehend ins Internet</span><span lang="en">Outbound to the internet</span></li>
+              </ul>
+            </div>
+          </div>
+          <p class="scene-hint" aria-hidden="true"><svg class="ic"><use href="#i-down"/></svg><span lang="de">Details weiter unten</span><span lang="en">Details below</span></p>
+        </header>
+          <div class="pp-body" data-live="open">
+            <section class="pb-sec">
+              <div class="pb-two">
+                <div>
+                  <h4 class="pb-h"><span lang="de">Worum es geht</span><span lang="en">What it is</span></h4>
+                  <p class="pb-lead" lang="de">Ein kompakter Mini-PC ersetzt bei mir einen ganzen Schrank voller Dienste. Proxmox teilt ihn in getrennte Umgebungen auf, jede mit einer Aufgabe.</p>
+                  <p class="pb-lead" lang="en">A compact mini PC replaces a whole cabinet of services for me. Proxmox splits it into separate environments, each with one job.</p>
+                  <p class="pb-p" lang="de">Darauf laufen meine Projekte, eine Datenbank fürs Studium, das Fotoarchiv und die Hausautomation. Von aussen ist nichts öffentlich erreichbar: Der Zugriff läuft über ein privates Netz mit Tailscale.</p>
+                  <p class="pb-p" lang="en">It runs my projects, a database for my studies, the photo archive and the home automation. Nothing is publicly reachable from outside: access goes through a private network with Tailscale.</p>
+                  <p class="pb-p" lang="de"><strong>Meine Rolle:</strong> Aufbau und Betrieb, von der Hardware über Container und Netz bis zu Speicher und Fehlersuche.</p>
+                  <p class="pb-p" lang="en"><strong>My role:</strong> setup and operations, from hardware through containers and network to storage and troubleshooting.</p>
+                </div>
+                <div>
+                  <dl class="pb-facts">
+                    <div><dt>Server</dt><dd><span lang="de">1 Mini-PC, 32 GB RAM</span><span lang="en">1 mini PC, 32 GB RAM</span></dd></div>
+                    <div><dt><span lang="de">Virtualisierung</span><span lang="en">Virtualisation</span></dt><dd>Proxmox VE</dd></div>
+                    <div><dt><span lang="de">Gäste</span><span lang="en">Guests</span></dt><dd>7 LXC, 2 VM</dd></div>
+                    <div><dt><span lang="de">Speicher</span><span lang="en">Storage</span></dt><dd>1 TB SSD, 8 TB HDD</dd></div>
+                    <div><dt><span lang="de">Verbrauch im Schnitt</span><span lang="en">Average power draw</span></dt><dd><span lang="de">rund 40 Watt</span><span lang="en">about 40 watts</span></dd></div>
+                    <div><dt><span lang="de">Zugriff</span><span lang="en">Access</span></dt><dd><span lang="de">nur privat</span><span lang="en">private only</span></dd></div>
+                  </dl>
+                  <p class="pb-src"><span lang="de">Stand Dezember 2026. Der Verbrauch ist eine Messung vom August 2026. Die Seite zeigt keinen Live-Status.</span><span lang="en">As of December 2026. The power draw is a measurement from August 2026. This page shows no live status.</span></p>
+                </div>
+              </div>
+            </section>
+
+            <section class="pb-sec">
+              <h4 class="pb-h"><span lang="de">Was auf dem Server läuft</span><span lang="en">What runs on the server</span></h4>
+              <ul class="lb-nodes">
+                <li><b><span lang="de">Personal-OS</span><span lang="en">Personal OS</span></b><em>LXC</em><span lang="de">Eigene Umgebung für MariusOS mit seinen KI-Agenten. Die Agenten sind vom Heimnetz isoliert.</span><span lang="en">Dedicated environment for MariusOS and its AI agents. The agents are isolated from the home network.</span><small>MariusOS</small></li>
+                <li><b><span lang="de">Projekt-Node</span><span lang="en">Project node</span></b><em>LXC</em><span lang="de">Debian-Umgebung für PartyUp und für Entwicklung aus der Ferne.</span><span lang="en">Debian environment for PartyUp and for remote development.</span><small>Debian, SSH</small></li>
+                <li><b><span lang="de">Datenbank-Node</span><span lang="en">Database node</span></b><em>LXC</em><span lang="de">Zentrale Datenbank für Entwicklung, Studium und MariusOS.</span><span lang="en">Central database for development, studies and MariusOS.</span><small>PostgreSQL</small></li>
+                <li><b><span lang="de">Kontrollzentrum</span><span lang="en">Control centre</span></b><em>LXC</em><span lang="de">Dashboard mit allen Diensten. Weckt bei Bedarf die Workstation übers Netz.</span><span lang="en">Dashboard with all services. Wakes the workstation over the network when needed.</span><small>Homepage, Wake-on-LAN</small></li>
+                <li><b><span lang="de">DNS-Filter</span><span lang="en">DNS filter</span></b><em>LXC</em><span lang="de">Filtert Werbung und Tracker schon bei der Namensauflösung.</span><span lang="en">Filters ads and trackers at name resolution.</span><small>Pi-hole</small></li>
+                <li><b><span lang="de">Dateisync</span><span lang="en">File sync</span></b><em>LXC</em><span lang="de">Gleicht Ordner zwischen meinen Rechnern und dem Server ab.</span><span lang="en">Syncs folders between my computers and the server.</span><small>Syncthing</small></li>
+                <li><b><span lang="de">Mediathek</span><span lang="en">Media library</span></b><em>LXC</em><span lang="de">Streamt die eigene Mediensammlung. Der Dienst läuft als Docker-Container in einem eigenen LXC.</span><span lang="en">Streams my own media collection. The service runs as a Docker container inside its own LXC.</span><small>Jellyfin, Docker</small></li>
+                <li><b><span lang="de">Fotoarchiv</span><span lang="en">Photo archive</span></b><em>VM</em><span lang="de">Private Fotos und Videos samt maschineller Verarbeitung.</span><span lang="en">Private photos and videos including machine processing.</span><small>Immich</small></li>
+                <li><b><span lang="de">Smart-Home-Zentrale</span><span lang="en">Smart home hub</span></b><em>VM</em><span lang="de">Steuerung und Überwachung der Geräte im Haus.</span><span lang="en">Control and monitoring of the devices at home.</span><small>Home Assistant</small></li>
+              </ul>
+              <p class="lb-note" lang="de">Die Karte oben zeigt nur Verbindungen, die belegt sind. Die Pakete zeigen Art und Richtung der Daten, keine gemessene Last.</p>
+              <p class="lb-note" lang="en">The map above only shows connections that are documented. The packets show type and direction of the data, not measured load.</p>
+            </section>
+
+            <section class="pb-sec">
+              <h4 class="pb-h"><span lang="de">Gut gelöst</span><span lang="en">Solved well</span></h4>
+              <ul class="pb-cards">
+                <li><h5 class="pb-h3"><span lang="de">Rechnen und Daten getrennt</span><span lang="en">Compute and data kept apart</span></h5><p lang="de">Die Dienste liegen auf der SSD des Servers, die Nutzdaten auf einer Festplatte im externen Gehäuse. Mehrere Dienste binden denselben Speicher ein.</p><p lang="en">The services live on the server's SSD, the user data on a hard disk in an external enclosure. Several services mount the same storage.</p></li>
+                <li><h5 class="pb-h3"><span lang="de">Privater Zugriff statt offener Ports</span><span lang="en">Private access instead of open ports</span></h5><p lang="de">Alles läuft über ein privates Overlay-Netz. So arbeite ich von unterwegs per SSH auf dem Server, ohne etwas ins Internet zu stellen.</p><p lang="en">Everything goes through a private overlay network. That lets me work on the server via SSH from anywhere without exposing anything to the internet.</p></li>
+                <li><h5 class="pb-h3"><span lang="de">Sparsam im Dauerbetrieb</span><span lang="en">Frugal around the clock</span></h5><p lang="de">Der Server braucht im Schnitt rund 40 Watt. Die stromhungrige Workstation schläft und wird nur bei Bedarf aus der Ferne geweckt.</p><p lang="en">The server draws about 40 watts on average. The power-hungry workstation sleeps and is only woken remotely when needed.</p></li>
+              </ul>
+            </section>
+
+            <section class="pb-sec">
+              <h4 class="pb-h"><span lang="de">Probleme und Lösungen</span><span lang="en">Problems and fixes</span></h4>
+              <ul class="pb-cards">
+                <li><h5 class="pb-h3"><span lang="de">Nach dem Stromausfall blieb es still</span><span lang="en">Silence after a power cut</span></h5><p lang="de">Einige Gäste starteten nicht von selbst. Ich habe den Autostart für die betroffenen Gäste eingerichtet und geprüft.</p><p lang="en">Some guests did not start by themselves. I set up and checked autostart for the affected guests.</p></li>
+                <li><h5 class="pb-h3"><span lang="de">Eine VM wollte nicht booten</span><span lang="en">A VM refused to boot</span></h5><p lang="de">Die Smart-Home-VM scheiterte an Secure Boot. Eine neue EFI-Disk mit angepasster Konfiguration hat es gelöst.</p><p lang="en">The smart home VM failed on Secure Boot. A new EFI disk with an adjusted configuration fixed it.</p></li>
+                <li><h5 class="pb-h3"><span lang="de">Restore zwischen zwei Versionen</span><span lang="en">Restore between two versions</span></h5><p lang="de">Neuere Datenbank-Werkzeuge schrieben eine Einstellung, die der ältere Server nicht kennt. Das Restore-Skript filtert genau diese Zeile und spielt den Rest in einer Transaktion ein.</p><p lang="en">Newer database tools wrote a setting the older server does not know. The restore script filters exactly that line and loads the rest in one transaction.</p></li>
+              </ul>
+              <ul class="pb-chips" style="margin-top:1.6em"><li>Proxmox VE</li><li>LXC</li><li>Debian</li><li>Docker</li><li>PostgreSQL</li><li>Tailscale</li><li>Pi-hole</li><li>Home Assistant</li><li>Immich</li><li>Syncthing</li><li>systemd</li></ul>
+            </section>
+
+            <section class="pb-sec">
+              <div class="pb-end">
+                <p class="pb-p"><span lang="de">Adressen, Namen und Zeitpläne lasse ich hier bewusst weg.</span><span lang="en">Addresses, names and schedules are deliberately left out here.</span></p>
+                <button type="button" class="p-btn" data-close><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg><span lang="de">Zurück zur Übersicht</span><span lang="en">Back to overview</span></button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
   <!-- ============ MyPocketFactory ============ -->
   <style>
   /* MyPocketFactory: Look des Spiels (warmer Sandboden, weisse runde Karten, Nunito, Orange des Bauen-Knopfs). Alle Bilder sind Icons aus dem Spiel. */
@@ -1914,6 +2205,7 @@ h3{font-size:clamp(1.45rem,2.8vw,2rem);font-weight:700}
           <div><dt>Python</dt><dd><span lang="de">Automatisierung bei Digitec Galaxus, Build-Skripte für sortup.ch</span><span lang="en">Automation at Digitec Galaxus, build scripts for sortup.ch</span></dd></div>
           <div><dt>JavaScript, Node.js</dt><dd><span lang="de">Event-Import und Kennzahlen-Dashboard für PartyUp, Tampermonkey-Userscripts bei Digitec Galaxus</span><span lang="en">Event import and metrics dashboard for PartyUp, Tampermonkey userscripts at Digitec Galaxus</span></dd></div>
           <div><dt>C#</dt><dd>MyPocketFactory, Exponential Power (Unity)</dd></div>
+          <div><dt>TypeScript</dt><dd>MariusOS</dd></div>
           <div><dt>Java</dt><dd><span lang="de">Studium an der HSG</span><span lang="en">University coursework at HSG</span></dd></div>
           <div><dt>SQL</dt><dd><span lang="de">Studium, Datenbank-Gruppenprojekt</span><span lang="en">Coursework, database group project</span></dd></div>
           <div><dt>HTML, CSS</dt><dd><span lang="de">Websites für PartyUp und SortUp, diese Seite</span><span lang="en">Websites for PartyUp and SortUp, this site</span></dd></div>
@@ -1927,6 +2219,8 @@ h3{font-size:clamp(1.45rem,2.8vw,2rem);font-weight:700}
           <div><dt>Flutter, FlutterFlow</dt><dd>PartyUp, SortUp</dd></div>
           <div><dt>Firebase, Firestore</dt><dd><span lang="de">Backend von PartyUp</span><span lang="en">PartyUp backend</span></dd></div>
           <div><dt>Unity</dt><dd>MyPocketFactory, Exponential Power</dd></div>
+          <div><dt>Proxmox, Linux</dt><dd>Homelab</dd></div>
+          <div><dt>Next.js</dt><dd>MariusOS</dd></div>
           <div><dt>Google ML Kit</dt><dd><span lang="de">Texterkennung in SortUp</span><span lang="en">Text recognition in SortUp</span></dd></div>
         </dl>
       </div>
@@ -2007,7 +2301,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* Speicher gesperrt: Auswahl gilt nur für diesen Besuch */ } }
 };
 const SKINS = ['raster', 'dossier', 'bauplan', 'konsole', 'plakat'];
-const PROJECTS = ['partyup', 'sortup', 'mypocketfactory', 'exponential-power'];
+const PROJECTS = ['partyup', 'sortup', 'mariusos', 'homelab', 'mypocketfactory', 'exponential-power'];
 /* Echte Websites der Projekte. Die Sprache des Links folgt der Sprache dieser Seite. */
 const SITES = {
   partyup: { de: 'https://party-up.ch/', en: 'https://party-up.ch/en/' },
@@ -2037,7 +2331,7 @@ const META = {
   de: ['Marius König – Informatikstudent und Gründer von PartyUp', 'Marius König, Informatikstudent an der Universität St. Gallen (HSG) und Gründer der Event-App PartyUp. Projekte, Werdegang, Skills und Kontakt.'],
   en: ['Marius König – computer science student and founder of PartyUp', 'Marius König, computer science student at the University of St. Gallen (HSG) and founder of the event app PartyUp. Projects, background, skills and contact.']
 };
-const NAMES = { partyup: 'PartyUp', sortup: 'SortUp', mypocketfactory: 'MyPocketFactory', 'exponential-power': 'Exponential Power' };
+const NAMES = { partyup: 'PartyUp', sortup: 'SortUp', mariusos: 'MariusOS', homelab: 'Homelab', mypocketfactory: 'MyPocketFactory', 'exponential-power': 'Exponential Power' };
 function syncTitle() {
   const m = META[root.lang] || META.de, d = $('meta[name="description"]'), cur = typeof state !== 'undefined' && state.cur;
   doc.title = cur && NAMES[cur] ? NAMES[cur] + ' – Marius König' : m[0];
@@ -2096,6 +2390,8 @@ const geo = {};
 const SHARD = {
   partyup: { tw: [.42, 340, 480], mot: [190, 250, 0], motN: 204 },
   sortup: { tw: [.38, 330, 430], mot: [240, 300, 46], motN: 204 },
+  mariusos: { tw: [.4, 330, 440], cv: [236, 156] },
+  homelab: { tw: [.36, 320, 420], cv: [240, 168] },
   mypocketfactory: { tw: [.4, 330, 440], cv: [250, 172] }, /* cv: Höhe des gezeichneten Motivs, breit und schmal */
   'exponential-power': { tw: [.42, 340, 480], band: 900 }
 };
@@ -2183,7 +2479,7 @@ function layoutStage() {
     }
     /* Unterkante: die flachste Linie mit erlaubter Steigung, die unter allen Blöcken bleibt */
     let bot;
-    if (last) { H = Math.max(...blocks.map(b => b.y1)) + pad; bot = [[0, H], [sw, H]]; }
+    if (last) { H = Math.max(...blocks.map(b => b.y1)) + pad + (ANCHOR[id] ? ANCHOR[id].off + 20 : 0); bot = [[0, H], [sw, H]]; } /* über dem Horizont bleibt Luft */
     else {
       const cand = wide ? Array.from({ length: 41 }, (_, j) => .03 + .1 * j / 40) : [[.075, .05, .04][Math.min(i, 2)]];
       let best = null;
@@ -2390,6 +2686,152 @@ addScene('sortup', s => {
   }
   c.globalAlpha = 1;
 });
+
+/* MariusOS: der Jarvis-Kern der Startseite (Ringe, Fortschritt, pulsierende Mitte), darum die drei Agenten.
+   Farben kommen aus dem gewählten Theme. Reihenfolge der Werte: Grund, Karte, Text, gedämpft, Akzent, Akzent 2, Text auf Akzent, Akzent als RGB, Radius, Eckenschnitt. */
+const MOS = { cur: 'arc', themes: {
+  arc: ['#04080f', '#081422', '#dff6ff', '#83a8ba', '#5ee1ff', '#ffb547', '#04080f', '94,225,255', 0, 16],
+  aurora: ['#0b0a1a', '#181727', '#f2f0ff', '#a9a4c8', '#a99bff', '#5fe3c0', '#0b0a1a', '169,155,255', 24, 0],
+  tactical: ['#0b0a08', '#12100c', '#f4e7d0', '#ab9a7c', '#ffb347', '#ff6a4d', '#0b0a08', '255,179,71', 2, 0],
+  neon: ['#09040f', '#160820', '#fcecff', '#bba0ca', '#ff4df0', '#3de7ff', '#09040f', '255,77,240', 0, 0],
+  holo: ['#e8eef5', '#ffffff', '#0d1b2a', '#4b5e73', '#0a6cff', '#d9601a', '#ffffff', '10,108,255', 18, 0] } };
+function setMos(name) {
+  const T = MOS.themes[name], pp = ppOf('mariusos'); if (!T || !pp) return;
+  MOS.cur = name;
+  [['--p-bg', T[0]], ['--p-card', T[1]], ['--p-ink', T[2]], ['--p-mut', T[3]], ['--p-acc', T[4]], ['--mo-2', T[5]], ['--p-on', T[6]], ['--p-line', 'rgba(' + T[7] + ',.26)'], ['--p-r', T[8] + 'px'], ['--mo-cut', T[9] + 'px']].forEach(v => pp.style.setProperty(v[0], v[1]));
+  $$('[data-mos]', pp).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mos === name)));
+  if (scenes.mariusos) paint(scenes.mariusos, now());
+}
+addScene('mariusos', s => { const el = $('.mo-hero-t', s.pp); s.st.tb = el ? el.offsetTop + el.offsetHeight : 0; s.st.tr = el ? el.offsetLeft + el.offsetWidth : 0; }, (c, w, h, t, st, s, k) => {
+  const T = MOS.themes[MOS.cur], S0 = Math.min(h, curS()), rgb = T[7], G = geo[s.id], z = G && G.cv;
+  c.fillStyle = T[0]; c.fillRect(0, 0, w, h);
+  c.strokeStyle = 'rgba(' + rgb + ',.06)'; c.lineWidth = 1; c.beginPath();
+  for (let x = 0; x <= w; x += 40) { c.moveTo(x + .5, 0); c.lineTo(x + .5, h); }
+  for (let y = 0; y <= h; y += 40) { c.moveTo(0, y + .5); c.lineTo(w, y + .5); }
+  c.stroke();
+  let x0 = w * .7, y0 = S0 * .5, r0 = 50;
+  if (z) { r0 = Math.min((z[3] - z[1]) * .27, (z[2] - z[0]) * .14, 70); x0 = (z[0] + z[2]) / 2 + (G.wide ? (z[2] - z[0]) * .08 : 0); y0 = (z[1] + z[3]) / 2 - r0 * .1; }
+  const big = w >= 900, bot = Math.max(S0, st.tb + 330);
+  const x1 = big ? (st.tr + w) / 2 + 10 : w / 2, y1 = big ? S0 * .5 : st.tb + (bot - st.tb) * .46;
+  const r1 = big ? Math.min((w - st.tr) * .19, S0 * .22, 180) : Math.min(w * .19, (bot - st.tb) * .2, 100);
+  const e = k * k * (3 - 2 * k), X = x0 + (x1 - x0) * e, Y = y0 + (y1 - y0) * e, R = r0 + (r1 - r0) * e;
+  glow(c, X, Y, R * 2.8, R * 2.8, rgb, .17);
+  const ring = (rad, col, lw, dash, rot, a1) => { c.save(); c.translate(X, Y); c.rotate(rot); c.strokeStyle = col; c.lineWidth = lw; c.setLineDash(dash); c.beginPath(); c.arc(0, 0, rad, 0, a1 == null ? 6.2832 : a1); c.stroke(); c.restore(); };
+  /* drei Agenten als Satelliten, Impulse laufen zwischen ihnen und dem Kern */
+  const names = ['Operator', 'Developer', root.lang === 'en' ? 'Reviewer' : 'Prüfer'], ang = [-2.6, -.54, 1.5708], D = R * 1.78, fs = clamp(R * .21, 9, 15);
+  c.font = '500 ' + fs.toFixed(1) + 'px "JetBrains Mono",monospace'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  for (let i = 0; i < 3; i++) {
+    const cx = Math.cos(ang[i]), sy = Math.sin(ang[i]), ax = X + cx * D, ay = Y + sy * D;
+    c.strokeStyle = 'rgba(' + rgb + ',.3)'; c.lineWidth = 1; c.beginPath(); c.moveTo(X + cx * R * 1.04, Y + sy * R * 1.04); c.lineTo(ax, ay); c.stroke();
+    for (let j = 0; j < 2; j++) { const u = (t * .32 + i * .31 + j * .5) % 1, d = i === 1 ? 1 - u : u, q = R * 1.04 + (D - R * 1.04) * d; c.globalAlpha = Math.sin(u * 3.1416); c.fillStyle = j ? T[5] : T[4]; c.beginPath(); c.arc(X + cx * q, Y + sy * q, Math.max(2, R * .03), 0, 6.2832); c.fill(); }
+    c.globalAlpha = 1;
+    const tw = c.measureText(names[i]).width + fs * 1.5, th = fs * 2;
+    c.fillStyle = T[1]; c.fillRect(ax - tw / 2, ay - th / 2, tw, th); c.strokeStyle = 'rgba(' + rgb + ',.55)'; c.strokeRect(ax - tw / 2 + .5, ay - th / 2 + .5, tw - 1, th - 1);
+    c.fillStyle = T[2]; c.fillText(names[i], ax, ay + 1);
+  }
+  /* Kern: Aussenring, gepunkteter Ring (60 s), gestrichelter Ring gegenläufig (24 s), Fortschritt, Mitte */
+  ring(R, 'rgba(' + rgb + ',.34)', 1.5, [], 0);
+  c.lineCap = 'round'; ring(R * .86, T[4], 2, [1, R * .09], t * .1047); c.lineCap = 'butt';
+  ring(R * .7, T[5], 2, [R * .17, R * .11], -t * .2618);
+  ring(R * .53, 'rgba(' + rgb + ',.16)', R * .075, [], 0);
+  ring(R * .53, T[4], R * .075, [], -1.5708, 6.2832 * (.64 + .16 * Math.sin(t / 6)));
+  glow(c, X, Y, R * .44, R * .44, rgb, .5 + .22 * Math.sin(t * 1.6));
+  c.fillStyle = T[4]; c.beginPath(); c.arc(X, Y, R * .11, 0, 6.2832); c.fill();
+  if (k > .05) { c.globalAlpha = k * .7; c.strokeStyle = 'rgba(' + rgb + ',.5)'; c.lineWidth = 1; c.beginPath(); for (let i = 0; i < 36; i++) { const a = i * .1745, l = i % 3 ? 1.1 : 1.15; c.moveTo(X + Math.cos(a) * R * 1.07, Y + Math.sin(a) * R * 1.07); c.lineTo(X + Math.cos(a) * R * l, Y + Math.sin(a) * R * l); } c.stroke(); c.globalAlpha = 1; }
+});
+
+/* Homelab: Serverraum von oben. Die Plattform ist der eine Server, darauf stehen die Gäste. Kabel sind belegte Datenwege,
+   die Pakete zeigen Art und Richtung, keine gemessene Last. */
+const LAB = {
+  /* Knoten: [id, x, y, Breite, Höhe, Name de, Name en, Technik, Art, 1 = erst auf der Projektseite] in Rastereinheiten */
+  n: [['host', 8, 4.5, 2.7, 1.2, 'Compute-Core', 'Compute core', 'Proxmox VE', 'HOST', 0],
+    ['dns', 3.6, 2.2, 1.9, 1, 'DNS-Filter', 'DNS filter', 'Pi-hole', 'LXC', 0], ['hub', 5.8, 2.2, 1.9, 1, 'Kontrollzentrum', 'Control centre', 'Homepage', 'LXC', 0],
+    ['db', 8, 2.2, 1.9, 1, 'Datenbank-Node', 'Database node', 'PostgreSQL', 'LXC', 0], ['os', 10.2, 2.2, 1.9, 1, 'Personal-OS', 'Personal OS', 'MariusOS', 'LXC', 0],
+    ['prj', 12.4, 2.2, 1.9, 1, 'Projekt-Node', 'Project node', 'PartyUp', 'LXC', 0],
+    ['sync', 4.7, 6.7, 1.9, 1, 'Dateisync', 'File sync', 'Syncthing', 'LXC', 1], ['foto', 6.9, 6.7, 1.9, 1, 'Fotoarchiv', 'Photo archive', 'Immich', 'VM', 1],
+    ['media', 9.1, 6.7, 1.9, 1, 'Mediathek', 'Media library', 'Jellyfin', 'LXC', 1], ['home', 11.3, 6.7, 1.9, 1, 'Smart-Home', 'Smart home', 'Home Assistant', 'VM', 1],
+    ['das', 8, 8.5, 2.6, .8, 'Speichergehäuse', 'Storage enclosure', '8 TB HDD', 'DAS', 1],
+    ['pc', 1, 2.6, 1.6, .9, 'Workstation', 'Workstation', '', '', 1], ['nb', 1, 4.5, 1.6, .9, 'Notebook', 'Notebook', '', '', 1], ['ph', 1, 6.4, 1.6, .9, 'Smartphone', 'Smartphone', '', '', 1],
+    ['ai', 15, 2.6, 1.6, .9, 'KI-Anbieter', 'AI providers', '', 'EXT', 1], ['push', 15, 4.5, 1.6, .9, 'Push-Dienst', 'Push service', '', 'EXT', 1]],
+  col: ['#FFB020', '#FF5CA8', '#4FD8FF', '#3DFF9A', '#E8EEF2'],
+  /* Kabel: [von, nach, Farbe, Takt in s, Zwischenpunkte, 1 = erst auf der Projektseite] */
+  c: [['os', 'db', 2, 2.4, [], 0], ['os', 'host', 3, 5, [[10.2, 4.5]], 0],
+    ['hub', 'pc', 3, 9, [[5.8, 1.25], [1, 1.25]], 1], ['hub', 'foto', 3, 6, [[5.8, 5.75], [6.9, 5.75]], 1],
+    ['pc', 'db', 2, 3.2, [[2.3, 2.6], [2.3, 3.3], [8, 3.3]], 1], ['pc', 'prj', 2, 4.1, [[2.45, 2.75], [2.45, 3.48], [12.4, 3.48]], 1],
+    ['pc', 'sync', 0, 3.6, [[2.75, 2.9], [2.75, 6.7]], 1], ['nb', 'media', 1, 2.6, [[3.05, 4.5], [3.05, 5.6], [9.1, 5.6]], 1],
+    ['ph', 'foto', 1, 3.4, [[2.2, 6.4], [2.2, 7.7], [6.9, 7.7]], 1], ['host', 'das', 0, 2.2, [], 1], ['das', 'media', 1, 2.9, [[9.1, 8.5]], 1],
+    ['foto', 'das', 0, 4.3, [[6.9, 8.5]], 1], ['sync', 'das', 0, 5.2, [[4.7, 8.5]], 1],
+    ['os', 'ai', 4, 2, [[10.2, 1.25], [15, 1.25]], 1], ['os', 'push', 4, 7, [[10.6, 3.15], [13.9, 3.15], [13.9, 4.5]], 1]] };
+LAB.by = {}; LAB.n.forEach(n => { LAB.by[n[0]] = n; });
+LAB.c.forEach(cb => { const a = LAB.by[cb[0]], b = LAB.by[cb[1]], P = [[a[1], a[2]]].concat(cb[4], [[b[1], b[2]]]), L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); cb.P = P; cb.L = L; });
+addScene('homelab', s => { const el = $('.lb-hero-t', s.pp); s.st.tb = el ? el.offsetTop + el.offsetHeight : 0; s.st.tr = el ? el.offsetLeft + el.offsetWidth : 0; }, (c, w, h, t, st, s, k) => {
+  const S0 = Math.min(h, curS()), G = geo[s.id], z = G && G.cv, big = w >= 900, en = root.lang === 'en';
+  c.fillStyle = '#0A0F14'; c.fillRect(0, 0, w, h);
+  glow(c, w * .5, S0 * .5, w * .65, S0 * .65, '255,176,32', .06);
+  /* Kamera: schräge Ansicht wie bei MyPocketFactory. Ein Ausschnitt der Karte wird auf einen Kasten eingepasst. */
+  const fit = (r, b) => { const du = r[2] - r[0], dv = r[3] - r[1], sc = Math.min((b[2] - b[0]) / (du + dv * .523), (b[3] - b[1]) / (du * .284 + dv * .56 + 1.5));
+    return [sc, b[0] + ((b[2] - b[0]) - (du + dv * .523) * sc) / 2 - (r[0] + r[1] * .523) * sc, b[1] + ((b[3] - b[1]) - (du * .284 + dv * .56 + 1.5) * sc) / 2 - (-r[2] * .284 + r[1] * .56 - 1.5) * sc]; };
+  const wide = G ? G.wide : big, bot = Math.max(S0, st.tb + 340);
+  const c0 = fit(wide ? [2.4, 1.45, 13.6, 5.3] : [4.65, 1.45, 11.35, 5.3], z || [w * .1, S0 * .3, w * .9, S0 * .7]);
+  const c1 = fit(big ? [0, 1, 16, 9] : [4.3, 1.2, 11.7, 9], big ? [Math.max(w * .38, st.tr + 10), 76, w - 10, S0 - 40] : [4, st.tb + 6, w - 4, bot - 26]);
+  const e = k * k * (3 - 2 * k), sc = c0[0] + (c1[0] - c0[0]) * e, ox = c0[1] + (c1[1] - c0[1]) * e, oy = c0[2] + (c1[2] - c0[2]) * e;
+  const late = clamp((k - .2) / .35, 0, 1), P = (u, v) => [ox + (u + v * .523) * sc, oy + (-u * .284 + v * .56) * sc];
+  const poly = (pts, fill, stroke) => { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.stroke(); } };
+  /* Doppelboden und die Plattform des einen Servers */
+  c.lineWidth = 1; c.strokeStyle = 'rgba(255,255,255,.045)'; c.beginPath();
+  for (let i = -8; i <= 24; i++) { let a = P(i, -8), b = P(i, 18); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); a = P(-8, i); b = P(24, i); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); }
+  c.stroke();
+  const pv = 5.5 + late * 2;
+  c.setLineDash([6, 6]); poly([P(2.4, 1.4), P(13.6, 1.4), P(13.6, pv), P(2.4, pv)], 'rgba(255,255,255,.04)', 'rgba(255,176,32,.38)'); c.setLineDash([]);
+  /* Kabel am Boden mit Paketen */
+  c.lineJoin = 'round'; c.lineCap = 'round';
+  for (const cb of LAB.c) {
+    const al = cb[5] ? late : 1; if (al <= 0) continue;
+    const Q = cb.P.map(p => P(p[0], p[1])), col = LAB.col[cb[2]];
+    c.globalAlpha = al; c.beginPath(); Q.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]));
+    c.strokeStyle = '#04070A'; c.lineWidth = Math.max(4, sc * .12); c.stroke();
+    c.globalAlpha = al * .5; c.strokeStyle = col; c.lineWidth = Math.max(1.5, sc * .04); c.stroke();
+    const tot = cb.L[cb.L.length - 1], n = Math.max(1, Math.round(tot / 4));
+    for (let j = 0; j < n; j++) {
+      const d = ((t / cb[3] + j / n) % 1) * tot; let i = 1; while (i < Q.length - 1 && cb.L[i] < d) i++;
+      const f = (d - cb.L[i - 1]) / ((cb.L[i] - cb.L[i - 1]) || 1), px = Q[i - 1][0] + (Q[i][0] - Q[i - 1][0]) * f, py = Q[i - 1][1] + (Q[i][1] - Q[i - 1][1]) * f, r = Math.max(2.2, sc * .06);
+      c.globalAlpha = al * .3; c.fillStyle = col; c.beginPath(); c.arc(px, py, r * 2.5, 0, 6.2832); c.fill();
+      c.globalAlpha = al; c.fillStyle = '#fff'; c.beginPath(); c.arc(px, py, r, 0, 6.2832); c.fill();
+    }
+  }
+  /* Maschinen als Low-Poly-Kästen, von hinten nach vorn. Farben: links, vorn, oben. */
+  const pal = { HOST: ['#B9521F', '#E0692B', '#F59A52'], LXC: ['#3C5873', '#4D7092', '#6C93B8'], VM: ['#5646A8', '#6C5AC9', '#8F7FE6'], DAS: ['#55606B', '#6E7A86', '#8C98A4'], '': ['#1F7F7A', '#2AA39C', '#52C9C1'] };
+  const hgt = { HOST: .95, LXC: .72, VM: .72, DAS: .42, EXT: .6 }, own = { pc: .95, nb: .22, ph: .16 }, tags = [];
+  LAB.n.map((n, i) => [n, i]).sort((a, b) => (-a[0][1] * .284 + a[0][2] * .56) - (-b[0][1] * .284 + b[0][2] * .56)).forEach(([n, i]) => {
+    const al = n[9] ? late : 1; if (al <= 0) return;
+    const hw = n[3] * .44, hd = n[4] * .42, up = (own[n[0]] || hgt[n[8]] || .5) * sc * .62, ext = n[8] === 'EXT', C = pal[n[8]] || pal[''];
+    const a = P(n[1] - hw, n[2] - hd), b = P(n[1] + hw, n[2] - hd), d = P(n[1] + hw, n[2] + hd), f = P(n[1] - hw, n[2] + hd), U = p => [p[0], p[1] - up];
+    c.globalAlpha = al * .3; poly([[f[0] + up * .5, f[1] + up * .1], [d[0] + up * .5, d[1] + up * .1], d, f], '#000');
+    c.globalAlpha = al; c.lineWidth = 1;
+    if (ext) { c.setLineDash([4, 4]); poly([a, f, U(f), U(a)], 'rgba(232,238,242,.05)', 'rgba(232,238,242,.4)'); poly([f, d, U(d), U(f)], 'rgba(232,238,242,.08)', 'rgba(232,238,242,.4)'); poly([U(a), U(b), U(d), U(f)], 'rgba(232,238,242,.11)', 'rgba(232,238,242,.4)'); c.setLineDash([]); }
+    else {
+      poly([a, f, U(f), U(a)], C[0]); poly([f, d, U(d), U(f)], C[1]); poly([U(a), U(b), U(d), U(f)], C[2]);
+      const on = j => Math.sin(t * (1.3 + j * .7) + i * 1.9 + j) > -.3, q = (u, v) => [f[0] + (d[0] - f[0]) * u, f[1] + (d[1] - f[1]) * u - up * v];
+      if (n[8] === 'DAS') { c.strokeStyle = '#3A444D'; c.lineWidth = Math.max(1, sc * .03); c.beginPath(); for (let j = 1; j < 5; j++) { const m = q(j / 5, .2), o = q(j / 5, .8); c.moveTo(m[0], m[1]); c.lineTo(o[0], o[1]); } c.stroke(); }
+      for (let j = 0; j < 3; j++) { const m = q(.14 + j * .13, .74); c.fillStyle = on(j) ? (j === 2 ? '#FFD66B' : '#7CFFB8') : 'rgba(0,0,0,.35)'; c.beginPath(); c.arc(m[0], m[1], Math.max(1.3, sc * .034), 0, 6.2832); c.fill(); }
+    }
+    tags.push([n, (a[0] + d[0]) / 2, Math.min(a[1], b[1]) - up, al]);
+  });
+  /* Etiketten über den Maschinen */
+  const fs = clamp(sc * .25, 9, 15);
+  if (sc * .25 >= 7.2) for (const [n, tx, ty, al] of tags) {
+    const name = en ? n[6] : n[5], sub = n[7] && sc >= 38 ? n[7] : '';
+    c.font = '600 ' + fs.toFixed(1) + 'px "Barlow Condensed","Barlow",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    const tw = Math.max(c.measureText(name).width, sub ? sub.length * fs * .4 : 0) + fs, th = fs * (sub ? 2.15 : 1.5), y0 = ty - th - fs * .35;
+    c.globalAlpha = al * .86; c.fillStyle = '#0A0F14'; rr(c, tx - tw / 2, y0, tw, th, 4); c.fill();
+    c.globalAlpha = al; c.fillStyle = '#E8EEF2'; c.fillText(name, tx, y0 + fs * .78);
+    if (sub) { c.fillStyle = n[8] === 'HOST' ? '#FFB020' : '#93A4B1'; c.font = '500 ' + (fs * .64).toFixed(1) + 'px "JetBrains Mono",monospace'; c.fillText(sub, tx, y0 + fs * 1.62); }
+  }
+  c.globalAlpha = 1;
+});
+
+/* Beschriftungen im Canvas folgen der Sprache */
+hooks.lang.push(() => { for (const id of ['mariusos', 'homelab']) if (scenes[id]) paint(scenes[id], now()); });
 
 /* MyPocketFactory: eine kleine Fabrik aus den Icons des Spiels. Als Fläche steht nur die erste Kette (Steinbruch, Ofen, Exportstation).
    Beim Öffnen wächst das Grundstück, und weitere Maschinen fallen an ihren Platz. Takte und Preise stammen aus den Rezepten des Spiels. */
@@ -2893,6 +3335,7 @@ function copyText(btn) {
     el('ade').textContent = de; el('aen').textContent = en;
     $$('[data-mp]', box).forEach(b => { const n = v[b.dataset.mp] + +b.dataset.d; b.disabled = n < 1 || n > max[b.dataset.mp]; });
   }
+  doc.addEventListener('click', ev => { const b = ev.target.closest('[data-mos]'); if (b) setMos(b.dataset.mos); });
   box.addEventListener('click', ev => { const b = ev.target.closest('[data-mp]'); if (!b || b.disabled) return; v[b.dataset.mp] += +b.dataset.d; calc(); });
   calc();
   /* wie im Spiel: Wer zurückkommt, sieht, was die Fabrik in der Zwischenzeit verdient hat */
