@@ -44,3 +44,15 @@ Quelle: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-gi
 - Stimmen LinkedIn- und GitHub-Adresse im Abschnitt «Kontakt und Links»?
 - Sind die Angaben zu Digitec Galaxus so in Ordnung für eine öffentliche Seite?
 - Sobald die Domain feststeht: in `index.html` im `<head>` `og:url`, `og:image` und `<link rel="canonical">` mit der vollen Adresse ergänzen.
+
+## Suchmaschinen und Link-Vorschau
+
+- Titel, Beschreibung, `canonical`, Open-Graph-Angaben und die strukturierten Daten (JSON-LD: WebSite, ProfilePage, Person) stehen im `<head>` von `index.html`.
+- `img/og.png` (1200 × 630) ist das Bild für Link-Vorschauen. Wer es ändert, sollte den Dateinamen behalten oder die Adresse in `og:image` anpassen.
+- `robots.txt` und `sitemap.xml` liegen im Hauptverzeichnis. In der Sitemap steht nur die Startseite, weil die Projektseiten über `#name` auf derselben Adresse liegen. Nach grösseren Änderungen `lastmod` nachziehen.
+- `CNAME` enthält die Domain für GitHub Pages und muss im Repo bleiben.
+
+## MyPocketFactory
+
+- `img/mpf-atlas.webp` enthält die Maschinen und Items für die gezeichnete Fabrik, `img/mpf-icons.webp` die Icons im Text. Beide sind aus den Icons des Spiels erzeugt (192 px, aus den 3D-Modellen gerendert).
+- Die Fabrik ist in `index.html` im Skript unter «MyPocketFactory» beschrieben: `MPF.tiles` (was auf welchem Feld steht) und `MPF.flows` (welche Ware wohin läuft, mit Takt und Preis aus den Rezepten des Spiels).
