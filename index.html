@@ -194,15 +194,27 @@ html.city-on .stage .pp:not(.open),html.city-on .stage-deco{visibility:hidden}
 .xw.is-below:not(.is-narrow) .xw-card{grid-template-columns:minmax(0,1fr);max-width:760px}
 .xw.is-narrow .xw-frame{border-radius:22px}
 /* schmal sind die Schilder kleiner. Zum Tippen reicht das ganze Gebäude. */
-.xw.is-narrow .xw-pin{min-height:28px;padding:4px 9px;border-radius:11px;border-width:1.5px}
-.xw.is-narrow .xw-pin b{font-size:.78rem}
+.xw.is-narrow .xw-pin{min-height:25px;padding:3px 8px;border-radius:10px;border-width:1.5px}
+.xw.is-narrow .xw-pin b{font-size:.74rem}
 .xw.is-narrow .xw-pin::after{bottom:-5px;width:9px;height:9px;margin-left:-4.5px}
-.xw.is-narrow .xw-pin.is-side::after{display:none}
 .xw-note[hidden]{display:none}
 @media (max-width:359px){.xw.is-narrow .xw-pin{padding:3px 7px}.xw.is-narrow .xw-pin b{font-size:.7rem}}
 @media (prefers-reduced-motion:reduce){.xw-pin,.xw-tools button,.xw-go,.xw-switch button{transition:none}}
 .xw-coarse{display:none}
 @media not ((hover:hover) and (pointer:fine)){.xw-fine{display:none}.xw-coarse{display:inline}}
+/* Schmale Anordnung: Die Stadt lässt sich drehen. Seitliches Wischen gehört der Stadt, senkrechtes der Seite. */
+.xw-frame{touch-action:pan-y} /* zwei Finger zoomen die Stadt, nicht die Seite */
+.xw.is-narrow .xw-frame:not(.is-over):not(.is-pan) .xw-cv{cursor:grab}
+.xw.is-narrow .xw-frame.is-spin .xw-cv{cursor:grabbing}
+.xw-reset{position:absolute;right:10px;bottom:10px;z-index:3;display:none;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:13px;background:var(--xw-card);color:var(--xw-ink);box-shadow:0 3px 0 rgba(43,29,18,.14);cursor:pointer;transition:transform .14s var(--e-out),box-shadow .14s var(--e-out)}
+.xw-reset svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.xw-reset:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(43,29,18,.14)}
+.xw-reset:focus-visible{outline:3px solid var(--xw-ink);outline-offset:2px}
+.xw.is-narrow .xw-frame.is-moved .xw-reset{display:grid}
+@media not ((hover:hover) and (pointer:fine)){.xw-frame.is-moved .xw-reset{display:grid}} /* breit mit Fingern (Tablet): Die Zoom-Knöpfe fehlen dort, der Rückweg nicht */
+.xw-turn{display:none}
+.xw.is-narrow .xw-turn{display:inline}
+@media (prefers-reduced-motion:reduce){.xw-reset{transition:none}}
 </style>
 </head>
 <body>
@@ -224,6 +236,7 @@ html.city-on .stage .pp:not(.open),html.city-on .stage-deco{visibility:hidden}
   <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
   <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3.5h10V9"/><path d="M7 17.5H5a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4.5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v6.5H7z"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-iso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
@@ -389,7 +402,7 @@ h3{font-size:clamp(1.45rem,2.8vw,2rem);font-weight:700}
   <a class="brand" href="#start"><span class="brand-mark" aria-hidden="true">MK</span><span class="brand-name">Marius König</span></a>
   <nav class="nav" aria-label="Hauptnavigation" data-label-de="Hauptnavigation" data-label-en="Main navigation">
     <a href="#projekte"><span lang="de">Projekte</span><span lang="en">Projects</span></a>
-    <a href="#cv" data-cv data-label-de="Lebenslauf auf einer Seite" data-label-en="CV on one page" aria-label="Lebenslauf auf einer Seite">CV</a>
+    <a href="#cv" data-cv data-label-de="Lebenslauf öffnen" data-label-en="Open the CV" aria-label="Lebenslauf öffnen">CV</a>
     <a href="#werdegang"><span lang="de">Werdegang</span><span lang="en">Background</span></a>
     <a href="#skills">Skills</a>
     <a href="#links"><span lang="de">Kontakt</span><span lang="en">Contact</span></a>
@@ -682,13 +695,14 @@ h3{font-size:clamp(1.45rem,2.8vw,2rem);font-weight:700}
         <button type="button" data-xw-zoom="0" aria-label="Ganze Stadt zeigen" data-label-de="Ganze Stadt zeigen" data-label-en="Show the whole city"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></button>
       </div>
       <p class="xw-tip"><span lang="de">Zoomen: Strg und Mausrad. Verschieben: ziehen.</span><span lang="en">Zoom: Ctrl and wheel. Move: drag.</span></p>
+      <button type="button" class="xw-reset" aria-label="Ansicht zurücksetzen" data-label-de="Ansicht zurücksetzen" data-label-en="Reset the view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg></button>
     </div>
     <div class="xw-card" id="xw-card" aria-live="polite">
       <div class="xw-card-0">
         <p class="xw-k"><i></i>Explore my world</p>
         <h3><span lang="de">Sechs Projekte, eine Stadt</span><span lang="en">Six projects, one city</span></h3>
-        <p lang="de"><span class="xw-fine">Fahr mit der Maus über ein Gebäude. Ein Klick öffnet das Projekt.</span><span class="xw-coarse">Tippe auf ein Gebäude, um zu sehen, was dahintersteckt.</span></p>
-        <p lang="en"><span class="xw-fine">Move the mouse over a building. A click opens the project.</span><span class="xw-coarse">Tap a building to see what is behind it.</span></p>
+        <p lang="de"><span class="xw-fine">Fahr mit der Maus über ein Gebäude. Ein Klick öffnet das Projekt.<span class="xw-turn"> Ziehen dreht die Stadt.</span></span><span class="xw-coarse">Tippe auf ein Gebäude, um zu sehen, was dahintersteckt.<span class="xw-turn"> Seitlich wischen dreht die Stadt, zwei Finger zoomen.</span></span></p>
+        <p lang="en"><span class="xw-fine">Move the mouse over a building. A click opens the project.<span class="xw-turn"> Drag to turn the city.</span></span><span class="xw-coarse">Tap a building to see what is behind it.<span class="xw-turn"> Swipe sideways to turn the city, pinch to zoom.</span></span></p>
         <p class="xw-hint"><span class="xw-leg"><span lang="de">Technische Verbindung zwischen zwei Projekten</span><span lang="en">Technical connection between two projects</span></span></p>
       </div>
       <div class="xw-card-1" hidden>
@@ -1836,7 +1850,7 @@ h3{font-size:clamp(1.45rem,2.8vw,2rem);font-weight:700}
     .lb-inspect{left:var(--gut);right:var(--gut);width:auto;bottom:auto;top:calc(100% - var(--S) + var(--bar-h) + 62px);padding:11px 14px}
     .lb-inspect b{font-size:1.15rem}
     .t-card{grid-template-columns:minmax(0,1fr)}
-    .lb-pick{flex-wrap:nowrap;overflow-x:auto;justify-self:stretch;min-width:0;margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px;scrollbar-width:none}
+    .lb-pick{flex-wrap:nowrap;overflow-x:auto;touch-action:pan-x;justify-self:stretch;min-width:0;margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px;scrollbar-width:none} /* pan-x: seitlich scrollt die Zeile, senkrecht blättert die Tour */
     .lb-pick::-webkit-scrollbar{display:none}
     .lb-pick button{min-height:44px}
   }
@@ -3083,7 +3097,7 @@ h3{font-size:clamp(1.45rem,2.8vw,2rem);font-weight:700}
     <h2><span lang="de">Werdegang</span><span lang="en">Background</span></h2>
     <p lang="de">Seit der Matura 2023 läuft vieles parallel: Firma, Militärdienst, Job und Studium.</p>
     <p lang="en">Since graduating from high school in 2023, a lot has been running in parallel: the company, military service, a job and university.</p>
-    <p class="sec-cv"><a href="#cv" data-cv><span lang="de">Alles auf einer Seite: Lebenslauf öffnen</span><span lang="en">Everything on one page: open the CV</span></a></p>
+    <p class="sec-cv"><a href="#cv" data-cv><span lang="de">Alles auf zwei Seiten: Lebenslauf öffnen</span><span lang="en">Everything on two pages: open the CV</span></a></p>
   </div>
   <div class="gantt" role="img" aria-label="Zeitachse von Juli 2023 bis Dezember 2026" data-label-de="Zeitachse von Juli 2023 bis Dezember 2026: PartyUp seit November 2023, Manor im Winter 2023 und 2024, Militärdienst Januar bis November 2024, Digitec Galaxus seit März 2025, Studium an der HSG seit 2025" data-label-en="Timeline from July 2023 to December 2026: PartyUp since November 2023, Manor in winter 2023 and 2024, military service January to November 2024, Digitec Galaxus since March 2025, studies at HSG since 2025">
     <div class="g-row g-scale"><span class="g-name"></span><span class="g-track"><span style="--x:0%">2023</span><span style="--x:14.29%">2024</span><span style="--x:42.86%">2025</span><span style="--x:71.43%">2026</span></span></div>
@@ -3227,7 +3241,7 @@ h3{font-size:clamp(1.45rem,2.8vw,2rem);font-weight:700}
           <a href="mailto:konigm.07@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span class="hub-t">E-Mail</span><span class="hub-u">konigm.07@gmail.com</span></a>
           <button type="button" class="btn" id="copy-mail" data-copy="konigm.07@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-l"><span lang="de">Kopieren</span><span lang="en">Copy</span></span></button>
         </li>
-        <li><a href="#cv" data-cv><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><span class="hub-t"><span lang="de">Lebenslauf</span><span lang="en">CV</span></span><span class="hub-u"><span lang="de">eine Seite, auch als PDF</span><span lang="en">one page, also as PDF</span></span></a></li>
+        <li><a href="#cv" data-cv><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><span class="hub-t"><span lang="de">Lebenslauf</span><span lang="en">CV</span></span><span class="hub-u"><span lang="de">zwei Seiten, auch als PDF</span><span lang="en">two pages, also as PDF</span></span></a></li>
         <li><a href="https://www.linkedin.com/in/marius-alexander-oskar-koenig/" rel="me noopener"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg><span class="hub-t">LinkedIn</span><span class="hub-u">linkedin.com/in/marius-alexander-oskar-koenig</span></a></li>
         <li><a href="https://github.com/iTzMarsi" rel="me noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg><span class="hub-t">GitHub</span><span class="hub-u">github.com/iTzMarsi</span></a></li>
         <li><a href="https://party-up.ch" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span class="hub-t">PartyUp</span><span class="hub-u">party-up.ch</span></a></li>
@@ -3257,16 +3271,16 @@ h3{font-size:clamp(1.45rem,2.8vw,2rem);font-weight:700}
   <button type="button" class="dock-x" id="dock-hide" aria-label="Umschalter ausblenden" data-label-de="Umschalter ausblenden, kommt beim Neuladen zurück" data-label-en="Hide the switcher, it returns on reload"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
 </div>
 <style>
-/* ---------- Lebenslauf (#cv): eine klassische Seite, unabhängig vom gewählten Design, ohne Animation und druckbar ---------- */
+/* ---------- Lebenslauf (#cv): der Lebenslauf von Marius, Seite für Seite als Bild aus seinem PDF. Eigene Ebene, unabhängig vom gewählten Design, ohne Animation. ---------- */
 .lv{--lv-ink:#15181C;--lv-mut:#56606B;--lv-hair:#D6DAE0;--lv-acc:#0E5A66;position:fixed;inset:0;z-index:1200;overflow:auto;overscroll-behavior:contain;background:#E6E8EB;color:var(--lv-ink);font:400 15.5px/1.5 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;-webkit-text-size-adjust:100%}
 .lv[hidden]{display:none}
 html.cv-open{overflow:hidden}
 .lv *{box-sizing:border-box}
-.lv p,.lv li{text-wrap:wrap;max-width:none}
-.lv a{color:var(--lv-acc);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
 .lv a:focus-visible,.lv button:focus-visible{outline:2px solid var(--lv-acc);outline-offset:2px}
-.lv-bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px max(12px,calc((100% - 860px)/2));background:rgba(230,232,235,.94);border-bottom:1px solid var(--lv-hair)}
-.lv-bar-t{margin-right:auto;font:600 1rem/1.2 "Source Serif 4",Georgia,serif}
+.lv-bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px max(12px,calc((100% - 920px)/2));background:rgba(230,232,235,.94);border-bottom:1px solid var(--lv-hair)}
+/* Überschrift: Die fünf Designs geben h2 eigene Schriften, Zeichen davor und Schatten. Hier gilt nur die Leiste. */
+#cv .lv-bar-t{margin:0 auto 0 0;font:600 1rem/1.2 "Source Serif 4",Georgia,serif;font-stretch:100%;letter-spacing:0;text-transform:none;text-shadow:none;-webkit-text-stroke:0;color:var(--lv-ink)}
+#cv .lv-bar-t::before,#cv .lv-bar-t::after{content:none}
 .lv-lang{display:inline-flex;border:1px solid #AEB5BE;border-radius:6px;overflow:hidden}
 .lv-lang button{min-width:44px;min-height:40px;padding:0 10px;border:0;background:#fff;color:var(--lv-ink);font:600 .86rem/1 "Source Sans 3",system-ui,sans-serif;cursor:pointer}
 .lv-lang button[aria-pressed="true"]{background:var(--lv-ink);color:#fff}
@@ -3276,189 +3290,60 @@ html.cv-open{overflow:hidden}
 .lv-btn .ic{width:1.05em;height:1.05em}
 .lv-btn.is-main{background:var(--lv-ink);border-color:var(--lv-ink);color:#fff}
 .lv a.lv-btn.is-main{color:#fff}
-.lv-sheet{width:min(860px,calc(100% - 24px));margin:18px auto 64px;padding:clamp(22px,5vw,54px) clamp(18px,5.6vw,62px) clamp(22px,4vw,44px);background:#fff;box-shadow:0 1px 2px rgba(15,20,30,.08),0 14px 44px rgba(15,20,30,.11)}
-/* Überschriften: Die fünf Designs geben h2 und h3 eigene Schriften, Zeichen davor und Schatten. Hier gilt nur das Blatt. */
-#cv h2,#cv h3{font-stretch:100%;text-transform:none;text-shadow:none;-webkit-text-stroke:0;text-wrap:wrap}
-#cv h2::before,#cv h2::after,#cv h3::before,#cv h3::after{content:none}
-#cv .lv-name{margin:0;font:600 clamp(1.95rem,5.4vw,2.5rem)/1.08 "Source Serif 4",Georgia,serif;letter-spacing:-.01em;color:var(--lv-ink)}
-.lv-role{margin:.35em 0 0;font-size:1.08em;line-height:1.35;color:var(--lv-ink)}
-.lv-contact{display:flex;flex-wrap:wrap;gap:.15em 1.15em;margin:.7em 0 0;padding:.7em 0 0;border-top:2px solid var(--lv-ink);list-style:none;font-size:.93em;color:var(--lv-mut)}
-.lv-sec{margin-top:1.3em}
-#cv .lv-sec>h3{margin:0 0 .5em;padding-bottom:.22em;border-bottom:1px solid var(--lv-hair);font:600 1.08em/1.25 "Source Serif 4",Georgia,serif;letter-spacing:0;color:var(--lv-ink)}
-.lv-sec p{margin:0}
-.lv-item{display:grid;grid-template-columns:9.6em minmax(0,1fr);gap:0 1.1em;padding:.32em 0;break-inside:avoid}
-.lv-when{color:var(--lv-mut);font-size:.92em;font-variant-numeric:tabular-nums;padding-top:.06em}
-.lv-t b{font-weight:650}
-.lv-item ul{margin:.18em 0 0;padding-left:1.05em}
-.lv-item li{margin:.06em 0}
-.lv-item li::marker{color:var(--lv-acc)}
-.lv-note{color:var(--lv-mut);font-size:.93em}
-.lv-tag{color:var(--lv-mut);white-space:nowrap}
-.lv-foot{margin-top:1.5em;padding-top:.6em;border-top:1px solid var(--lv-hair);display:flex;flex-wrap:wrap;gap:.2em 1.2em;justify-content:space-between;color:var(--lv-mut);font-size:.86em}
+/* Die Seiten: A4, so breit wie das Fenster erlaubt. Bis das Bild da ist, steht das Blatt schon in seinen Flächen da (dunkle Leiste, grüne Linie), darum springt nichts. */
+.lv-pages{display:grid;gap:clamp(12px,2.4vw,22px);width:min(920px,calc(100% - 24px));margin:clamp(12px,2.4vw,22px) auto 0}
+.lv-page{margin:0;aspect-ratio:1800/2546;background-color:#fff;box-shadow:0 1px 2px rgba(15,20,30,.08),0 14px 44px rgba(15,20,30,.13)}
+.lv-page.is-1{background:linear-gradient(#8B8680 18.03%,#7AC943 0 18.54%,#3F4045 0) 0 0/32.72% 100% no-repeat #fff}
+.lv-page.is-2{background:linear-gradient(#3F4045 10.05%,#7AC943 0 10.65%,#fff 0)}
+.lv-page img{display:block;width:100%;height:100%}
+.lv-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;width:min(920px,calc(100% - 24px));margin:20px auto 56px;color:var(--lv-mut);font-size:.93em}
+.lv-end p{margin:0;max-width:none;text-align:center;text-wrap:balance}
 @media (max-width:600px){
   .lv{font-size:15px}
-  .lv-item{grid-template-columns:minmax(0,1fr);padding:.45em 0}
-  .lv-when{font-size:.86em}
   .lv-bar{justify-content:flex-end;gap:6px}
-  .lv-bar-t,.lv-x{display:none}
+  .lv-x{display:none}
+  #cv .lv-bar-t{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap} /* bleibt der Name des Dialogs, nur ohne Platz */
   .lv-btn{padding:0 11px}
   .lv-btn.is-main{min-width:44px;justify-content:center}
 }
 @media print{
-  @page{size:A4;margin:12mm 15mm 10mm}
+  @page{size:A4;margin:0}
   html.cv-open,html.cv-open body{height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important}
   html.cv-open body>*:not(#cv){display:none!important}
-  html.cv-open .lv{position:static;overflow:visible;background:#fff;font-size:9.7pt;line-height:1.36}
-  .lv-bar{display:none!important}
-  .lv-sheet{width:auto;margin:0;padding:0;box-shadow:none}
-  .lv a{color:var(--lv-ink);text-decoration:none}
-  #cv .lv-name{font-size:23pt}
-  .lv-sec{margin-top:.9em}
-  .lv-item{padding:.2em 0}
-  .lv-foot{margin-top:.9em;padding-top:.45em}
+  html.cv-open .lv{position:static;overflow:visible;background:#fff}
+  .lv-bar,.lv-end{display:none!important}
+  /* Ausdruck der Ansicht (wo das PDF nicht direkt gedruckt werden kann): je Seite ein Blatt, randlos. Einen Hauch niedriger als das Blatt, sonst rutscht ein Rest auf ein leeres drittes. */
+  .lv-pages{display:block;width:auto;margin:0}
+  .lv-page{width:210mm;height:296.4mm;aspect-ratio:auto;box-shadow:none;overflow:hidden;break-inside:avoid;background:none!important}
+  .lv-page.is-1{break-after:page}
+  .lv-page img{width:100%;height:100%;object-fit:contain}
 }
 </style>
 
 <section class="lv" id="cv" hidden role="dialog" aria-modal="true" aria-labelledby="cv-name">
   <div class="lv-bar">
-    <span class="lv-bar-t"><span lang="de">Lebenslauf</span><span lang="en">CV</span></span>
+    <h2 class="lv-bar-t" id="cv-name"><span lang="de">Lebenslauf</span><span lang="en">CV</span></h2>
     <div class="lv-lang" role="group" aria-label="Sprache / Language"><button type="button" data-setlang="de" aria-pressed="true" aria-label="Deutsch">DE</button><button type="button" data-setlang="en" aria-pressed="false" aria-label="English">EN</button></div>
-    <a class="lv-btn" lang="de" href="cv/Marius_Koenig_CV_DE.pdf" download><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>PDF</a>
-    <a class="lv-btn" lang="en" href="cv/Marius_Koenig_CV_EN.pdf" download><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>PDF</a>
-    <button type="button" class="lv-btn" data-cv-print><span lang="de">Drucken</span><span lang="en">Print</span></button>
+    <a class="lv-btn" lang="de" href="cv/Marius_Koenig_CV_DE.pdf" download aria-label="Lebenslauf als PDF herunterladen"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>PDF</a>
+    <a class="lv-btn" lang="en" href="cv/Marius_Koenig_CV_EN.pdf" download aria-label="Download the CV as a PDF"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>PDF</a>
+    <button type="button" class="lv-btn" data-cv-print aria-label="Lebenslauf drucken" data-label-de="Lebenslauf drucken" data-label-en="Print the CV"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg><span class="lv-x"><span lang="de">Drucken</span><span lang="en">Print</span></span></button>
     <button type="button" class="lv-btn is-main" data-cv-close aria-label="Lebenslauf schliessen" data-label-de="Lebenslauf schliessen" data-label-en="Close the CV"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg><span class="lv-x"><span lang="de">Schliessen</span><span lang="en">Close</span></span></button>
   </div>
-  <article class="lv-sheet">
-    <header>
-      <h2 class="lv-name" id="cv-name">Marius König</h2>
-      <p class="lv-role" lang="de">Informatikstudent an der Universität St. Gallen (HSG) und Gründer von PartyUp</p>
-      <p class="lv-role" lang="en">Computer science student at the University of St. Gallen (HSG) and founder of PartyUp</p>
-      <ul class="lv-contact">
-        <li><span lang="de">Ostschweiz und Zürich</span><span lang="en">Eastern Switzerland and Zurich</span></li>
-        <li><a href="mailto:konigm.07@gmail.com">konigm.07@gmail.com</a></li>
-        <li><a href="https://www.linkedin.com/in/marius-alexander-oskar-koenig/" rel="noopener">linkedin.com/in/marius-alexander-oskar-koenig</a></li>
-        <li><a href="https://github.com/iTzMarsi" rel="noopener">github.com/iTzMarsi</a></li>
-        <li><a href="https://marius-koenig.ch/">marius-koenig.ch</a></li>
-      </ul>
-    </header>
-
-    <section class="lv-sec">
-      <h3><span lang="de">Profil</span><span lang="en">Profile</span></h3>
-      <p lang="de">Ich baue Apps und die Systeme dahinter, vom Datenimport bis zum Release im App Store. Mit PartyUp betreibe ich seit 2023 eine eigene Plattform mit echten Nutzerinnen und Nutzern, daneben ein Homelab und weitere Projekte. Offen für Praktika, Werkstudentenstellen und Projektanfragen.</p>
-      <p lang="en">I build apps and the systems behind them, from the data import to the App Store release. With PartyUp I have been running my own platform with real users since 2023, next to a homelab and further projects. Open to internships, working-student positions and project requests.</p>
-    </section>
-
-    <section class="lv-sec">
-      <h3><span lang="de">Praxis</span><span lang="en">Experience</span></h3>
-      <div class="lv-item">
-        <p class="lv-when"><span lang="de">Nov. 2023 bis heute</span><span lang="en">Nov 2023 to present</span></p>
-        <div>
-          <p class="lv-t"><b><span lang="de">Gründer und Lead Developer</span><span lang="en">Founder and lead developer</span></b>, Up Corp KLG (<a href="https://marius-koenig.ch/#partyup" data-goto="partyup">PartyUp</a>)</p>
-          <ul lang="de">
-            <li>Party-Plattform aus der Schweiz: App für iOS und Android, Web-App und Werkzeuge für Veranstalter.</li>
-            <li>Produktkonzept, Datenmodell, App-Logik, Import der Events, Suche und Betrieb aus einer Hand.</li>
-            <li>25 Versionen im App Store, 1’837 Accounts und 1’940 kommende Events (Stand 18. Dezember 2026).</li>
-            <li>Bei Google und Bing für «Party App Schweiz» meist auf Platz 1 (eigene Tests, Dezember 2026).</li>
-          </ul>
-          <ul lang="en">
-            <li>Party platform from Switzerland: app for iOS and Android, web app and tools for organizers.</li>
-            <li>Product concept, data model, app logic, event import, search and operations, end to end.</li>
-            <li>25 versions on the App Store, 1,837 accounts and 1,940 upcoming events (as of 18 December 2026).</li>
-            <li>Mostly ranked first on Google and Bing for “Party App Schweiz” (own tests, December 2026).</li>
-          </ul>
-        </div>
-      </div>
-      <div class="lv-item">
-        <p class="lv-when"><span lang="de">März 2025 bis heute</span><span lang="en">Mar 2025 to present</span></p>
-        <div>
-          <p class="lv-t"><b><span lang="de">Verkauf und Service</span><span lang="en">Retail sales and service</span></b>, Digitec Galaxus AG, Winterthur</p>
-          <ul lang="de">
-            <li>Beratung, Verkauf und Service für Unterhaltungselektronik und Technik.</li>
-            <li>Drei Hilfsskripte für den Alltag im Laden (JavaScript-Userscripts und Python).</li>
-          </ul>
-          <ul lang="en">
-            <li>Advice, sales and service for consumer electronics and technology.</li>
-            <li>Three helper scripts for daily work in the store (JavaScript userscripts and Python).</li>
-          </ul>
-        </div>
-      </div>
-      <div class="lv-item">
-        <p class="lv-when"><span lang="de">Jan. bis Nov. 2024</span><span lang="en">Jan to Nov 2024</span></p>
-        <div><p class="lv-t"><b><span lang="de">Übermittlungspionier</span><span lang="en">Telematics pioneer</span></b>, <span lang="de">Schweizer Armee</span><span lang="en">Swiss Armed Forces</span> <span class="lv-note"><span lang="de">(Militärdienst, Übermittlung und Telematik)</span><span lang="en">(military service, signals and telematics)</span></span></p></div>
-      </div>
-      <div class="lv-item">
-        <p class="lv-when"><span lang="de">Winter 2023/24, 2024/25</span><span lang="en">Winters 2023/24, 2024/25</span></p>
-        <div><p class="lv-t"><b><span lang="de">Aushilfe im Weihnachtsgeschäft</span><span lang="en">Christmas retail assistant</span></b>, Manor, Frauenfeld</p></div>
-      </div>
-    </section>
-
-    <section class="lv-sec">
-      <h3><span lang="de">Ausbildung</span><span lang="en">Education</span></h3>
-      <div class="lv-item">
-        <p class="lv-when"><span lang="de">2025 bis heute</span><span lang="en">2025 to present</span></p>
-        <div>
-          <p class="lv-t"><b><span lang="de">B.Sc. Informatik</span><span lang="en">B.Sc. Computer Science</span></b>, <span lang="de">Universität St. Gallen (HSG)</span><span lang="en">University of St. Gallen (HSG)</span></p>
-          <p class="lv-note" lang="de">Schwerpunkte: Software Engineering, Datenbanken, Netzwerke, verteilte Systeme, Algorithmen und theoretische Informatik.</p>
-          <p class="lv-note" lang="en">Focus: software engineering, databases, networks, distributed systems, algorithms and theoretical computer science.</p>
-        </div>
-      </div>
-      <div class="lv-item">
-        <p class="lv-when"><span lang="de">Juli 2023</span><span lang="en">July 2023</span></p>
-        <div><p class="lv-t"><b><span lang="de">Matura</span><span lang="en">Swiss Matura</span></b>, <span lang="de">Schwerpunkt Wirtschaft und Recht, Kantonsschule Büelrain, Winterthur</span><span lang="en">focus on economics and law, Kantonsschule Büelrain, Winterthur</span></p></div>
-      </div>
-    </section>
-
-    <section class="lv-sec">
-      <h3><span lang="de">Weitere Projekte</span><span lang="en">Further projects</span></h3>
-      <div class="lv-item">
-        <p class="lv-when"><a href="https://marius-koenig.ch/#sortup" data-goto="sortup">SortUp</a></p>
-        <div><p lang="de">Scanner-App für Sammelkarten, gemeinsam mit Sören Rechberger. iOS im App Store, Android im geschlossenen Test. Flutter, Google ML Kit. <span class="lv-tag">AI-assisted Development.</span></p>
-          <p lang="en">Scanner app for trading cards, together with Sören Rechberger. iOS on the App Store, Android in closed testing. Flutter, Google ML Kit. <span class="lv-tag">AI-assisted development.</span></p></div>
-      </div>
-      <div class="lv-item">
-        <p class="lv-when"><a href="https://marius-koenig.ch/#homelab" data-goto="homelab">Homelab</a></p>
-        <div><p lang="de">Mini-PC mit Proxmox, 7 Container und 2 virtuelle Maschinen, Zugriff nur über ein privates Netz. Selbst aufgebaut und betrieben. <span class="lv-tag">Infrastructure Engineering.</span></p>
-          <p lang="en">Mini PC running Proxmox, 7 containers and 2 virtual machines, reachable only through a private network. Built and operated by me. <span class="lv-tag">Infrastructure engineering.</span></p></div>
-      </div>
-      <div class="lv-item">
-        <p class="lv-when"><a href="https://marius-koenig.ch/#mariusos" data-goto="mariusos">MariusOS</a></p>
-        <div><p lang="de">Selbst gehostetes Personal OS mit KI-Agenten, die nach festen Freigaberegeln mitarbeiten. Im Bau seit Dezember 2026. Next.js, TypeScript, PostgreSQL. <span class="lv-tag">Agentic Development.</span></p>
-          <p lang="en">Self-hosted personal OS with AI agents that work under fixed approval rules. In progress since December 2026. Next.js, TypeScript, PostgreSQL. <span class="lv-tag">Agentic development.</span></p></div>
-      </div>
-      <div class="lv-item">
-        <p class="lv-when"><span lang="de">Spiele</span><span lang="en">Games</span></p>
-        <div><p lang="de"><a href="https://marius-koenig.ch/#mypocketfactory" data-goto="mypocketfactory">MyPocketFactory</a> (Fabrik-Spiel fürs Handy) und <a href="https://marius-koenig.ch/#exponential-power" data-goto="exponential-power">Exponential Power</a> (Idle-Spiel), beide mit Unity und C#. <span class="lv-tag">AI-assisted Development.</span></p>
-          <p lang="en"><a href="https://marius-koenig.ch/#mypocketfactory" data-goto="mypocketfactory">MyPocketFactory</a> (factory game for phones) and <a href="https://marius-koenig.ch/#exponential-power" data-goto="exponential-power">Exponential Power</a> (idle game), both in Unity and C#. <span class="lv-tag">AI-assisted development.</span></p></div>
-      </div>
-    </section>
-
-    <section class="lv-sec">
-      <h3><span lang="de">Kenntnisse</span><span lang="en">Skills</span></h3>
-      <div class="lv-item">
-        <p class="lv-when"><span lang="de">Sprachen (Code)</span><span lang="en">Languages (code)</span></p>
-        <div><p>Dart, Python, JavaScript (Node.js), TypeScript, C#, Java, SQL, HTML, CSS</p></div>
-      </div>
-      <div class="lv-item">
-        <p class="lv-when"><span lang="de">Plattformen</span><span lang="en">Platforms</span></p>
-        <div><p>Flutter, FlutterFlow, Firebase (Firestore), Unity, Next.js, Proxmox, Linux, Google ML Kit</p></div>
-      </div>
-      <div class="lv-item">
-        <p class="lv-when"><span lang="de">Werkzeuge</span><span lang="en">Tools</span></p>
-        <div><p>Git, GitHub Actions, REST APIs, ETL, Jira, Confluence</p></div>
-      </div>
-      <div class="lv-item">
-        <p class="lv-when"><span lang="de">Sprachen</span><span lang="en">Languages</span></p>
-        <div><p lang="de">Deutsch (Muttersprache), Englisch (fliessend), Französisch (fortgeschritten)</p><p lang="en">German (native), English (fluent), French (advanced)</p></div>
-      </div>
-      <div class="lv-item">
-        <p class="lv-when"><span lang="de">Arbeitsweise</span><span lang="en">How I work</span></p>
-        <div><p lang="de">Produktkonzept, Architektur, Datenmodell, Tests und Betrieb stammen von mir. Umgesetzt wird je nach Projekt mit Low-Code oder mit KI-Werkzeugen nach meinen Vorgaben. Was entsteht, prüfe ich vor dem Release.</p>
-          <p lang="en">Product concept, architecture, data model, testing and operations are mine. Depending on the project, the build uses low-code or AI tools following my specifications. I review the result before it ships.</p></div>
-      </div>
-    </section>
-
-    <p class="lv-foot"><span><span lang="de">Stand: Dezember 2026</span><span lang="en">As of December 2026</span></span><span><span lang="de">Alle Projekte mit Details auf marius-koenig.ch</span><span lang="en">All projects in detail at marius-koenig.ch</span></span></p>
-  </article>
+  <!-- Die Bilder stammen aus der öffentlichen Fassung der PDFs (srcx/cv_pages.py). Sie laden erst, wenn der Lebenslauf geöffnet wird, und nur in der gewählten Sprache.
+       «PDF» lädt die Datei, «Drucken» druckt sie (printCv im Skript). -->
+  <div class="lv-pages">
+    <figure class="lv-page is-1" lang="de"><img src="cv/Marius_Koenig_CV_DE-1.webp" width="1800" height="2546" loading="lazy" decoding="async" alt="Lebenslauf von Marius König, Seite 1 von 2. Links Foto, Kontakt, Kernkompetenzen, technisches Toolkit, Sprachen und Interessen. Rechts Profil, berufliche Highlights, Ausbildung und Stärken."></figure>
+    <figure class="lv-page is-2" lang="de"><img src="cv/Marius_Koenig_CV_DE-2.webp" width="1800" height="2546" loading="lazy" decoding="async" alt="Lebenslauf von Marius König, Seite 2 von 2. Berufserfahrung, unternehmerische und Projekterfahrung, Ausbildung und technische Kenntnisse."></figure>
+    <figure class="lv-page is-1" lang="en"><img src="cv/Marius_Koenig_CV_EN-1.webp" width="1800" height="2546" loading="lazy" decoding="async" alt="CV of Marius König, page 1 of 2. Left: photo, contact, core strengths, technical toolkit, languages and interests. Right: profile, experience highlights, education and strengths."></figure>
+    <figure class="lv-page is-2" lang="en"><img src="cv/Marius_Koenig_CV_EN-2.webp" width="1800" height="2546" loading="lazy" decoding="async" alt="CV of Marius König, page 2 of 2. Professional experience, entrepreneurial and project experience, education and technical skills."></figure>
+  </div>
+  <div class="lv-end">
+    <p lang="de">Die Seiten sind Bilder. Text zum Markieren und Kopieren steht im PDF.</p>
+    <p lang="en">The pages are images. Text you can select and copy is in the PDF.</p>
+    <a class="lv-btn" lang="de" href="cv/Marius_Koenig_CV_DE.pdf" download><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>PDF herunterladen</a>
+    <a class="lv-btn" lang="en" href="cv/Marius_Koenig_CV_EN.pdf" download><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Download PDF</a>
+    <button type="button" class="lv-btn" data-cv-print><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg><span lang="de">Drucken</span><span lang="en">Print</span></button>
+  </div>
 </section>
 <script>
 (() => {
@@ -3996,25 +3881,26 @@ LAB.by = {}; LAB.n.forEach(n => { LAB.by[n[0]] = n; });
 LAB.c.forEach(cb => { const a = LAB.by[cb[0]], b = LAB.by[cb[1]], P = [[a[1], a[2]]].concat(cb[4], [[b[1], b[2]]]), L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); cb.P = P; cb.L = L; });
 /* Kapitel rasten ein: In einer Tour führt ein Dreh am Mausrad oder eine Pfeiltaste direkt zum nächsten oder vorherigen Kapitel.
    stops() liefert die Rastpunkte als scrollTop-Werte (der letzte ist der Anfang des frei scrollbaren Teils) oder null, wenn gerade nichts rastet.
-   onGo(i) meldet das Ziel beim Start und null am Ende, damit Kamera und Anzeige sofort reagieren können. Finger-Scrollen bleibt, wie es ist. */
+   onGo(i) meldet das Ziel beim Start und null am Ende, damit Kamera und Anzeige sofort reagieren können. Dasselbe gilt für Finger: Ein Wisch in der Tour
+   führt genau einen Rastpunkt weiter oder zurück. */
 function chapterSnap(id, stops, onGo) {
   const s = scenes[id]; if (!s) return;
-  const sc = s.scroller; let last = 0, lock = 0, held = false, ldir = 0, acc = 0, raf = 0, cache = null, ct = -1e9, auto = false, down = false, idle = 0, y0 = 0, fresh = true;
+  const sc = s.scroller; let last = 0, lock = 0, held = false, ldir = 0, acc = 0, raf = 0, cache = null, ct = -1e9, auto = false, down = false, idle = 0, y0 = 0, fresh = true, goal = null, cut = null, cutT = 0;
   const getStops = () => { const n = performance.now(); if (n - ct > 400) { ct = n; cache = stops(); } return cache; };
-  const stop = () => { cancelAnimationFrame(raf); if (auto) { auto = false; onGo(null); } };
-  const glide = to => {
+  const stop = () => { cancelAnimationFrame(raf); if (auto) { auto = false; cut = goal; cutT = performance.now(); onGo(null); } }; /* cut: wohin die abgebrochene Fahrt wollte */
+  const glide = (to, out) => { /* out: nach dem Loslassen eines Fingers, kürzer und von Anfang an in Fahrt */
     cancelAnimationFrame(raf);
     if (reduced.matches) { sc.scrollTop = to; onGo(null); return 0; }
-    const from = sc.scrollTop, t0 = performance.now(), dur = clamp(Math.abs(to - from) * .6, 380, 720); auto = true;
+    const from = sc.scrollTop, t0 = performance.now(), dur = out ? clamp(Math.abs(to - from) * .55, 240, 520) : clamp(Math.abs(to - from) * .6, 380, 720); auto = true; goal = to;
     const run = ts => {
-      const u = clamp((ts - t0) / dur, 0, 1), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      const u = clamp((ts - t0) / dur, 0, 1), e = out ? 1 - Math.pow(1 - u, 3) : u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
       sc.scrollTop = from + (to - from) * e;
       if (u < 1 && state.cur === id && !state.busy) raf = requestAnimationFrame(run); else { auto = false; fresh = true; onGo(null); }
     };
     raf = requestAnimationFrame(run); return dur;
   };
-  /* Finger und Scrollbalken scrollen frei. Bleibt die Seite danach mitten in der Tour stehen, rastet sie am nächsten Punkt ein:
-     in Wischrichtung, sobald man ein Stück weit gekommen ist, sonst am nächstgelegenen. */
+  /* Der Scrollbalken scrollt frei, ebenso ein Finger, der ausserhalb der Tour ansetzt. Bleibt die Seite danach mitten in der Tour stehen, rastet sie am
+     nächsten Punkt ein: in Wischrichtung, sobald man ein Stück weit gekommen ist, sonst am nächstgelegenen. Finger in der Tour: siehe weiter unten. */
   const settle = () => {
     if (auto || down || reduced.matches || state.cur !== id || state.busy) return;
     const st = getStops(); fresh = true; if (!st || st.length < 2) return;
@@ -4024,10 +3910,52 @@ function chapterSnap(id, stops, onGo) {
     if (Math.abs(st[i] - y) > 3) { onGo(i); glide(st[i]); }
   };
   const later = () => { clearTimeout(idle); idle = setTimeout(settle, 170); };
-  sc.addEventListener('scroll', () => { if (auto) return; if (fresh) { fresh = false; y0 = sc.scrollTop; } later(); }, { passive: true });
+  sc.addEventListener('scroll', () => { if (auto) return; if (fresh) { fresh = false; y0 = sc.scrollTop; }
+    if ((outside || performance.now() < guard) && state.cur === id) { /* ein Finger, der hinter der Tour angesetzt hat, scrollt zurück hinein: Am letzten Kapitel ist Schluss, samt Nachlauf */
+      const st = getStops(), last = st && st.length > 2 ? st[st.length - 2] : null;
+      if (last != null && sc.scrollTop < last) { /* Scrollen kurz sperren: Das beendet den Nachlauf des Browsers. Kommt er danach noch einmal, greift dieselbe Sperre erneut. */
+        outside = false; guard = performance.now() + 700; sc.style.overflowY = 'hidden'; sc.scrollTop = last; clearTimeout(guardT);
+        guardT = setTimeout(() => { sc.style.overflowY = ''; sc.scrollTop = last; fresh = true; }, 120); return; } }
+    later(); }, { passive: true });
   sc.addEventListener('pointerdown', ev => { if (ev.pointerType === 'touch' || ev.target === sc) { down = true; stop(); y0 = sc.scrollTop; fresh = false; } }, { passive: true });
   sc.addEventListener('touchstart', () => { down = true; stop(); y0 = sc.scrollTop; fresh = false; }, { passive: true });
   ['pointerup', 'pointercancel', 'touchend', 'touchcancel'].forEach(n => addEventListener(n, () => { if (down) { down = false; later(); } }, { passive: true }));
+  /* Finger in der Tour: Ein Wisch führt genau einen Rastpunkt weiter oder zurück, egal wie kräftig. Die Seite folgt dem Finger und fährt beim Loslassen zum
+     Rastpunkt. Dafür übernimmt die Tour die Geste, der Browser scrollt dann nicht selbst und es gibt keinen Nachlauf. Hinter der Tour scrollt die Seite wie
+     gewohnt. Zeilen, die seitlich scrollen, behalten ihre seitliche Geste (sie tragen touch-action: pan-x). */
+  let tp = null, outside = false, guard = 0, guardT = 0;
+  const sideways = el => { for (let e = el; e && e !== sc && e.nodeType === 1; e = e.parentNode) if (e.scrollWidth > e.clientWidth + 4) { const o = getComputedStyle(e).overflowX; if (o === 'auto' || o === 'scroll') return true; } return false; };
+  sc.addEventListener('touchstart', ev => {
+    tp = null; outside = false; guard = 0; if (sc.style.overflowY) { clearTimeout(guardT); sc.style.overflowY = ''; } if (ev.touches.length !== 1 || state.cur !== id || state.busy) return;
+    const st = getStops(); if (!st || st.length < 2) return;
+    const y = sc.scrollTop, end = st[st.length - 1]; if (y >= end - 2) { outside = true; return; } /* am Ende der Tour und dahinter gehört die Geste dem Browser */
+    const t = ev.touches[0]; let lo = st[0], hi = end, base = null;
+    for (const v of st) if (Math.abs(v - y) <= 6) base = v;
+    /* Der Finger unterbricht eine Fahrt: Ausgangspunkt ist ihr Ziel. So führen zwei schnelle Wische zwei Kapitel weiter und nicht nur einen zu Ende. */
+    if (base == null && cut != null && performance.now() - cutT < 120 && st.some(v => Math.abs(v - cut) < 3)) base = cut;
+    const ref = base != null ? base : y; for (const v of st) if (v < ref - 6) lo = v; for (let j = st.length - 1; j >= 0; j--) if (st[j] > ref + 6) hi = st[j];
+    if (base != null && base >= end - 2) hi = end;
+    tp = { x: t.clientX, y: t.clientY, y0: y, lo, hi, base, mode: sideways(ev.target) ? 'side' : '', ly: t.clientY, lt: performance.now(), v: 0 };
+  }, { passive: true });
+  sc.addEventListener('touchmove', ev => {
+    if (!tp) return; if (ev.touches.length !== 1) { if (tp.mode === 'page' && ev.cancelable) ev.preventDefault(); return; }
+    const t = ev.touches[0], dx = t.clientX - tp.x, dy = t.clientY - tp.y;
+    if (tp.mode === 'side') { if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; if (Math.abs(dx) >= Math.abs(dy)) { tp = null; return; } tp.mode = 'page'; } /* in einer seitlich scrollenden Zeile: seitlich bleibt beim Browser, senkrecht blättert */
+    if (ev.cancelable) ev.preventDefault(); /* von der ersten Bewegung an, sonst beginnt der Browser zu scrollen und lässt sich nicht mehr aufhalten */
+    if (!tp.mode) { if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return; tp.mode = Math.abs(dy) >= Math.abs(dx) ? 'page' : 'none'; }
+    if (tp.mode !== 'page') return;
+    const n = performance.now(), dt = Math.max(1, n - tp.lt); tp.v = tp.v * .5 + (t.clientY - tp.ly) / dt * .5; tp.ly = t.clientY; tp.lt = n;
+    sc.scrollTop = clamp(tp.y0 - dy, tp.lo, tp.hi);
+  }, { passive: false });
+  const tpEnd = () => {
+    const p = tp; tp = null; if (!p || p.mode !== 'page') return;
+    /* wohin: ein schneller Wisch zählt in seine Richtung, auch wenn er kurz war. Sonst entscheidet, wie weit der Finger gekommen ist. Wer zurückzieht, bleibt. */
+    const d = p.ly - p.y, fast = Math.abs(p.v) > .3 && performance.now() - p.lt < 120, fwd = fast && p.v < 0, back = fast && p.v > 0, home = p.base != null ? p.base : Math.abs(p.lo - sc.scrollTop) < Math.abs(p.hi - sc.scrollTop) ? p.lo : p.hi;
+    const to = fwd ? (d < 8 ? p.hi : home) : back ? (d > -8 ? p.lo : home) : d < -28 ? p.hi : d > 28 ? p.lo : home;
+    if (Math.abs(to - sc.scrollTop) < 2) { sc.scrollTop = to; fresh = true; return; }
+    const st = getStops() || [], i = st.findIndex(v => Math.abs(v - to) < 3); if (i >= 0) onGo(i); glide(to, true);
+  };
+  sc.addEventListener('touchend', tpEnd, { passive: true }); sc.addEventListener('touchcancel', tpEnd, { passive: true });
   /* liefert die Dauer der Fahrt, 0 für «abgefangen, aber nichts zu tun» und -1 für «hier scrollt die Seite normal» */
   const step = dir => {
     if (state.cur !== id || state.busy) return -1;
@@ -5354,7 +5282,7 @@ function showCv(on) {
   state.cv = on; cvEl.hidden = !on; root.classList.toggle('cv-open', on);
   [...doc.body.children].forEach(e => { if (e !== cvEl && e.tagName !== 'SCRIPT') e.inert = on; });
   if (on) { const el = back && back.el && cvEl.contains(back.el) ? back.el : null; cvEl.scrollTop = el ? back.cy || 0 : 0; const b = el || $('[data-cv-close]', cvEl); if (b) b.focus({ preventScroll: true }); }
-  else { cvPushed = false; if (cvFrom && cvFrom.isConnected) cvFrom.focus({ preventScroll: true }); cvFrom = null; kick(); }
+  else { cvPushed = false; if (cvFrom && cvFrom.isConnected) cvFrom.focus({ preventScroll: true }); cvFrom = null; kick(); const pf = doc.getElementById('cv-print'); if (pf) pf.remove(); }
   syncTitle();
 }
 function closeCv() {
@@ -5406,11 +5334,35 @@ function requestClose() {
   reconcile();
 }
 
+/* Lebenslauf drucken. Am liebsten das PDF selbst: Es lädt unsichtbar in einen Rahmen und wird von dort gedruckt, mit echter Schrift und genau wie die Datei.
+   Das geht, wo der Browser PDFs selbst anzeigt (Chrome, Edge, Firefox am Rechner). Überall sonst, und wenn der Weg nicht trägt, druckt die Ansicht ihre zwei
+   Seitenbilder randlos auf A4 (Regeln dazu im Druck-Stylesheet des Lebenslaufs). */
+let cvPrinting = false;
+function printCv() {
+  if (cvPrinting || !cvEl) return; cvPrinting = true;
+  const pages = () => { /* erst wenn beide Seitenbilder da sind, sonst druckt ein leeres Blatt */
+    const ims = $$('.lv-page', cvEl).filter(f => getComputedStyle(f).display !== 'none').map(f => $('img', f)); ims.forEach(i => { i.loading = 'eager'; });
+    Promise.all(ims.map(i => i.complete && i.naturalWidth ? 1 : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }))).then(() => { cvPrinting = false; window.print(); }); };
+  const ua = navigator.userAgent, viewer = navigator.pdfViewerEnabled === true && /(Chrome|Chromium|Edg|Firefox)\//.test(ua) && !/(Android|Mobile|CriOS|FxiOS)/.test(ua);
+  if (!viewer) { pages(); return; }
+  const old = doc.getElementById('cv-print'); if (old) old.remove();
+  const url = 'cv/Marius_Koenig_CV_' + (root.lang === 'en' ? 'EN' : 'DE') + '.pdf'; let over = false;
+  const fall = () => { if (over) return; over = true; clearTimeout(timer); const x = doc.getElementById('cv-print'); if (x) x.remove(); pages(); }, timer = setTimeout(fall, 4500);
+  /* erst nachsehen, ob die Datei da ist und ein PDF ist: Ein Rahmen meldet auch eine Fehlerseite als geladen, und die soll niemand drucken */
+  fetch(url, { method: 'HEAD' }).then(r => { if (over) return; if (!r.ok || !/pdf/i.test(r.headers.get('content-type') || '')) { fall(); return; }
+    const f = doc.createElement('iframe'); f.id = 'cv-print'; f.title = ''; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:10px;height:10px;border:0;opacity:0;pointer-events:none';
+    f.addEventListener('load', () => { if (over) return; clearTimeout(timer); setTimeout(() => { if (over) return; try { f.contentWindow.focus(); f.contentWindow.print(); over = true; cvPrinting = false; } catch (e) { fall(); } }, 300); });
+    f.addEventListener('error', fall); f.src = url; doc.body.appendChild(f); }).catch(fall);
+}
+/* Lebenslauf: Die erste Seite (Bild aus dem PDF) wird schon geholt, wenn ein Knopf dorthin angesteuert wird. So steht sie beim Öffnen meist schon da. */
+let cvWarm = false; const warmCv = e => { if (cvWarm || !e.target.closest || !e.target.closest('[data-cv]')) return; cvWarm = true; const i = new Image(); i.decoding = 'async'; i.src = 'cv/Marius_Koenig_CV_' + (root.lang === 'en' ? 'EN' : 'DE') + '-1.webp'; };
+doc.addEventListener('pointerover', warmCv, { passive: true }); doc.addEventListener('focusin', warmCv); doc.addEventListener('touchstart', warmCv, { passive: true });
+
 /* ---------- Ereignisse ---------- */
 doc.addEventListener('click', e => {
   const cvT = e.target.closest('[data-cv],[data-cv-close],[data-cv-print]');
   if (cvT) {
-    if ('cvPrint' in cvT.dataset) { window.print(); return; }
+    if ('cvPrint' in cvT.dataset) { printCv(); return; }
     e.preventDefault();
     if ('cvClose' in cvT.dataset) { closeCv(); return; }
     if (state.busy || state.site) return;
@@ -5769,8 +5721,13 @@ function syncHint(l) {
   M.board = [cyl(-.3, 0, .03, 0, .5, BR, { n: 5 }), cyl(.3, 0, .03, 0, .5, BR, { n: 5 }), box(-.42, -.04, .42, .04, .5, 1.0, WH).a(2, Q(.08, .12, .92, .88), '#B79C72', { w: .03, dash: [.08, .06] })];
   for (const k in M) M[k] = LABM.make(M[k]);
 
-  /* ----- Stadtplan. Breit: 3 × 3 Grundstücke in echter Schrägsicht. Schmal: 2 × 3 in einer steileren Sicht, damit die Stadt hochkant passt. ----- */
-  const G = 3.75, HP = 1.55, BW = [.894, .447, -.894, .447, 1], BN = [1, 0, -.2, .8, .85];
+  /* ----- Stadtplan. Breit: 3 × 3 Grundstücke in echter Schrägsicht. Schmal: 2 × 3, steiler gesehen und weniger gedreht, damit die Stadt hochkant passt. ----- */
+  const G = 3.75, HP = 1.55;
+  /* Der Blick ist ein Winkel um die Hochachse (th, Grad) samt Breite a und Stauchung k der Bodenachsen und Massstab zs der Höhe. Breit ergibt das die
+     klassische Schrägsicht (45 Grad, 2:1) und bleibt fest. Schmal lässt sich die Stadt drehen: sway ist der Ausschlag des leichten Kreisens, lo bis hi
+     der Bereich fürs Drehen von Hand. Er endet, bevor Rückseiten nach vorn kämen: Die Gebäude sind für ihre zwei Schauseiten gebaut. */
+  const VW = { th: 45, a: 1.26431, k: .63215, zs: 1 }, VN = { th: 17, a: 1, k: .74, zs: .82, sway: 7, lo: 5, hi: 84 };
+  const basisOf = (v, deg) => { const r = deg * Math.PI / 180, cs = Math.cos(r), sn = Math.sin(r); return [v.a * cs, v.k * sn, -v.a * sn, v.k * cs, v.zs]; };
   const PL = [{ id: 'partyup', m: 'club', w: [0, -1], n: [1, -1] }, { id: 'sortup', m: 'shop', w: [1, 0], n: [1, 0] }, { id: 'homelab', m: 'dc', w: [-1, 0], n: [0, -1] },
     { id: 'mariusos', m: 'cc', w: [0, 0], n: [0, 0] }, { id: 'mypocketfactory', m: 'arcA', w: [0, 1], n: [0, 1], off: [-.7, -.1] }, { id: 'exponential-power', m: 'arcB', w: [0, 1], n: [1, 1], off: [.7, -.1] }];
   /* Schmal stehen die beiden Hälften der Spielhalle nebeneinander auf zwei Grundstücken, sonst hätten ihre Schilder keinen Platz. */
@@ -5788,19 +5745,30 @@ function syncHint(l) {
     lo.pop(); up.pop(); return lo.concat(up); };
   const inPoly = (pts, x, y) => { let s = 0; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length], d = (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]); if (d === 0) continue; if (s && (d > 0) !== (s > 0)) return false; s = d; } return true; };
 
-  let wide = true, B = BW, EV = evOf(BW), W = 0, H = 0, dpr = 1, slabs = [], objs = [], bounds = null, catLoop = [], lot = null, sh = [0, 0];
-  const cam = { sc: 40, ox: 0, oy: 0 }, home = { sc: 40, ox: 0, oy: 0 };
+  let wide = true, V = VW, th = VW.th, B = basisOf(VW, VW.th), EV = evOf(B), W = 0, H = 0, dpr = 1, slabs = [], objs = [], bounds = null, box0 = null, catLoop = [], lot = null, sh = [0, 0], shN = 0;
+  /* cam: die Kamera jetzt. home: die Ruhelage beim jetzigen Winkel (ganze Stadt im Bild). home0: die Ruhelage beim Grundwinkel, danach richtet sich der Rahmen. */
+  const cam = { sc: 40, ox: 0, oy: 0 }, home = { sc: 40, ox: 0, oy: 0 }, home0 = { sc: 40, ox: 0, oy: 0 }, edge = { x: 5, t: 44, b: 8 };
   const P = (u, v, z) => [cam.ox + (u * B[0] + v * B[2]) * cam.sc, cam.oy + (u * B[1] + v * B[3] - (z || 0) * B[4]) * cam.sc];
-  /* Schlagschatten: jede Hülle aus Grundfläche und versetzter Deckfläche, einmal je Modell und Ansicht berechnet */
-  const shadowOf = m => m.s.filter(s => s.z1 > .05).map(s => hull(s.b.map(p => [p[0] + sh[0] * s.z0, p[1] + sh[1] * s.z0]).concat(s.t.map(p => [p[0] + sh[0] * s.z1, p[1] + sh[1] * s.z1]))));
+  /* Schlagschatten: jede Hülle aus Grundfläche und versetzter Deckfläche, einmal je Modell und Blickwinkel berechnet (shN zählt die Winkel) */
+  const shadowOf = m => { if (m.shN !== shN) { m.shN = shN; m.sha = m.s.filter(s => s.z1 > .05).map(s => hull(s.b.map(p => [p[0] + sh[0] * s.z0, p[1] + sh[1] * s.z0]).concat(s.t.map(p => [p[0] + sh[0] * s.z1, p[1] + sh[1] * s.z1])))); } return m.sha; };
+  /* Ausdehnung der Stadt in Bildschirm-Einheiten (Massstab 1) für einen Blick */
+  const extent = b => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const ext = (u, v, z) => { const x = u * b[0] + v * b[2], y = u * b[1] + v * b[3] - z * b[4]; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); };
+    slabs.forEach(sl => { [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(q => { ext(sl.u + q[0] * HP, sl.v + q[1] * HP, 0); ext(sl.u + q[0] * HP, sl.v + q[1] * HP, -.3); }); });
+    objs.forEach(o => { if (o.m && o.m.h) ext(o.u, o.v, o.m.h + .1); }); return [x0, y0, x1, y1]; };
+  /* Blickwinkel setzen: Basis, Richtung zum Betrachter, Schattenrichtung (am Bildschirm immer nach links unten), Reihenfolge von hinten nach vorn, Ausdehnung */
+  function setView(deg) {
+    th = deg; B = basisOf(V, deg); EV = evOf(B); shN++;
+    const det = B[0] * B[3] - B[1] * B[2], sx = -.5, sy = .12; sh = [(sx * B[3] - sy * B[2]) / det, (sy * B[0] - sx * B[1]) / det];
+    for (const sl of slabs) sl.key = sl.u * EV[0] + sl.v * EV[1]; slabs.sort((a, b) => a.key - b.key);
+    for (const o of objs) { if (!o.cat) o.key = o.u * EV[0] + o.v * EV[1]; if (o.m.s.length) o.sha = shadowOf(o.m); }
+    bounds = extent(B);
+  }
 
   function plan() {
-    B = wide ? BW : BN; EV = evOf(B); slabs = []; objs = [];
-    /* Schatten fallen am Bildschirm nach links unten: dazu die Richtung in den Raum zurückrechnen */
-    const det = B[0] * B[3] - B[1] * B[2], sx = -.5, sy = .12; sh = [(sx * B[3] - sy * B[2]) / det, (sy * B[0] - sx * B[1]) / det];
+    V = wide ? VW : VN; slabs = []; objs = [];
     const at = g => wide ? [g[0] * G, g[1] * G] : [(g[0] - .5) * G, g[1] * G];
-    const put = (m, u, v, o) => { const ob = Object.assign({ m: M[m], u, v, key: u * EV[0] + v * EV[1], lift: 0 }, o); ob.sha = shadowOf(ob.m); objs.push(ob); return ob; };
-    const slab = (g, kind) => { const p = at(g); slabs.push({ u: p[0], v: p[1], kind: kind || '', key: p[0] * EV[0] + p[1] * EV[1] }); return p; };
+    const put = (m, u, v, o) => { const ob = Object.assign({ m: M[m], u, v, key: 0, lift: 0, sha: [] }, o); objs.push(ob); return ob; };
+    const slab = (g, kind) => { const p = at(g); slabs.push({ u: p[0], v: p[1], kind: kind || '', key: 0 }); return p; };
     const seen = {};
     PL.forEach(pl => { const g = wide ? pl.w : pl.n, p = at(g), k = g.join(','); if (!seen[k]) { seen[k] = 1; slab(g); } const o = wide && pl.off ? pl.off : [0, 0]; pl.ob = put(pl.m, p[0] + o[0], p[1] + o[1], { id: pl.id }); pl.c = p; });
     const arc = at([0, 1]); put('cab', arc[0] - (wide ? 1.22 : 1.08), arc[1] + (wide ? 1.14 : 1.05));
@@ -5810,34 +5778,31 @@ function syncHint(l) {
       p = slab([-1, 1]); put('fir', p[0] - .7, p[1] - .6); put('fir', p[0] + .3, p[1] - .85); put('tree', p[0] - .2, p[1] + .35); put('bush', p[0] + .8, p[1] + .15); put('bench', p[0] + .55, p[1] + .9); put('bush', p[0] - .95, p[1] + .85);
       p = slab([1, 1]); put('pond', p[0] - .1, p[1] - .05); put('bush', p[0] - 1.0, p[1] - .95); put('fir', p[0] + 1.0, p[1] - .9); put('bush', p[0] - 1.05, p[1] + .85); put('bench', p[0] + .25, p[1] + 1.12); /* die Ecke zur Kreuzung bleibt niedrig: Dort rastet die Katze */
     } else lot = null; /* schmal ist jedes Grundstück bebaut */
-    /* Hortli steht vor dem Kartenladen, schmal rechts daneben: Dort verdeckt ihn kein Schild */
-    const s = by.sortup.c; put(null, s[0] + (wide ? 1.12 : 1.27), s[1] + (wide ? 1.12 : .12), { spr: 'hortli', m: { h: .8, W: .34, D: .1, s: [] }, sha: [] });
+    /* Hortli steht vor dem Kartenladen, an der Ecke zur Strasse */
+    const s = by.sortup.c; put(null, s[0] + (wide ? 1.12 : 1.3), s[1] + (wide ? 1.12 : .8), { spr: 'hortli', m: { h: .8, W: .34, D: .1, s: [] }, sha: [] });
     /* Die schwarze Katze dreht ihre Runde um die Kommandozentrale */
     const k = by.mariusos.c, r = G / 2; catLoop = wide ? [[k[0] + r, k[1] + r], [k[0] - r, k[1] + r], [k[0] - r, k[1] - r], [k[0] + r, k[1] - r]] : [[0, -r], [0, r + G * .42], [0, r], [-G * .9, r], [0, r]]; /* Start und Rastplatz liegen vorn, wo man sie sieht */
     objs.push({ cat: 1, u: 0, v: 0, key: 0, m: { h: .3, W: .2, D: .2, s: [] }, sha: [] });
-    slabs.sort((a, b) => a.key - b.key);
-    /* Ausdehnung der Stadt in Bildschirm-Einheiten (Massstab 1), für die Kamera */
-    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const ext = (u, v, z) => { const x = u * B[0] + v * B[2], y = u * B[1] + v * B[3] - z * B[4]; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); };
-    slabs.forEach(sl => { [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(q => { ext(sl.u + q[0] * HP, sl.v + q[1] * HP, 0); ext(sl.u + q[0] * HP, sl.v + q[1] * HP, -.3); }); });
-    objs.forEach(o => { if (o.m && o.m.h) ext(o.u, o.v, o.m.h + .1); });
-    bounds = [x0, y0, x1, y1];
+    /* Der Rahmen richtet sich nach der Stadt beim Grundwinkel. Kreist sie leicht, zählt der ganze Ausschlag: So bleibt der Massstab dabei gleich und nichts ragt hinaus. */
+    box0 = extent(basisOf(V, V.th)); if (V.sway) for (const d of [-V.sway, V.sway]) { const e = extent(basisOf(V, V.th + d)); box0 = [Math.min(box0[0], e[0]), Math.min(box0[1], e[1]), Math.max(box0[2], e[2]), Math.max(box0[3], e[3])]; }
+    setView(V.th);
   }
 
   /* ----- Grösse und Kamera ----- */
   function size() {
     const w = host.clientWidth; if (!w) return;
-    const nowWide = w >= 720; if (nowWide !== wide || !bounds) { wide = nowWide; host.classList.toggle('is-narrow', !wide); plan(); }
-    const bw = bounds[2] - bounds[0], bh = bounds[3] - bounds[1], mx = wide ? 30 : 12, mt = wide ? 64 : 54, mb = wide ? 24 : 14; /* oben bleibt Platz für die Schilder der hintersten Gebäude */
+    const nowWide = w >= 720; if (nowWide !== wide || !box0) { wide = nowWide; host.classList.toggle('is-narrow', !wide); plan(); sway = null; if (state.city) swayStart(); }
+    const bw = box0[2] - box0[0], bh = box0[3] - box0[1], mx = wide ? 30 : 5, mt = wide ? 64 : 50, mb = wide ? 24 : 14; /* oben bleibt Platz für die Schilder der hintersten Gebäude */
     const atHome = Math.abs(cam.sc - home.sc) < .01 && Math.abs(cam.ox - home.ox) < .5 && Math.abs(cam.oy - home.oy) < .5;
     W = frame.clientWidth;
-    const hMax = Math.max(430, Math.min(900, innerHeight * .84)), fit = h => { const sc = Math.min((W - 2 * mx) / bw, (h - mt - mb) / bh); return [sc, W / 2 - (bounds[0] + bounds[2]) / 2 * sc, mt + (h - mt - mb) / 2 - (bounds[1] + bounds[3]) / 2 * sc]; };
+    const hMax = Math.max(430, Math.min(900, innerHeight * .84)), fit = h => { const sc = Math.min((W - 2 * mx) / bw, (h - mt - mb) / bh); return [sc, W / 2 - (box0[0] + box0[2]) / 2 * sc, mt + (h - mt - mb) / 2 - (box0[1] + box0[3]) / 2 * sc]; };
     let h = wide ? clamp(Math.round(w * .52), 430, hMax) : clamp(Math.round((w - 2 * mx) * bh / bw + mt + mb), 340, Math.max(340, innerHeight * .86)), f = fit(h), below = !wide;
     if (wide) { /* Die Karte liegt links unten im Rahmen, wenn die Stadt daneben Platz hat: Dann rückt die Stadt nach rechts, notfalls nach oben und wird höchstens
          ein Achtel kleiner. Reicht das nicht, steht die Karte unter dem Rahmen. Massgebend ist die Kante der Stadt von der linken zur vorderen Ecke. */
       host.classList.remove('is-below'); const cr = 18 + card.offsetWidth, ctH = Math.max(card.offsetHeight, 250) + 18, clr = 14;
       const L = [1e9, 0], Bm = [0, -1e9]; slabs.forEach(sl => [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(q => { const x = (sl.u + q[0] * HP) * B[0] + (sl.v + q[1] * HP) * B[2], y = (sl.u + q[0] * HP) * B[1] + (sl.v + q[1] * HP) * B[3] + .3 * B[4]; if (x < L[0]) { L[0] = x; L[1] = y; } if (y > Bm[1]) { Bm[0] = x; Bm[1] = y; } }));
       const m = (Bm[1] - L[1]) / (Bm[0] - L[0]); below = true;
-      for (let k = 0; k < 9 && below; k++) { const sc = f[0] * (1 - .015 * k), oxC = W / 2 - (bounds[0] + bounds[2]) / 2 * sc, oxMax = W - mx - bounds[2] * sc, oyC = mt + (h - mt - mb) / 2 - (bounds[1] + bounds[3]) / 2 * sc, oyMin = mt - bounds[1] * sc, top = h - ctH - clr;
+      for (let k = 0; k < 9 && below; k++) { const sc = f[0] * (1 - .015 * k), oxC = W / 2 - (box0[0] + box0[2]) / 2 * sc, oxMax = W - mx - box0[2] * sc, oyC = mt + (h - mt - mb) / 2 - (box0[1] + box0[3]) / 2 * sc, oyMin = mt - box0[1] * sc, top = h - ctH - clr;
         let ox = Math.max(oxC, cr - L[0] * sc - (top - oyC - L[1] * sc) / m), oy = oyC;
         if (ox > oxMax) { ox = oxMax; oy = Math.min(oyC, top - L[1] * sc - (cr - ox - L[0] * sc) * m); }
         if (oy >= oyMin - .5) { f = [sc, ox, oy]; below = false; } }
@@ -5846,12 +5811,31 @@ function syncHint(l) {
     host.classList.toggle('is-below', below);
     frame.style.setProperty('--xw-h', h + 'px'); H = h; dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2.6e6 / (W * H))));
     const cw = Math.round(W * dpr), ch = Math.round(H * dpr); if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
-    home.sc = f[0]; home.ox = f[1]; home.oy = f[2];
+    home0.sc = f[0]; home0.ox = f[1]; home0.oy = f[2]; rest();
     if (atHome || !sized) Object.assign(cam, home); else clampCam();
     sized = true; measure(); tools(); draw(now());
   }
   let sized = false, an = null, raf = 0, busy = false, hover = null, shown = null, sel = null, drag = null, lastType = 'mouse';
   const ZMAX = 2.6;
+  /* Ruhelage beim jetzigen Winkel: derselbe Blickpunkt wie beim Grundwinkel, nur so weit weg, dass die gedrehte Stadt ganz ins Bild passt */
+  function rest() {
+    let sc = home0.sc; const b = bounds;
+    if (!wide) sc = Math.min(sc, (home0.ox - edge.x) / Math.max(1e-6, -b[0]), (W - edge.x - home0.ox) / Math.max(1e-6, b[2]), (home0.oy - edge.t) / Math.max(1e-6, -b[1]), (H - edge.b - home0.oy) / Math.max(1e-6, b[3]));
+    home.sc = sc; home.ox = home0.ox; home.oy = home0.oy;
+  }
+  /* Stadt drehen. Wer herangezoomt hat, behält seine Nähe und den Punkt in der Bildmitte. */
+  function turn(deg) {
+    if (Math.abs(deg - th) < 1e-4) return;
+    const f = cam.sc / home.sc, near = f > 1.01; let pu = 0, pv = 0;
+    if (near) { const det = B[0] * B[3] - B[1] * B[2], x = (W / 2 - cam.ox) / cam.sc, y = (H / 2 - cam.oy) / cam.sc; pu = (x * B[3] - y * B[2]) / det; pv = (y * B[0] - x * B[1]) / det; }
+    setView(deg); rest();
+    if (near) { cam.sc = home.sc * f; cam.ox = W / 2 - (pu * B[0] + pv * B[2]) * cam.sc; cam.oy = H / 2 - (pu * B[1] + pv * B[3]) * cam.sc; clampCam(); } else Object.assign(cam, home);
+  }
+  /* Leichtes Kreisen, bis die Stadt zum ersten Mal bedient wird (Klick oder Tipp, Drehen, Zoomen, Tastaturfokus): Es zeigt, dass sie sich drehen lässt. Nur in der schmalen Anordnung. */
+  let sway = null, touched = false, spinTo = null;
+  const swayStart = () => { sway = !wide && V.sway && !touched && !reduced.matches ? { t0: now() } : null; };
+  const swayStop = () => { touched = true; sway = null; };
+  const moved = () => cam.sc > home.sc * 1.01 || (!wide && Math.abs(th - V.th) > (touched ? 1.5 : V.sway + 1));
   function clampCam() {
     cam.sc = clamp(cam.sc, home.sc, home.sc * ZMAX);
     const f = cam.sc / home.sc, cx = (bounds[0] + bounds[2]) / 2, cy = (bounds[1] + bounds[3]) / 2, rx = (bounds[2] - bounds[0]) / 2 * cam.sc, ry = (bounds[3] - bounds[1]) / 2 * cam.sc;
@@ -5861,7 +5845,7 @@ function syncHint(l) {
   }
   function tools() {
     const z = cam.sc / home.sc; $$('[data-xw-zoom]', frame).forEach(b => { const d = +b.dataset.xwZoom; b.disabled = d > 0 ? z >= ZMAX - .01 : z <= 1.01; });
-    frame.classList.toggle('is-pan', z > 1.01);
+    frame.classList.toggle('is-pan', z > 1.01); frame.classList.toggle('is-moved', moved());
   }
   function camTo(to, dur, then) {
     if (reduced.matches || !dur) { Object.assign(cam, to); an = null; tools(); draw(now()); if (then) then(); return; }
@@ -6033,12 +6017,12 @@ function syncHint(l) {
   }
   /* Schilder folgen ihren Gebäuden */
   /* Versatz der Schilder in Rastereinheiten, breit und schmal. Die beiden der Spielhalle weichen einander aus. */
-  const PIN = { mypocketfactory: [[-1.0, .1], [0, 0]], 'exponential-power': [[.85, .55], [0, 0]], mariusos: [[0, 0], [1.42, 1.02]] };
-  by.mariusos.pin.classList.add('is-side');
+  const PIN = { mypocketfactory: [[-1.0, .1], [-.25, 0]], 'exponential-power': [[.85, .55], [-.3, 0]] }; /* schmal: etwas nach links, damit Hortli an seiner Ecke frei bleibt */
   const measure = () => PL.forEach(pl => { pl.pw = pl.pin.offsetWidth; pl.ph = pl.pin.offsetHeight; });
+  let pinsSettling = false, pinsLaid = 0; /* pinsLaid: für welche Anordnung die Schilder schon einmal gesetzt wurden (beim ersten Mal ohne Gleiten) */
   function pins() {
     const A = PL.map(pl => { const o = pl.ob, d = PIN[pl.id] ? PIN[pl.id][wide ? 0 : 1] : [0, 0], p = P(o.u, o.v, o.m.h + .16), x = p[0] + d[0] * cam.sc, y = p[1] - 8 + d[1] * cam.sc - o.lift * cam.sc * .1;
-      return { pl, x, y, w: pl.pw || 120, h: (pl.ph || 40) + 7, off: x < 30 || x > W - 30 || y < 30 || y > H + 20 }; });
+      return { pl, x, y, x0: x, y0: y, w: pl.pw || 120, h: (pl.ph || 40) + 7, off: x < 30 || x > W - 30 || y < 30 || y > H + 20 }; });
     /* Schilder, die sich überdecken würden, rücken auseinander: lieber zur Seite als nach oben oder unten, damit keine Fassade verdeckt wird */
     for (let it = 0; it < 8; it++) { let moved = false;
       for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length; j++) { const a = A[i], b = A[j]; if (a.off || b.off) continue;
@@ -6046,6 +6030,10 @@ function syncHint(l) {
         if (ox <= oy * 1.7) { const d = ox / 2 * (a.x <= b.x ? -1 : 1); a.x += d; b.x -= d; } else { const d = oy / 2 * (a.y <= b.y ? -1 : 1); a.y += d; b.y -= d; } }
       for (const a of A) if (!a.off) { a.x = clamp(a.x, a.w / 2 + 5, Math.max(a.w / 2 + 5, W - a.w / 2 - 5)); a.y = Math.max(a.y, a.h + 4); }
       if (!moved) break; }
+    /* Das Ausweichen gleitet: Wechselt beim Drehen die Seite, auf die ein Schild ausweicht, springt es nicht, sondern fährt in wenigen Bildern hinüber. */
+    pinsSettling = false; const glide = !reduced.matches && pinsLaid === (wide ? 1 : 2);
+    A.forEach(a => { const pl = a.pl, tx = a.x - a.x0, ty = a.y - a.y0; if (!glide || pl.gx == null) { pl.gx = tx; pl.gy = ty; } else { pl.gx += (tx - pl.gx) * .3; pl.gy += (ty - pl.gy) * .3; if (Math.abs(tx - pl.gx) < .4 && Math.abs(ty - pl.gy) < .4) { pl.gx = tx; pl.gy = ty; } else pinsSettling = true; } a.x = a.x0 + pl.gx; a.y = a.y0 + pl.gy; });
+    pinsLaid = wide ? 1 : 2;
     A.forEach(a => { a.pl.pin.style.transform = 'translate3d(' + a.x.toFixed(1) + 'px,' + a.y.toFixed(1) + 'px,0) translate(-50%,-100%)'; a.pl.pin.classList.toggle('is-off', a.off); a.pl.pin.classList.toggle('is-on', a.pl.id === (hover || sel)); });
     const n = $('.xw-note', frame); if (n) n.hidden = !lot; if (n && lot) { const p = P(lot[0] - .1, lot[1] - .1, 0), off = p[0] < 40 || p[0] > W - 40 || p[1] < 20 || p[1] > H - 10; n.style.transform = 'translate3d(' + p[0].toFixed(1) + 'px,' + p[1].toFixed(1) + 'px,0) translate(-50%,-50%)'; n.classList.toggle('is-off', off); }
   }
@@ -6056,8 +6044,11 @@ function syncHint(l) {
     const covered = !!state.cur && !state.sw;
     if (an) { const u = clamp((ts - an.t0) / an.dur, 0, 1), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, a = an.a, b = an.b; cam.sc = a.sc + (b.sc - a.sc) * e; cam.ox = a.ox + (b.ox - a.ox) * e; cam.oy = a.oy + (b.oy - a.oy) * e;
       if (u >= 1) { const then = an.then; an = null; tools(); if (then) then(); } }
-    fr++; const moving = !!an || drag || joy > 0 || overH || clock() < joyUntil || objs.some(o => o.id && o.lift > 0 && o.lift < 1) || objs.some(o => o.id && (o.id === (hover || sel)) !== (o.lift === 1));
-    if (!covered && (moving || (vis && fr % 2 === 0))) draw(ts / 1000);
+    if (spinTo && !covered) { const u = clamp((ts - spinTo.t0) / spinTo.dur, 0, 1), e = 1 - Math.pow(1 - u, 3); turn(spinTo.a + (spinTo.b - spinTo.a) * e); if (u >= 1) { const then = spinTo.then; spinTo = null; tools(); if (then) then(); } }
+    fr++; const moving = !!an || drag || spin || pinch || spinTo || pinsSettling || joy > 0 || overH || clock() < joyUntil || objs.some(o => o.id && o.lift > 0 && o.lift < 1) || objs.some(o => o.id && (o.id === (hover || sel)) !== (o.lift === 1));
+    if (!covered && (moving || (vis && fr % 2 === 0))) {
+      if (sway && !an && !busy && !spinTo) { const t = ts / 1000 - sway.t0; turn(V.th + V.sway * Math.min(1, t / 3) * Math.sin(t * .45)); }
+      draw(ts / 1000); }
     if (!reduced.matches && (an || (!covered && vis))) raf = requestAnimationFrame(loop);
   }
   function wake() { if (reduced.matches) { draw(now()); return; } if (!raf && state.city && !doc.hidden) raf = requestAnimationFrame(loop); }
@@ -6096,10 +6087,27 @@ function syncHint(l) {
 
   /* ----- Bedienung ----- */
   let down = null; /* wo ein Finger zuletzt aufgesetzt hat */
-  frame.addEventListener('pointerdown', ev => { lastType = ev.pointerType || 'mouse'; down = null; if (lastType === 'touch') { const pn = ev.target.closest && ev.target.closest('.xw-pin'), q = pn && pn.getBoundingClientRect(); /* jetzt messen: Beim Antippen hebt sich das Schild mit seinem Gebäude */
-      down = { x: ev.clientX, y: ev.clientY, t: performance.now(), off: !q || ev.clientX < q.left || ev.clientX > q.right || ev.clientY < q.top || ev.clientY > q.bottom }; }
-    if (ev.pointerType === 'mouse' && ev.button === 0 && ev.target === cv && cam.sc > home.sc * 1.01) { drag = { x: ev.clientX, y: ev.clientY, ox: cam.ox, oy: cam.oy, moved: false }; try { cv.setPointerCapture(ev.pointerId); } catch (e) { /* ohne Fangen weiter */ } } });
+  /* Finger: Ein Finger dreht die Stadt, wenn er seitlich wischt (spin). Hoch und runter scrollt die Seite, das regelt touch-action am Rahmen.
+     Zwei Finger zoomen und verschieben (pinch), siehe die touch-Ereignisse weiter unten. */
+  let spin = null, pinch = null; const fingers = new Set(), GAIN = .26, slack = x => x < V.lo ? V.lo - Math.min(9, (V.lo - x) * .3) : x > V.hi ? V.hi + Math.min(9, (x - V.hi) * .3) : x;
+  const spinEnd = flick => { if (!spin) return false; const on = spin.on, v = spin.v; spin = null; frame.classList.remove('is-spin'); if (!on) return false;
+    /* über den Anschlag gezogen: zurückfedern. Sonst läuft ein Schwung kurz aus. */
+    const to = th < V.lo ? V.lo : th > V.hi ? V.hi : flick && Math.abs(v) > .04 && !reduced.matches ? clamp(th + clamp(v * 170, -26, 26), V.lo, V.hi) : th;
+    if (Math.abs(to - th) > .05) { if (reduced.matches) { turn(to); draw(now()); } else { spinTo = { a: th, b: to, t0: performance.now(), dur: th < V.lo || th > V.hi ? 260 : 520 }; wake(); } }
+    tools(); return true; };
+  frame.addEventListener('pointerdown', ev => { lastType = ev.pointerType || 'mouse'; delete frame.dataset.dragged;
+    down = null; if (lastType === 'touch') { const pn = ev.target.closest && ev.target.closest('.xw-pin'), q = pn && pn.getBoundingClientRect(); /* jetzt messen: Beim Antippen hebt sich das Schild mit seinem Gebäude */
+      down = { x: ev.clientX, y: ev.clientY, t: performance.now(), off: !q || ev.clientX < q.left || ev.clientX > q.right || ev.clientY < q.top || ev.clientY > q.bottom };
+      fingers.add(ev.pointerId); spinTo = null;
+      spin = !wide && fingers.size === 1 && !busy && !pinch && !ev.target.closest('.xw-reset') ? { id: ev.pointerId, x: ev.clientX, y: ev.clientY, th, on: false, lx: ev.clientX, lt: performance.now(), v: 0 } : null; }
+    if (ev.pointerType === 'mouse' && ev.button === 0 && ev.target === cv && cam.sc > home.sc * 1.01) { drag = { x: ev.clientX, y: ev.clientY, ox: cam.ox, oy: cam.oy, moved: false }; try { cv.setPointerCapture(ev.pointerId); } catch (e) { /* ohne Fangen weiter */ } }
+    else if (ev.pointerType === 'mouse' && ev.button === 0 && ev.target === cv && !wide && !busy) { /* schmales Fenster am Rechner: Ziehen dreht, solange nicht herangezoomt ist (dann verschiebt es) */
+      spinTo = null; spin = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, th, on: false, lx: ev.clientX, lt: performance.now(), v: 0 }; try { cv.setPointerCapture(ev.pointerId); } catch (e) { /* ohne Fangen weiter */ } } });
   frame.addEventListener('pointermove', ev => {
+    if (spin && ev.pointerId === spin.id) { const dx = ev.clientX - spin.x, dy = ev.clientY - spin.y;
+      if (!spin.on && Math.abs(dx) > 7 && Math.abs(dx) > Math.abs(dy) * 1.15) { swayStop(); spin.on = true; spin.x = ev.clientX; spin.th = th; an = null; frame.classList.add('is-spin'); }
+      if (spin.on) { const t = performance.now(), dt = Math.max(1, t - spin.lt); spin.v = spin.v * .6 + (-(ev.clientX - spin.lx) * GAIN / dt) * .4; spin.lx = ev.clientX; spin.lt = t; turn(slack(spin.th - (ev.clientX - spin.x) * GAIN)); wake(); }
+      return; }
     if (drag) { const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y; if (!drag.moved && Math.hypot(dx, dy) > 4) { drag.moved = true; frame.classList.add('is-drag'); an = null; }
       if (drag.moved) { cam.ox = drag.ox + dx; cam.oy = drag.oy + dy; clampCam(); wake(); } return; }
     if (ev.pointerType !== 'mouse' || busy) return;
@@ -6108,11 +6116,26 @@ function syncHint(l) {
     setHover(id);
   });
   const endDrag = () => { if (drag) { const m = drag.moved; drag = null; frame.classList.remove('is-drag'); return m; } return false; };
-  frame.addEventListener('pointerup', () => { if (endDrag()) frame.dataset.dragged = '1'; });
-  frame.addEventListener('pointercancel', endDrag);
+  frame.addEventListener('pointerup', ev => { fingers.delete(ev.pointerId); if (endDrag()) frame.dataset.dragged = '1'; if (spin && ev.pointerId === spin.id && spinEnd(performance.now() - spin.lt < 90)) frame.dataset.dragged = '1'; });
+  frame.addEventListener('pointercancel', ev => { fingers.delete(ev.pointerId); endDrag(); if (spin && ev.pointerId === spin.id) spinEnd(false); });
+  /* Zwei Finger: Abstand zoomt, die Mitte zwischen den Fingern verschiebt. Der Punkt unter den Fingern bleibt unter den Fingern. */
+  const tpt = t => { const r = cv.getBoundingClientRect(); return [t.clientX - r.left, t.clientY - r.top]; };
+  frame.addEventListener('touchstart', ev => { if (ev.touches.length !== 2 || busy) return; const a = tpt(ev.touches[0]), b = tpt(ev.touches[1]);
+    if (spin) { spinEnd(false); } an = null; spinTo = null; swayStop();
+    pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2, sc: cam.sc, ox: cam.ox, oy: cam.oy }; frame.dataset.dragged = '1'; }, { passive: true });
+  frame.addEventListener('touchmove', ev => { if (!pinch || ev.touches.length < 2) return; if (ev.cancelable) ev.preventDefault();
+    const a = tpt(ev.touches[0]), b = tpt(ev.touches[1]), sc = clamp(pinch.sc * (Math.hypot(a[0] - b[0], a[1] - b[1]) || 1) / pinch.d, home.sc, home.sc * ZMAX), k = sc / pinch.sc;
+    cam.sc = sc; cam.ox = (a[0] + b[0]) / 2 - (pinch.mx - pinch.ox) * k; cam.oy = (a[1] + b[1]) / 2 - (pinch.my - pinch.oy) * k; clampCam(); tools(); wake(); }, { passive: false });
+  const pinchEnd = ev => { if (pinch && ev.touches.length < 2) { pinch = null; tools(); } };
+  frame.addEventListener('touchend', pinchEnd, { passive: true }); frame.addEventListener('touchcancel', pinchEnd, { passive: true });
+  /* Ansicht zurücksetzen: erst wieder die ganze Stadt, dann zurück zum Grundwinkel */
+  function resetView() { swayStop(); spinTo = null; const back = () => { if (Math.abs(th - V.th) < .05) { tools(); return; } if (reduced.matches) { turn(V.th); tools(); draw(now()); } else { spinTo = { a: th, b: V.th, t0: performance.now(), dur: 420, then: tools }; wake(); } };
+    if (cam.sc > home.sc * 1.01) camTo({ sc: home.sc, ox: home.ox, oy: home.oy }, 300, back); else back(); }
   host.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') { overH = false; setHover(null); if (!sel) show(null); wake(); } });
   frame.addEventListener('click', ev => {
+    if (!touched) { swayStop(); tools(); } /* der erste Klick oder Tipp in die Stadt beendet das Kreisen. Wer nur über sie hinweg scrollt, beendet es nicht. */
     if (frame.dataset.dragged) { delete frame.dataset.dragged; return; }
+    if (ev.target.closest('.xw-reset')) { resetView(); return; }
     const z = ev.target.closest('[data-xw-zoom]'); if (z) { const d = +z.dataset.xwZoom; if (!d) camTo({ sc: home.sc, ox: home.ox, oy: home.oy }, 420); else zoomAt(d > 0 ? 1.5 : 1 / 1.5, W / 2, H / 2, 260); return; }
     const touch = lastType === 'touch' && ev.detail > 0, pin = ev.target.closest('.xw-pin'), r = cv.getBoundingClientRect(), d = touch && down && performance.now() - down.t < 900 ? down : null; down = null;
     /* Finger: Browser ziehen einen Tipp knapp neben ein Schild auf das Schild oder rücken ihn dorthin, samt Ziel und Ort des Klicks. Echt bleibt nur, wo der Finger aufgesetzt hat. Lag er auf einem Gebäude oder auf Hortli, ist das gemeint. */
@@ -6121,7 +6144,7 @@ function syncHint(l) {
     if (ev.target !== cv) return;
     if (at) activate(at, touch); else if (sel) { sel = null; show(null); wake(); }
   });
-  frame.addEventListener('focusin', ev => { const p = ev.target.closest('.xw-pin'); if (!p) return; setHover(p.dataset.xw); let kb = false; try { kb = p.matches(':focus-visible'); } catch (e) { /* alter Browser: ohne Gruss */ } if (kb && p.dataset.xw === 'sortup') cheer(); });
+  frame.addEventListener('focusin', ev => { const p = ev.target.closest('.xw-pin'); if (!p) return; if (!touched) { swayStop(); tools(); } setHover(p.dataset.xw); let kb = false; try { kb = p.matches(':focus-visible'); } catch (e) { /* alter Browser: ohne Gruss */ } if (kb && p.dataset.xw === 'sortup') cheer(); });
   frame.addEventListener('focusout', ev => { if (ev.target.closest('.xw-pin') && !(ev.relatedTarget && ev.relatedTarget.closest && ev.relatedTarget.closest('.xw-pin'))) setHover(null); });
   card.addEventListener('click', ev => { const b = ev.target.closest('[data-xw-go]'); if (b && b.dataset.xwGo) open(b.dataset.xwGo); });
   frame.addEventListener('wheel', ev => { if (!(ev.ctrlKey || ev.metaKey) || busy) return; ev.preventDefault(); const r = cv.getBoundingClientRect(); an = null; zoomAt(Math.exp(-ev.deltaY * (ev.deltaMode === 1 ? .05 : .0022)), ev.clientX - r.left, ev.clientY - r.top, 0); tools(); }, { passive: false });
@@ -6130,7 +6153,7 @@ function syncHint(l) {
   function setCity(on, how) {
     if (state.city === on) return; state.city = on; root.classList.toggle('city-on', on); host.hidden = !on;
     $$('[data-xw-set]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.xwSet === '1') === on)));
-    if (on) { sel = null; hover = null; shown = undefined; show(null); size(); wake(); } else { an = null; busy = false; frame.classList.remove('is-busy'); if (stage.classList.contains('is-laid')) relayout(); kick(); }
+    if (on) { sel = null; hover = null; shown = undefined; show(null); size(); swayStart(); wake(); } else { an = null; busy = false; frame.classList.remove('is-busy'); if (stage.classList.contains('is-laid')) relayout(); kick(); }
     if (how === 'user') { try { if (on) history.pushState({ xw: 1 }, '', '#explore'); else if (hs().xw) history.back(); else if (location.hash === '#explore') history.replaceState(null, '', homeUrl()); } catch (e) { /* ohne Adresse weiter */ } }
   }
   let lastHash = location.hash;
