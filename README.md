@@ -9,9 +9,10 @@ Statische Seite ohne Framework und ohne Build-Schritt. Alles, was der Browser br
 | `index.html` | Die ganze Seite: HTML, CSS und JavaScript in einer Datei |
 | `fonts/` | Schriften als WOFF2, alle unter SIL Open Font License |
 | `img/` | Logos, App-Screenshots und Handy-Bilder der Projekte |
+| `cv/` | Lebenslauf als PDF, Deutsch und Englisch |
 | `404.html` | Seite für falsche Adressen |
 | `.nojekyll` | Sagt GitHub Pages, dass nichts umgewandelt werden soll |
-| `CNAME` | Die eigene Domain (eine Zeile, zum Beispiel `example.ch`) |
+| `CNAME` | Die eigene Domain für GitHub Pages (eine Zeile: `marius-koenig.ch`) |
 
 ## Wie die Seite funktioniert
 
@@ -19,7 +20,9 @@ Statische Seite ohne Framework und ohne Build-Schritt. Alles, was der Browser br
 - **Deutsch und Englisch:** Jeder Text steht doppelt da, mit `lang="de"` und `lang="en"`. Sichtbar ist nur die gewählte Sprache.
 - **Projekt-Bühne:** Jedes Projekt ist ein `<section class="pp">`. In der Übersicht ist es durch ein Vieleck beschnitten (Shard). Die Funktion `layoutStage()` im Skript rechnet die Form um Text und Motiv herum. Beim Klick wächst das Vieleck auf Vollbild, Logo und Handys fliegen an ihren Platz.
 - **Übergabe an die Projekt-Website:** Die Links auf party-up.ch und sortup.ch zeigen zuerst den ersten Bildschirm der Zielseite (gleiche Masse und Schriften), dann wird weitergeleitet. Ändert sich das Layout dort, müssen die Blöcke `.pu-*` und `.su-*` nachgezogen werden.
-- **Adressen:** `#partyup`, `#sortup`, `#mariusos`, `#homelab`, `#mypocketfactory` und `#exponential-power` öffnen das jeweilige Projekt direkt.
+- **Adressen:** `#partyup`, `#sortup`, `#homelab`, `#mariusos`, `#mypocketfactory` und `#exponential-power` öffnen das jeweilige Projekt direkt.
+- **Lebenslauf:** `#cv` öffnet eine klassische Seite mit allem Wichtigen (Block `<section id="cv">` am Ende von `index.html`). Sie ist vom gewählten Design unabhängig, hat keine Animation und lässt sich drucken.
+- **Verweise zwischen Projekten:** Ein Link mit `data-goto="<id>"` springt direkt in ein Projekt, auch aus einem anderen Projekt, aus dem Lebenslauf oder aus der Skill-Tabelle (`jump` im Skript). Die Zurück-Taste geht Projekt für Projekt zurück, «Übersicht» führt in einem Schritt an die Stelle, von der man kam. Mit `data-pick="<maschine>"` zeigt das Homelab gleich die passende Maschine. Am Ende jeder Projektseite steht der Block «Verwandte Projekte» (`.pxl`): `data-kind="link"` für eine technische Verbindung, `data-kind="tech"` für gleiche Technik. Dort steht nur, was es wirklich gibt.
 
 ## Ein Projekt ändern oder ergänzen
 
@@ -39,11 +42,13 @@ Statische Seite ohne Framework und ohne Build-Schritt. Alles, was der Browser br
 
 Quelle: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
 
-## Vor dem Livegang prüfen
+## Lebenslauf als PDF
 
-- Stimmen LinkedIn- und GitHub-Adresse im Abschnitt «Kontakt und Links»?
-- Sind die Angaben zu Digitec Galaxus so in Ordnung für eine öffentliche Seite?
-- Sobald die Domain feststeht: in `index.html` im `<head>` `og:url`, `og:image` und `<link rel="canonical">` mit der vollen Adresse ergänzen.
+- In `cv/` liegen meine eigenen Lebensläufe: `Marius_Koenig_CV_DE.pdf` und `Marius_Koenig_CV_EN.pdf`. Der Knopf «PDF» in der Ansicht `#cv` lädt die Datei der gewählten Sprache.
+- Es ist die öffentliche Fassung: Statt der Handynummer steht «Telefon auf Anfrage» (englisch «Phone on request»). Sonst sind die Dateien unverändert. Die Fassung mit Nummer geht nur mit einer Bewerbung raus und gehört nicht in dieses Repository.
+- Für eine neue Fassung den Lebenslauf ohne Nummer exportieren und die beiden Dateien unter demselben Namen ersetzen. Mehr ist nicht nötig.
+- `robots.txt` schliesst den Ordner `cv/` für Suchmaschinen aus. Wer den Link hat, kann die Dateien trotzdem laden.
+- Die Ansicht `#cv` ist eine eigene, kürzere Fassung auf einer Seite. «Drucken» druckt diese Ansicht, nicht das PDF.
 
 ## Suchmaschinen und Link-Vorschau
 
@@ -59,12 +64,28 @@ Quelle: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-gi
 
 ## Homelab und MariusOS
 
-- **Homelab** ist eine Tour in neun Kapiteln. Jedes Kapitel ist ein Block `.lb-step` mit Angaben zur Kamera (`data-cam`, `data-view`) und zu den hervorgehobenen Maschinen (`data-hl`). Mausrad und Pfeiltasten springen von Kapitel zu Kapitel (`chapterSnap` im Skript). Maschinen und Kabel stehen im Skript unter `LAB`.
-- **MariusOS** ist ein nachgebauter Bildschirm mit erfundenen Daten (`#mo-os`). Die sechs Kapitel schalten über `data-ch`. Der Entwicklungsauftrag samt Autopilot-Schalter steht im Skript unter «MariusOS-Demo».
+- **Homelab** ist eine Tour in neun Kapiteln. Jedes Kapitel ist ein Block `.lb-step` mit Angaben zur Kamera (`data-cam`, `data-view`) und zu den hervorgehobenen Maschinen (`data-hl`). Die Kamera fährt zum Ausschnitt des Kapitels und bleibt dort stehen, bis weitergescrollt wird. Für schmale Bildschirme kann ein Kapitel einen eigenen Ausschnitt haben (`data-cam-n`, `data-view-n`). Mausrad und Pfeiltasten springen von Kapitel zu Kapitel (`chapterSnap` im Skript). Maschinen und Kabel stehen im Skript unter `LAB`. Die Modelle der Maschinen stehen unter `LABM`: Jedes besteht aus wenigen Körpern (Quader, Keil, Zylinder) mit Aufdrucken und wird ohne Bilddateien gezeichnet. Der Lageplan unten rechts und das Ausweichen der Etiketten und Textblöcke stecken in derselben Zeichenfunktion.
+- **MariusOS** ist ein nachgebauter Bildschirm mit erfundenen Daten (`#mo-os`). Die sechs Kapitel schalten über `data-ch`: Start, Handy, Auftrag, Autopilot, Agenten, Themes. Im Skript unter «MariusOS-Demo» stehen die Modulleiste (was im echten System läuft und was hier nachgebaut ist), das Handy mit Bubble (Eingabe geht zum Operator, die Meldung kommt zurück) und der Entwicklungsauftrag, dessen erste Fassung der Prüfer ablehnt (mit Journal und Autopilot-Schalter). Nichts davon spricht mit einem echten System.
+
+## Explore my world (Testversion)
+
+Eine zweite Ansicht des Abschnitts «Projekte»: dieselben sechs Projekte als kleine Stadt. Sie ist freiwillig, die klassische Ansicht bleibt der Standard.
+
+- **Einschalten:** Umschalter «Klassisch | Explore» im Kopf des Abschnitts, Knopf «Explore my world» im Einstieg oder die Adresse `#explore`. Die Zurück-Taste führt wieder zur klassischen Ansicht.
+- **Was wofür steht:** Nachtclub = PartyUp, Kartenladen = SortUp (davor steht Hortli), Rechenzentrum = Homelab, Kommandozentrale = MariusOS, Spielhalle mit zwei Eingängen = MyPocketFactory und Exponential Power. Das gestrichelte Grundstück ist frei für ein nächstes Projekt.
+- **Schilder:** zeigen nur den Projektnamen. Der Name des Orts («Kartenladen») steht in der Karte über dem Projektnamen und bleibt im Schild für Vorlesehilfen erhalten (unsichtbar, nicht entfernt).
+- **Hortli:** bewegt sich in Ruhe leicht (atmet, wippt mit dem Kopf, wedelt, die Karte schimmert). Liegt der Zeiger auf ihm, freut er sich: Er hüpft und streckt die Holo-Karte über den Kopf, bis der Zeiger weggeht. Dasselbe für knapp drei Sekunden, wenn SortUp angetippt wird oder das SortUp-Schild den Tastaturfokus bekommt. Er gehört zum Ort SortUp: Der Zeiger auf ihm zeigt die Karte von SortUp, ein Klick öffnet SortUp.
+- **Bedienung:** Zeiger oder Tastaturfokus zeigt die Karte zum Ort, ein Klick fährt die Kamera ans Gebäude und öffnet die bestehende Projektseite. «Übersicht», Esc oder Zurück führen in die Stadt zurück, an dieselbe Stelle. Zoomen mit den Knöpfen oder mit Strg und Mausrad, verschieben durch Ziehen. Auf dem Handy wählt das erste Tippen aus, der Knopf in der Karte öffnet. Dort zählt, wo der Finger aufsetzt: Browser ziehen einen Tipp knapp neben ein Schild sonst auf das Schild, auch wenn der Finger auf einem anderen Gebäude lag.
+- **Rückweg nach einem Link:** Wer in einem Projekt einen Link zur echten Website anklickt und zurückkommt, bekommt die Seite neu geladen. Damit «Übersicht» und die Zurück-Taste dann trotzdem in die Stadt führen und nicht die Schliess-Animation der klassischen Ansicht zeigen, merkt sich der Verlaufseintrag eines Projekts, dass er aus der Stadt heraus angelegt wurde (Feld `b` im Verlaufszustand, im Kern `state.base` und `hooks.under`).
+- **Nichts ist doppelt gepflegt:** Die Kurzbeschreibung kommt aus der Fläche des Projekts (`.s-pitch`), die Verbindungen aus «Verwandte Projekte» (`.pxl`). Als Bogen gezeichnet ist nur die technische Verbindung. «Gleiche Technik» steht in der Karte, weil sie kein Datenweg ist.
+- **Wo es im Code steht:** Styles im Block `<style id="xw-css">`, Markup im Element `#xw` (Schilder sind echte Knöpfe `.xw-pin`), Skript im Abschnitt «Explore my world». Dort sind die Gebäude Modelle `M.club`, `M.shop`, `M.dc`, `M.cc`, `M.arcA`, `M.arcB` aus denselben Körpern wie die Maschinen im Homelab, der Stadtplan steht in `PL` (Platz im Raster für breite und schmale Bildschirme). Hortli wird im Block `HORT` aus den Teilen des Symbols `#hortli` gezeichnet, das auch die SortUp-Seite benutzt. Ändert sich der Aufbau dieses Symbols, steht er als ruhiges Bild da, bis `HORT` angepasst ist.
+- **Ein Gebäude ergänzen:** ein Modell in `M` anlegen, eine Zeile in `PL` mit der Kennung des Projekts und seinem Grundstück, ein Knopf `.xw-pin` mit `data-xw="<kennung>"` im Markup. Mehr braucht es nicht, sofern das Projekt schon eine Projektseite hat.
+- **Wieder ausbauen:** die drei Stellen löschen (Style-Block, Element `#xw` samt Umschalter und Knopf im Einstieg, Skript-Abschnitt). Der Rest der Seite hängt nicht davon ab.
+- Ohne Bewegung (Systemeinstellung «Bewegung reduzieren») gibt es keine Kamerafahrt, die Katze sitzt still, und Hortli steht still. Beim Zeiger hält er die Karte hoch, ohne zu hüpfen.
 
 ## PartyUp
 
 - **Kennzahlen** stehen in der Liste `.pu-kpi`, jede mit ihrem Stand. Wer eine Zahl ändert, zieht auch den Stand nach.
-- **Systemkarte:** Die Bausteine sind Knöpfe (`.pm-n`, Status über `data-s`), ihre Beschreibung steht in `.pm-d`. Verbindungen und Stationen stehen als JSON in `#pu-map-data`. Die Linien rechnet das Skript aus der Lage der Knöpfe.
+- **Systemkarte:** Die Bausteine sind Knöpfe (`.pm-n`), ihre Beschreibung steht in `.pm-d`. Verbindungen und Stationen stehen als JSON in `#pu-map-data`. Die Linien rechnet das Skript aus der Lage der Knöpfe.
 - **Feed-Demo:** Die erfundenen Events stehen als JSON in `#pu-demo-data`. Die Gewichte im Skript sind für die Demo gewählt und nicht die der App.
 - **Release-Verlauf:** Jeder Strich in `.pr` ist eine Version mit ihrer Lage auf der Zeitachse (`--x` in Prozent zwischen November 2023 und Dezember 2026). Für eine neue Version einen Strich ergänzen.
