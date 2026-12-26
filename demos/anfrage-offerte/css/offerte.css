@@ -1,0 +1,212 @@
+/* offerte.css
+   Das Offert-Dokument des erfundenen Betriebs «Kalk & Kreide», gesetzt als Blatt Papier.
+   Schriften: Fliesstext in Fraunces (mit Mediävalziffern, wie es im Lauftext üblich ist),
+   Tabelle, Eckdaten und Summen in Nunito, weil deren Ziffern alle gleich breit sind und
+   die Beträge so sauber untereinander stehen.
+   Gesetzt ist es auf A4: 794 × 1123 px, das sind 210 × 297 mm bei 96 Punkten pro Zoll.
+   Als Miniatur (.mini) liegt das ganze A4-Blatt verkleinert auf der Bühne. In der grossen Ansicht
+   passt es sich über Container-Abfragen an seine eigene Breite an: schmal (Handy) stehen Kopf,
+   Adressen und Positionen untereinander. */
+
+.blatt {
+  --fokus: var(--tinte);
+  --petrol: #14505A;
+  --papier: #FFFEFA;
+  --blei: #5F564B;
+  container-type: inline-size;
+  position: relative;
+  background: var(--papier);
+  color: #1E1912;
+  border-radius: 2px;
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  font-optical-sizing: auto;
+  font-size: .9375rem; /* 15 px. Alle Grössen im Blatt sind em davon. */
+  line-height: 1.5;
+}
+
+/* Miniatur: --s ist der Massstab, app.js rechnet ihn aus dem freien Platz. */
+.mini {
+  position: relative; flex: none;
+  width: calc(794px * var(--s)); height: calc(1123px * var(--s));
+  box-shadow: 0 1px 0 rgba(8, 10, 40, .5), 0 26px 38px -22px rgba(4, 6, 30, .85);
+  cursor: zoom-in;
+}
+.mini > .blatt { position: absolute; left: 0; top: 0; width: 794px; font-size: 15px; /* fest, damit das Blatt auch bei grösserer Grundschrift auf A4 bleibt */ transform: scale(var(--s)); transform-origin: 0 0; }
+
+/* Das Klebeband liegt über dem Blatt, nicht darin: So bleibt es auch an der Miniatur lesbar. */
+.band--blatt { position: absolute; top: -12px; left: 50%; z-index: 2; transform: translateX(-50%) rotate(-1.2deg); }
+.band--frei { background-color: #CDE8C6; color: #123F22; }
+.bl-meta, .bl-tabelle, .bl-summe, .bl-annahme, .bl-von, .bl-bedingungen dt { font-family: 'Nunito', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.bl-innen { display: flex; flex-direction: column; padding: 30px 20px 18px; }
+
+/* Briefkopf */
+.bl-kopf { display: grid; gap: 12px; padding-bottom: 14px; border-bottom: 2px solid var(--petrol); }
+.bl-marke { display: flex; align-items: center; gap: 12px; }
+.bl-marke .marke { width: 42px; height: 42px; }
+.bl-name { color: var(--petrol); }
+.bl-wort { display: block; white-space: nowrap; font-weight: 600; font-size: 1.707em; line-height: 1.05; letter-spacing: -.012em; font-variation-settings: 'opsz' 60; }
+.bl-und { font-weight: 400; }
+.bl-zusatz { display: block; margin-top: 4px; font-weight: 500; font-size: .867em; letter-spacing: .03em; color: var(--blei); font-variation-settings: 'opsz' 14; }
+.bl-absender { font-size: .867em; line-height: 1.45; color: var(--blei); }
+
+/* Adresse und Eckdaten. Die kleine Zeile über der Adresse ist der Absender fürs Fensterkuvert (nur auf A4). */
+.bl-adressen { display: grid; gap: 14px; padding: 20px 0 6px; }
+.bl-von { display: none; width: fit-content; margin-bottom: 7px; padding-bottom: 2px; border-bottom: 1px solid #CFC7B6; font-size: .72em; line-height: 1.4; color: var(--blei); }
+.bl-kunde { font-size: 1.067em; line-height: 1.45; }
+.bl-meta { display: grid; gap: 2px; font-size: .933em; }
+.bl-meta div { display: grid; grid-template-columns: 6.4em 1fr; gap: 10px; }
+.bl-meta dt { color: var(--blei); }
+.bl-meta dd { font-weight: 700; }
+
+/* Titel und Anrede */
+.bl-titel { padding: 18px 0 4px; }
+.bl-art { font-weight: 600; font-size: 2.187em; line-height: 1.05; font-variation-settings: 'opsz' 96; } /* ohne Laufweite, sonst fällt die ff-Ligatur weg */
+.bl-betreff { margin-top: 4px; font-weight: 600; font-size: 1.133em; line-height: 1.3; }
+.bl-richt { font-weight: 600; color: var(--petrol); }
+.bl-offen { color: var(--blei); font-style: normal; }
+.bl-titel p + p { margin-top: .35em; }
+.bl-titel .bl-betreff { margin-top: 4px; }
+.bl-titel .bl-richt { margin-top: 2px; }
+.bl-titel .bl-anrede { margin-top: 16px; }
+
+/* Positionen: schmal als Blöcke */
+.bl-tabelle { width: 100%; margin-top: 14px; border-collapse: collapse; display: block; }
+.bl-tabelle thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.bl-tabelle tbody { display: block; border-top: 1.5px solid #1E1912; }
+.bl-tabelle tbody tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 5px; padding: 9px 0; border-bottom: 1px solid #E3DCCD; }
+.bl-tabelle td { display: block; padding: 0; }
+.c-pos { display: none !important; }
+.c-text { flex: 0 0 100%; font-weight: 700; line-height: 1.35; }
+.c-detail { display: block; font-weight: 500; font-size: .933em; color: var(--blei); }
+.c-menge, .c-ansatz { font-size: .933em; color: var(--blei); }
+.c-betrag { margin-left: auto; font-weight: 700; text-align: right; }
+
+/* Summen */
+.bl-summe { margin-top: 10px; display: grid; gap: 3px; }
+.bl-summe div { display: flex; justify-content: space-between; gap: 16px; }
+.bl-summe dd { font-weight: 700; }
+.bl-summe .bl-total {
+  margin-top: 8px; padding: 10px 12px; align-items: baseline; flex-wrap: wrap;
+  background: #EAF2F1; border-top: 2px solid var(--petrol);
+  font-weight: 800; font-size: 1.067em; line-height: 1.2; color: #0D3D45;
+}
+.bl-summe .bl-total dd { margin-left: auto; font-weight: 900; font-size: 1.375em; white-space: nowrap; }
+.bl-chf { font-weight: 700; font-size: .7em; }
+
+/* Bedingungen */
+.bl-schluss { padding-top: 20px; }
+.bl-vorbehalt { margin-bottom: 12px; padding-left: 12px; border-left: 3px solid var(--petrol); }
+.bl-bedingungen { display: grid; gap: 7px; }
+.bl-bedingungen dt { font-weight: 700; font-size: .867em; color: var(--blei); }
+.bl-bedingungen dd { text-wrap: pretty; }
+
+/* Gruss mit Unterschrift, daneben der Abschnitt zum Unterschreiben oder die nächsten Schritte */
+.bl-unten { display: grid; gap: 24px; padding-top: 22px; }
+.bl-zeichnung { position: relative; padding-top: 46px; }
+.bl-unterschrift { position: absolute; left: -4px; top: 2px; width: 150px; height: 44px; overflow: visible; }
+/* Mit der Freigabe zeichnet sich die Unterschrift ein. Ein Übergang statt einer Animation: So läuft er
+   nur in dem Moment und nicht bei jedem Zurückspringen noch einmal. */
+.bl-unterschrift path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.ist-freigegeben .bl-unterschrift path { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 1.1s .15s cubic-bezier(.4, 0, .3, 1), opacity .01s .15s; }
+.bl-wer { line-height: 1.35; }
+.bl-annahme { padding: 11px 14px 9px; border: 1.25px solid var(--petrol); font-size: .9em; line-height: 1.45; }
+.ba-titel { margin-bottom: 3px; font-weight: 800; font-size: 1.11em; color: var(--petrol); }
+.ba-termine { display: grid; gap: 3px; margin-top: 7px; font-weight: 700; }
+.ba-termine li { display: flex; gap: 9px; align-items: baseline; line-height: 1.35; }
+.ba-termine .ba-offen { font-weight: 500; color: var(--blei); }
+.ba-kasten { flex: none; width: 11px; height: 11px; border: 1.25px solid #1E1912; transform: translateY(1px); }
+.ba-linien { display: grid; grid-template-columns: 2fr 3fr; gap: 14px; margin-top: 34px; font-size: .867em; line-height: 1.2; color: var(--blei); }
+.ba-linien span { padding-top: 4px; border-top: 1px solid #1E1912; }
+.ba-schritte { padding-left: 1.35em; list-style: decimal; display: grid; gap: 3px; }
+.ba-schritte li::marker { font-weight: 800; color: var(--petrol); }
+
+.bl-fuss {
+  margin-top: 26px; padding-top: 10px; border-top: 1px solid #D9D1C0;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px;
+  font-size: .8em; color: var(--blei);
+}
+
+/* Ab mittlerer Breite: A4 mit Rand, Kopf zweispaltig, Positionen als Tabelle */
+@container (min-width: 520px) {
+  /* 14 px sind 10.5 Punkt auf Papier, wie in einem Geschäftsbrief */
+  .bl-innen { padding: 42px clamp(30px, 8.8cqi, 70px) 22px; min-height: 141.43cqi; font-size: .9333em; line-height: 1.44; }
+  .bl-kopf { grid-template-columns: 1fr auto; align-items: end; padding-bottom: 14px; }
+  .bl-absender { text-align: right; }
+  .bl-wort { font-size: 2.286em; }
+  .bl-marke .marke { width: 46px; height: 46px; }
+  .bl-adressen { grid-template-columns: 1fr auto; align-items: start; padding: 22px 0 4px; }
+  .bl-von { display: block; }
+  .bl-meta div { grid-template-columns: 6.8em auto; }
+  .bl-titel { padding: 20px 0 2px; }
+  .bl-art { font-size: 2.9em; }
+  .bl-betreff { font-size: 1.214em; }
+  .bl-titel .bl-anrede { margin-top: 11px; }
+
+  .bl-tabelle { display: table; margin-top: 11px; }
+  .bl-tabelle thead { position: static; width: auto; height: auto; clip-path: none; display: table-header-group; }
+  .bl-tabelle tbody { display: table-row-group; border-top: 0; }
+  .bl-tabelle tbody tr { display: table-row; border: 0; }
+  .bl-tabelle th { padding: 0 0 5px; border-bottom: 1.5px solid #1E1912; font-weight: 800; font-size: .867em; line-height: 1.35; text-align: left; color: var(--blei); white-space: nowrap; }
+  .bl-tabelle td { display: table-cell; padding: 6px 0; line-height: 1.33; border-bottom: 1px solid #E3DCCD; vertical-align: top; }
+  .bl-tabelle .c-pos { display: table-cell !important; width: 2.6em; color: var(--blei); }
+  .bl-tabelle td.c-text { padding-right: 16px; font-weight: 700; }
+  .bl-tabelle .c-menge, .bl-tabelle .c-ansatz, .bl-tabelle .c-betrag { text-align: right; white-space: nowrap; padding-left: 14px; }
+  .bl-tabelle td.c-menge, .bl-tabelle td.c-ansatz { font-size: inherit; color: inherit; }
+  .bl-summe .bl-total { flex-wrap: nowrap; font-size: 1.2em; }
+  .bl-summe .bl-total dd { font-size: 1.334em; }
+  .c-mal { display: none; }
+  .bl-summe { margin-left: auto; width: min(100%, 27em); }
+  .bl-schluss { padding: 15px 0 0; }
+  .bl-vorbehalt { margin-bottom: 10px; }
+  .bl-bedingungen { gap: 3px; }
+  .bl-bedingungen div { display: grid; grid-template-columns: 8.2em 1fr; align-items: baseline; }
+  .bl-unten { grid-template-columns: minmax(0, 1fr) 25.5em; gap: 24px; align-items: start; margin-top: auto; padding-top: 14px; }
+  .bl-gruesse { padding-top: 10px; }
+  .bl-fuss { margin-top: 16px; padding-top: 8px; }
+  /* Falzmarke auf halber Höhe, wie auf Geschäftspapier: Hier wird das Blatt für ein C5-Kuvert gefaltet. */
+  .bl-innen::before { content: ''; position: absolute; left: 0; top: 50%; width: 15px; height: 1px; background: #B8AF9C; }
+}
+
+/* ---------- Grosse Ansicht ---------- */
+
+.gross {
+  width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: rgba(17, 19, 46, .93); color: var(--nacht-tinte);
+  overflow-y: auto; overscroll-behavior: contain;
+  color-scheme: dark; /* sonst steht bei Tag eine weisse Bildlaufleiste neben dem dunklen Grund */
+  --fokus: #FFD9A8;
+}
+.gross::backdrop { background: transparent; }
+.gross-kopf {
+  position: sticky; top: 0; z-index: 3;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 60px; padding: 8px max(14px, calc(50vw - 397px));
+  background: #171A3F;
+}
+.gross-kopf p { margin-right: auto; font-weight: 800; outline: none; line-height: 1.25; }
+.gross-druck {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 0 18px;
+  border: 0; border-radius: 14px; background: var(--mk-acc); color: var(--mk-acc-ink); cursor: pointer; font-weight: 900; white-space: nowrap;
+}
+.gross-druck svg { width: 19px; height: 19px; flex: none; }
+.gross-druck:hover { background: #FFB061; }
+.im-rahmen .nur-druck { display: none; }
+.gross-zu {
+  display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 4px;
+  background: none; border: 0; cursor: pointer; font-weight: 800;
+}
+.gross-zu svg { width: 15px; height: 15px; }
+.gross-zu:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 599.98px) { /* am Handy trägt das Kreuz allein, das Wort bleibt für Bildschirmleser */
+  .gross { background: rgb(17, 19, 46); }
+  .gross-kopf { gap: 10px; }
+  .gross-zu { justify-content: center; min-width: 44px; }
+  .gross-zu-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .gross-zu svg { width: 18px; height: 18px; }
+}
+.gross-blatt { position: relative; width: min(794px, 100% - 24px); margin: 30px auto 0; }
+.gross-hinweis { width: min(794px, 100% - 24px); margin: 16px auto 40px; font-size: .9375rem; line-height: 1.45; color: var(--nacht-gedaempft); }
+.gross .blatt { box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .7); }
+.gross .ist-freigegeben .bl-unterschrift path { transition: none; }

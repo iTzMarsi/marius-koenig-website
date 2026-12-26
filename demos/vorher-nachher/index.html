@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1E2148">
+<script>try{if(localStorage.getItem('mk.night')==='0'){document.documentElement.setAttribute('data-mk','tag');document.querySelector('meta[name="theme-color"]').content='#F1E1C5'}}catch(e){}</script>
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+<title>Vorher und nachher · Demo von Marius König</title>
+<meta name="claude:search" content="Vergleich von alter und neuer Website für drei erfundene Betriebe aus «Musterwil»: Gasthaus, Schreinerei und Physiotherapie. Ein Regler deckt auf einer grossen Bühne die neue Seite über der alten auf. «Vorführen» zeigt mit Lichtkegel und Zeiger, wo auf beiden Seiten Telefon, Öffnungszeiten, Angebot und Anfrage stehen. Ansicht am Computer oder auf zwei Handys nebeneinander, darunter Gegenüberstellung und Messwerte. Name, Ort und Farbe des eigenen Betriebs lassen sich probeweise einsetzen. Rahmen in Nachtblau.">
+<meta name="description" content="Drei erfundene Betriebe, je mit alter und neuer Website. Ein Regler zeigt den Unterschied, die Vorführung zeigt, wo Gäste finden, was sie suchen. Demo von Marius König.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E2148'/%3E%3Cpath d='M12 14h20v36H12z' fill='%237C79A6'/%3E%3Cpath d='M32 14h20v36H32z' fill='%23FF9A3D'/%3E%3Crect x='29' y='8' width='6' height='48' rx='3' fill='%23F5ECDD'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vergleich.css">
+<link rel="stylesheet" href="css/rahmen-mk.css">
+</head>
+<body class="mkr-seite">
+
+<a class="sprung" href="#vergleich" data-hinten>Zum Vergleich springen</a>
+
+<header class="mkr-top" data-hinten>
+  <a class="mkr-brand" href="https://marius-koenig.ch/" aria-label="Marius König, zur Website"><span class="mkr-mark" aria-hidden="true">MK</span><span class="mkr-name">Marius König</span></a>
+  <span class="mkr-demo">Vorher und nachher</span>
+  <a class="mkr-go" href="mailto:contact@marius-koenig.ch?subject=Anfrage%20%C3%BCber%20marius-koenig.ch%3A%20so%20etwas%20wie%20%C2%ABNeue%20Website%2C%20vorher%20und%20nachher%C2%BB&amp;body=Hallo%20Marius%0D%0A%0D%0AIch%20habe%20auf%20deiner%20Angebotsinsel%20die%20Demo%20%C2%ABNeue%20Website%2C%20vorher%20und%20nachher%C2%BB%20gesehen%20und%20m%C3%B6chte%20etwas%20%C3%84hnliches%20f%C3%BCr%20meinen%20Betrieb.%0D%0A%0D%0AMein%20Betrieb%3A%0D%0A%0D%0AWas%20ich%20brauche%3A%0D%0A%0D%0ABis%20wann%3A%0D%0A%0D%0ABudget%2C%20falls%20schon%20klar%3A%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A" data-mk-anfrage>Projekt anfragen</a>
+</header>
+
+<main>
+  <section class="einstieg" data-hinten>
+    <h1>Gleicher Betrieb, neue Website.</h1>
+    <p class="mkr-satz einstieg-satz"><strong>Drei erfundene Betriebe:</strong> links die alte Seite, rechts die neue<span class="nur-breit">, wie ich sie bauen würde</span>. Zieh den Regler<span class="nur-breit" id="zu-eigen" hidden> oder <a href="#eigen">setz deinen Betrieb ein</a></span>.</p>
+  </section>
+
+  <section class="buehne" aria-label="Vergleich">
+    <div class="wahl" data-hinten>
+      <div class="tabs" role="tablist" aria-label="Betrieb wählen">
+        <button class="tab" role="tab" id="tab-gasthaus" data-betrieb="gasthaus" aria-selected="true" aria-controls="vergleich">Gasthaus</button>
+        <button class="tab" role="tab" id="tab-schreinerei" data-betrieb="schreinerei" aria-selected="false" aria-controls="vergleich" tabindex="-1">Schreinerei</button>
+        <button class="tab" role="tab" id="tab-physio" data-betrieb="physio" aria-selected="false" aria-controls="vergleich" tabindex="-1">Physio<span class="tab-lang">therapie</span></button>
+      </div>
+      <div class="schalter schalter-oben" role="group" aria-label="Ansicht">
+        <button type="button" data-ansicht="handy" aria-pressed="false">Handy</button>
+        <button type="button" data-ansicht="desktop" aria-pressed="true">Computer</button>
+      </div>
+    </div>
+
+    <div id="vergleich" role="tabpanel" aria-labelledby="tab-gasthaus">
+      <div class="platz" id="geraet-platz">
+        <div class="geraet" id="geraet" data-ansicht="desktop" data-modus="vergleich">
+          <div class="leiste">
+            <button type="button" class="seite-knopf" id="k-vorher" aria-label="Vorher: nur die alte Seite zeigen"><b>Vorher</b><span>alte Website</span></button>
+            <button type="button" class="seite-knopf" id="k-nachher" aria-label="Nachher: nur die neue Seite zeigen"><span>neue Website</span><b>Nachher</b></button>
+            <button type="button" class="probe-zurueck" id="k-probe-zurueck" hidden>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 3 4.5 8l5 5M5 8h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Zurück zum Vergleich
+            </button>
+            <span class="leiste-probe" id="leiste-probe" hidden><span class="leiste-probe-lang">Demo: Es wird nichts gesendet.</span><span class="leiste-probe-kurz">Demo, sendet nichts</span></span>
+          </div>
+
+          <!-- Vorführung (vorfuehrung.js): zeigt auf beiden Seiten, wo eine Angabe steht und wie man hinkommt. Die vier Namen setzt das Skript je Betrieb. -->
+          <div class="fuehrung" id="fuehrung" role="group" aria-label="Vorführung: Wo steht das auf der alten und auf der neuen Seite?">
+            <button type="button" class="film" id="k-film" aria-pressed="false">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path class="film-los" d="M4.5 2.5v11l9-5.5z"/><path class="film-halt" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>
+              <span id="k-film-wort">Vorführen</span>
+            </button>
+            <span class="fuehrung-frage">Wo steht …</span>
+            <button type="button" class="schritt" data-schritt="0" aria-pressed="false">Telefon</button>
+            <button type="button" class="schritt" data-schritt="1" aria-pressed="false">Öffnungszeiten</button>
+            <button type="button" class="schritt" data-schritt="2" aria-pressed="false">Mittagsmenü</button>
+            <button type="button" class="schritt" data-schritt="3" aria-pressed="false">Reservation</button>
+            <p class="nur-vorlesen" id="fuehrung-ansage" role="status"></p>
+          </div>
+
+          <div class="schirm" id="schirm">
+            <!-- Randnotizen: nur in der Handy-Ansicht an einem grossen Bildschirm, links und rechts von den zwei Handys -->
+            <p class="rand rand-alt">Die alte Seite ist für grosse Bildschirme gebaut. Das Handy verkleinert sie, bis sie in der Breite passt.</p>
+            <div class="lage lage-alt" id="lage-alt">
+              <iframe id="f-alt" name="vn-alt" title="Alte Website im Stil der Jahre um 2011" tabindex="-1" aria-hidden="true" inert scrolling="no"></iframe>
+              <span class="licht" id="licht-alt" aria-hidden="true"></span>
+              <span class="satz" id="satz-alt" aria-hidden="true"></span>
+              <span class="zeiger" id="zeiger" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 2.5v17l4.6-4.3 2.9 6.6 3.1-1.4-2.9-6.4h6.3z" fill="#fff" stroke="#14162E" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+              <span class="zeiger zeiger-zwei" id="zeiger-zwei" aria-hidden="true"></span>
+            </div>
+            <div class="lage lage-neu" id="lage-neu">
+              <iframe id="f-neu" name="vn-neu" title="Neue Website" tabindex="-1" aria-hidden="true" inert></iframe>
+              <span class="licht" id="licht-neu" aria-hidden="true"></span>
+              <span class="satz" id="satz-neu" aria-hidden="true"></span>
+            </div>
+            <p class="rand rand-neu">Die neue Seite ist zuerst fürs Handy gebaut: lesbar ohne Zoomen, Telefon zum Antippen.</p>
+            <div class="fang" id="fang"></div>
+            <span class="trennlinie" aria-hidden="true"></span>
+            <div class="regler" id="regler" role="slider" tabindex="0"
+                 aria-label="Vergleichsregler: nach links mehr von der neuen Seite, nach rechts mehr von der alten"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Halb alte, halb neue Seite">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7 5 12l4.5 5M14.5 7l4.5 5-4.5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="darunter" data-hinten>
+        <div class="handeln">
+          <button type="button" class="knopf" id="k-probe" aria-pressed="false">Neue Seite ausprobieren</button>
+          <a class="verweis" id="l-alt" href="gasthaus/alt/index.html">Alte Seite ansehen</a>
+        </div>
+        <div class="legende">
+          <h2 class="legende-name" id="betrieb-name">Gasthaus zum Hochstamm</h2>
+          <p class="legende-ansicht" id="ansicht-hinweis">Beide Seiten in einem Fenster von 1280 Pixeln Breite, wie an einem Laptop.</p>
+          <p class="legende-probe" id="probe-hinweis" hidden>Die neue Seite ist freigeschaltet: scrollen, tippen, Formular ausfüllen. Es wird nichts gesendet.</p>
+          <p class="legende-demo"><span id="legende-beispiel">Erfundener Betrieb in «Musterwil»: Namen, Angaben und Preise sind Beispiele.</span> Die alte Seite ist im Stil der Jahre um 2011 gebaut, die Fotos der neuen sind mit KI erzeugt. Die neue Seite lässt sich auch <a id="l-neu" href="gasthaus/neu/index.html">allein öffnen</a>.</p>
+        </div>
+        <div class="schalter schalter-unten" role="group" aria-label="Ansicht">
+          <button type="button" data-ansicht="handy" aria-pressed="true">Handy</button>
+          <button type="button" data-ansicht="desktop" aria-pressed="false">Computer</button>
+        </div>
+      </div>
+      <!-- Für deinen Betrieb: setzt Name und Ort in beide Seiten ein, die Farbe in die neue. Bleibt in dieser Seite, wird weder gesendet noch gespeichert. -->
+      <form class="eigen" id="eigen" method="dialog" novalidate hidden data-hinten aria-labelledby="eigen-frage">
+        <h2 class="eigen-frage" id="eigen-frage">Wie sähe das für deinen Betrieb aus?</h2>
+        <label class="eigen-feld eigen-name"><span>Name deines Betriebs</span><input type="text" id="eigen-name" maxlength="40" autocomplete="organization" aria-describedby="eigen-notiz"></label>
+        <label class="eigen-feld eigen-ort"><span>Ort</span><input type="text" id="eigen-ort" maxlength="22" autocomplete="address-level2"></label>
+        <fieldset class="eigen-farben">
+          <legend>Deine Farbe</legend>
+          <div class="farben">
+            <label class="farbe" style="--f: #7A2433" title="Weinrot"><input type="radio" name="farbe" value="#7A2433" aria-label="Weinrot"><span></span></label>
+            <label class="farbe" style="--f: #9E4319" title="Rost"><input type="radio" name="farbe" value="#9E4319" aria-label="Rost"><span></span></label>
+            <label class="farbe" style="--f: #2C5A3C" title="Waldgrün"><input type="radio" name="farbe" value="#2C5A3C" aria-label="Waldgrün"><span></span></label>
+            <label class="farbe" style="--f: #1D5C68" title="Petrol"><input type="radio" name="farbe" value="#1D5C68" aria-label="Petrol"><span></span></label>
+            <label class="farbe" style="--f: #1F3F6E" title="Nachtblau"><input type="radio" name="farbe" value="#1F3F6E" aria-label="Nachtblau"><span></span></label>
+            <label class="farbe" style="--f: #33383D" title="Anthrazit"><input type="radio" name="farbe" value="#33383D" aria-label="Anthrazit"><span></span></label>
+          </div>
+        </fieldset>
+        <div class="eigen-los">
+          <button type="submit" class="mkr-knopf">Einsetzen</button>
+          <div class="eigen-fuss">
+            <p class="eigen-notiz" id="eigen-notiz" role="status">Bleibt in deinem Browser, es wird nichts gesendet.</p>
+            <button type="button" class="zeig eigen-weg" id="eigen-weg" hidden>Zurück zum Beispiel</button>
+          </div>
+        </div>
+      </form>
+      <noscript><p class="ohne-js">Der Regler braucht JavaScript. Die Seiten lassen sich auch einzeln öffnen:
+        Gasthaus <a href="gasthaus/alt/index.html">alt</a> und <a href="gasthaus/neu/index.html">neu</a>,
+        Schreinerei <a href="schreinerei/alt/index.html">alt</a> und <a href="schreinerei/neu/index.html">neu</a>,
+        Physiotherapie <a href="physio/alt/index.html">alt</a> und <a href="physio/neu/index.html">neu</a>.</p></noscript>
+    </div>
+  </section>
+
+  <section class="wandel" aria-labelledby="wandel-titel" data-hinten>
+    <div class="wandel-kopf">
+      <h2 id="wandel-titel">Was sich geändert hat</h2>
+      <p>Seiten wie die alte waren 2011 gut gemacht. Heute schauen viele zuerst am Handy.</p>
+    </div>
+
+    <!-- Je Betrieb eine Tabelle. Jede Aussage muss an der alten und an der neuen Seite nachprüfbar stimmen. -->
+    <table class="gegen" data-fuer="gasthaus">
+      <thead><tr><td></td><th scope="col">Vorher</th><th scope="col">Nachher</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Telefon <button type="button" class="zeig" data-schritt="0" aria-label="Telefon: oben in der Bühne zeigen">zeigen</button></th><td>Die Nummer steht klein im Seitenkopf, zum Abtippen.</td><td>Ein Tipp auf die Nummer, und das Handy wählt.</td></tr>
+        <tr><th scope="row">Öffnungszeiten <button type="button" class="zeig" data-schritt="1" aria-label="Öffnungszeiten: oben in der Bühne zeigen">zeigen</button></th><td>Erst auf der Unterseite «Kontakt».</td><td>Zuoberst steht, ob gerade offen ist, auch an Feiertagen und in den Ferien. Alle Zeiten auf derselben Seite.</td></tr>
+        <tr><th scope="row">Mittagsmenü <button type="button" class="zeig" data-schritt="2" aria-label="Mittagsmenü: oben in der Bühne zeigen">zeigen</button></th><td>Als PDF zum Herunterladen, Stand 2015.</td><td>Direkt auf der Seite, das nächste Menü zuoberst.</td></tr>
+        <tr><th scope="row">Reservation <button type="button" class="zeig" data-schritt="3" aria-label="Reservation: oben in der Bühne zeigen">zeigen</button></th><td>Nur per Telefon.</td><td>Auf der Seite, in drei Schritten.</td></tr>
+        <tr><th scope="row">Am Handy <button type="button" class="zeig zeig-handy" data-zu="handy" aria-label="Beide Seiten am Handy zeigen">zeigen</button></th><td>Feste Breite von 960 Pixeln. Lesen geht nur mit Zoomen.</td><td>Passt sich dem Bildschirm an, lesbar ohne Zoomen.</td></tr>
+      </tbody>
+    </table>
+
+    <table class="gegen" data-fuer="schreinerei" hidden>
+      <thead><tr><td></td><th scope="col">Vorher</th><th scope="col">Nachher</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Telefon <button type="button" class="zeig" data-schritt="0" aria-label="Telefon: oben in der Bühne zeigen">zeigen</button></th><td>Die Nummer steht klein in der Fusszeile, neben der Faxnummer.</td><td>Ein Tipp auf die Nummer, und das Handy wählt.</td></tr>
+        <tr><th scope="row">Werkstattzeiten <button type="button" class="zeig" data-schritt="1" aria-label="Werkstattzeiten: oben in der Bühne zeigen">zeigen</button></th><td>Im Fliesstext der Unterseite «Kontakt».</td><td>Zuoberst steht, ob gerade offen ist, auch an Feiertagen und in den Ferien. Alle Zeiten auf derselben Seite.</td></tr>
+        <tr><th scope="row">Arbeiten <button type="button" class="zeig" data-schritt="2" aria-label="Arbeiten: oben in der Bühne zeigen">zeigen</button></th><td>«Referenzen» mit drei kleinen Bildern ohne Angaben.</td><td>Fotos der Arbeiten zum Filtern, je mit Jahr, Holzart und Ort.</td></tr>
+        <tr><th scope="row">Offerte <button type="button" class="zeig" data-schritt="3" aria-label="Offerte: oben in der Bühne zeigen">zeigen</button></th><td>«Für eine unverbindliche Offerte rufen Sie uns an oder senden Sie uns ein Fax.»</td><td>Anfrage auf der Seite, gleich mit Holz und Massen.</td></tr>
+        <tr><th scope="row">Am Handy <button type="button" class="zeig zeig-handy" data-zu="handy" aria-label="Beide Seiten am Handy zeigen">zeigen</button></th><td>Feste Breite von 960 Pixeln. Lesen geht nur mit Zoomen.</td><td>Passt sich dem Bildschirm an, lesbar ohne Zoomen.</td></tr>
+      </tbody>
+    </table>
+
+    <table class="gegen" data-fuer="physio" hidden>
+      <thead><tr><td></td><th scope="col">Vorher</th><th scope="col">Nachher</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Telefon <button type="button" class="zeig" data-schritt="0" aria-label="Telefon: oben in der Bühne zeigen">zeigen</button></th><td>Die Nummer steht klein im Seitenkopf, zum Abtippen.</td><td>Ein Tipp auf die Nummer, und das Handy wählt.</td></tr>
+        <tr><th scope="row">Öffnungszeiten <button type="button" class="zeig" data-schritt="1" aria-label="Öffnungszeiten: oben in der Bühne zeigen">zeigen</button></th><td>Erst auf der Unterseite «Kontakt».</td><td>Zuoberst steht, ob gerade offen ist, auch an Feiertagen und in den Ferien. Alle Zeiten auf derselben Seite.</td></tr>
+        <tr><th scope="row">Angebot <button type="button" class="zeig" data-schritt="2" aria-label="Angebot: oben in der Bühne zeigen">zeigen</button></th><td>Liste mit Fachbegriffen und Abkürzungen wie MLD, KPE und PNF.</td><td>In Alltagssprache, zum Beispiel «Rücken und Nacken».</td></tr>
+        <tr><th scope="row">Termin <button type="button" class="zeig" data-schritt="3" aria-label="Termin: oben in der Bühne zeigen">zeigen</button></th><td>Anmeldeformular als PDF, zum Ausdrucken und Faxen.</td><td>Gleich zuoberst: Zeitfenster ankreuzen, Name und Telefon, fertig.</td></tr>
+        <tr><th scope="row">Am Handy <button type="button" class="zeig zeig-handy" data-zu="handy" aria-label="Beide Seiten am Handy zeigen">zeigen</button></th><td>Feste Breite von 960 Pixeln. Lesen geht nur mit Zoomen.</td><td>Passt sich dem Bildschirm an, lesbar ohne Zoomen.</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Wird aus messwerte.js gefüllt (python3 _tests/messen.py schreibt die Datei). Ohne Messwerte bleibt der Block verborgen. -->
+    <div class="gemessen" id="gemessen" hidden>
+      <h3 id="gemessen-titel">Nachgemessen am Handy</h3>
+      <table class="gegen gegen-mass" aria-labelledby="gemessen-titel">
+        <thead><tr><td></td><th scope="col">Vorher</th><th scope="col">Nachher</th></tr></thead>
+        <tbody id="gemessen-zeilen"></tbody>
+      </table>
+      <p class="gemessen-wie" id="gemessen-wie"></p>
+    </div>
+  </section>
+
+  <section class="mkr-schluss" aria-labelledby="schluss-titel" data-hinten>
+    <h2 id="schluss-titel">So etwas für deinen Betrieb?</h2>
+    <p>Ich baue dir eine neue Seite wie diese drei: zuerst fürs Handy, mit Telefon und Öffnungszeiten ganz oben und einem Extra, das zu deinem Betrieb passt, zum Beispiel Reservation, Offertanfrage oder Terminanfrage. Von dir brauche ich die Adresse deiner jetzigen Seite oder ein paar Stichworte, deine Öffnungszeiten, dein Angebot und ein paar Fotos. Die Fotos in dieser Demo sind mit KI erzeugt, auf deine Seite kommen deine eigenen.</p>
+    <div class="mkr-acts"><a class="mkr-go" href="mailto:contact@marius-koenig.ch?subject=Anfrage%20%C3%BCber%20marius-koenig.ch%3A%20so%20etwas%20wie%20%C2%ABNeue%20Website%2C%20vorher%20und%20nachher%C2%BB&amp;body=Hallo%20Marius%0D%0A%0D%0AIch%20habe%20auf%20deiner%20Angebotsinsel%20die%20Demo%20%C2%ABNeue%20Website%2C%20vorher%20und%20nachher%C2%BB%20gesehen%20und%20m%C3%B6chte%20etwas%20%C3%84hnliches%20f%C3%BCr%20meinen%20Betrieb.%0D%0A%0D%0AMein%20Betrieb%3A%0D%0A%0D%0AWas%20ich%20brauche%3A%0D%0A%0D%0ABis%20wann%3A%0D%0A%0D%0ABudget%2C%20falls%20schon%20klar%3A%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A" data-mk-anfrage>Projekt anfragen</a><span>oder per E-Mail: <a href="mailto:contact@marius-koenig.ch">contact@marius-koenig.ch</a></span></div>
+  </section>
+</main>
+
+<footer class="mkr-fuss" data-hinten>
+  <p>Demo von Marius König · Inhalte erfunden · mit KI-Assistenten gebaut, Konzept und Prüfung von mir</p>
+  <!-- Vorschlag, erst einblenden, wenn Impressum und Datenschutz auf marius-koenig.ch online sind (Marius entscheidet):
+  <nav class="mkr-recht" aria-label="Rechtliches"><a href="https://marius-koenig.ch/#impressum">Impressum</a><a href="https://marius-koenig.ch/#datenschutz">Datenschutz</a></nav>
+  -->
+</footer>
+
+<script src="messwerte.js"></script>
+<script src="vergleich.js"></script>
+<script src="vorfuehrung.js"></script>
+</body>
+</html>

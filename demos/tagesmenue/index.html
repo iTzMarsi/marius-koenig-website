@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1E2148">
+<!-- Tag oder Nacht: übernimmt die Wahl der Hauptseite, ohne Wahl gilt Nacht. Farben siehe css/rahmen-mk.css.
+     Mit #bildschirm in der Adresse zeigt das Fenster nur den Bildschirm im Lokal, siehe js/lokal.js. -->
+<script>try{if(localStorage.getItem('mk.night')==='0'){document.documentElement.setAttribute('data-mk','tag');document.querySelector('meta[name="theme-color"]').content='#F1E1C5'}}catch(e){}
+if(location.hash==='#bildschirm')document.documentElement.setAttribute('data-nur','bildschirm')</script>
+<title>Tagesmenü in einer Minute · Demo von Marius König</title>
+<meta name="claude:search" content="Demo von Marius König: eine kleine Handy-App, in der ein Wirt das Tagesmenü eintippt. Website, Aushang A4, Bildschirm im Lokal und der Beitrag für soziale Medien gehen bei jedem Tastendruck mit. Der Aushang lässt sich drucken, der Bildschirm läuft im Vollbild oder im eigenen Fenster mit drei Seiten, das Bild zum Beitrag lässt sich speichern. Man stempelt «ausverkauft» oder «geschlossen». Zwei erfundene Betriebe: eine Wirtschaft, jeder Wochentag in seiner Fadenfarbe, und eine Bäckerei in Rosa.">
+<meta name="description" content="Demo: Der Wirt tippt das Tagesmenü am Handy ein. Website, Aushang zum Drucken, Bildschirm im Lokal und der Beitrag für soziale Medien gehen mit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF8A1F'/%3E%3Cpath d='M6.5 21.5a9.5 9.5 0 0 1 19 0z' fill='%23fff'/%3E%3Crect x='4.5' y='22.5' width='23' height='3' rx='1.5' fill='%232B1D12'/%3E%3Ccircle cx='16' cy='10.2' r='2' fill='%232B1D12'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/rahmen.css">
+<link rel="stylesheet" href="css/buehne.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/spule.css">
+<link rel="stylesheet" href="css/lokal.css">
+<link rel="stylesheet" href="css/schnuerli.css">
+<link rel="stylesheet" href="css/rahmen-mk.css">
+<!-- Alle Module auf einmal holen statt Stufe um Stufe: Am Handy steht das Menü so früher da. -->
+<link rel="modulepreload" href="js/app.js">
+<link rel="modulepreload" href="js/zustand.js">
+<link rel="modulepreload" href="js/daten.js">
+<link rel="modulepreload" href="js/haus-spule.js">
+<link rel="modulepreload" href="js/haus-schnuerli.js">
+<link rel="modulepreload" href="js/ausgaben.js">
+<link rel="modulepreload" href="js/eingabe.js">
+<link rel="modulepreload" href="js/lokal.js">
+<link rel="modulepreload" href="js/bild.js">
+</head>
+<body class="mkr-seite">
+
+<!-- Die Marken der beiden erfundenen Betriebe: eine Spule und eine Masche. Eingesetzt per <use>. -->
+<svg class="sr" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="spule" viewBox="0 0 48 48">
+    <rect x="13" y="11" width="22" height="26" fill="var(--faden, currentColor)"/>
+    <path d="M13 18.6l22-3.2M13 24.8l22-3.2M13 31l22-3.2" fill="none" stroke="var(--marke-papier, #fff)" stroke-width="1.5" opacity=".6"/>
+    <path d="M35 29.5c5.5 0 9.3 2.3 9.3 6.8 0 3.9-2.3 5.9-1.2 9.7" fill="none" stroke="var(--faden, currentColor)" stroke-width="2.1" stroke-linecap="round"/>
+    <rect x="6.5" y="4.5" width="35" height="7.5" rx="3.75" fill="currentColor"/>
+    <rect x="6.5" y="36" width="35" height="7.5" rx="3.75" fill="currentColor"/>
+  </symbol>
+  <symbol id="schnuerli" viewBox="0 0 48 48">
+    <g fill="none" stroke="var(--faden, currentColor)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 21.5C18 9.5 6 7.5 5 15.5s11 9 19 6z"/>
+      <path d="M24 21.5C30 9.5 42 7.5 43 15.5s-11 9-19 6z"/>
+      <path d="M23 23c-2 8-6 14-12 19M25 23c2 8 6 14 12 19"/>
+    </g>
+  </symbol>
+</svg>
+
+<a class="sprung" href="#buehne">Direkt zur Demo</a>
+
+<header class="mkr-top">
+  <a class="mkr-brand" href="https://marius-koenig.ch/" aria-label="Marius König, zur Website"><span class="mkr-mark" aria-hidden="true">MK</span><span class="mkr-name">Marius König</span></a>
+  <span class="mkr-demo">Tagesmenü in einer Minute</span>
+  <a class="mkr-go" href="mailto:contact@marius-koenig.ch?subject=Anfrage%20%C3%BCber%20marius-koenig.ch%3A%20so%20etwas%20wie%20%C2%ABTagesmen%C3%BC%20in%20einer%20Minute%C2%BB&amp;body=Hallo%20Marius%0D%0A%0D%0AIch%20habe%20auf%20deiner%20Angebotsinsel%20die%20Demo%20%C2%ABTagesmen%C3%BC%20in%20einer%20Minute%C2%BB%20gesehen%20und%20m%C3%B6chte%20etwas%20%C3%84hnliches%20f%C3%BCr%20meinen%20Betrieb.%0D%0A%0D%0AMein%20Betrieb%3A%0D%0A%0D%0AWas%20ich%20brauche%3A%0D%0A%0D%0ABis%20wann%3A%0D%0A%0D%0ABudget%2C%20falls%20schon%20klar%3A%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A" data-mk-anfrage>Projekt anfragen</a>
+</header>
+
+<main>
+  <!-- Am Handy eine Spalte. Am Rechner steht links das Handy über die ganze Höhe, rechts Titel, Knöpfe und die vier
+       Stücke: Dafür hebt buehne.css die zwei Hüllen .eingabe und .ausgaben auf (display: contents). -->
+  <section class="buehne" id="buehne" data-haus="spule" aria-label="Demo: Tagesmenü eintippen und vier Ausgaben ansehen">
+
+    <div class="auftakt">
+      <h1><span>Tagesmenü einmal eintippen.</span> <span>An vier Orten aktuell.</span></h1>
+      <p class="mkr-satz">Für Restaurants, Bäckereien, Metzgereien und Kantinen. Du tippst am Handy ein, was es morgen gibt: Website, Aushang, Bildschirm und Beitrag gehen mit. Nur den Beitrag für Instagram und Co. postest du noch selbst, alles andere ist sofort aktuell.</p>
+    </div>
+
+    <div class="eingabe">
+      <div class="haus-zeile">
+        <span>Demo · erfundener Betrieb</span>
+        <button type="button" class="strich-knopf" id="haus-wechsel">Als Bäckerei ansehen</button>
+      </div>
+
+      <!-- Nur am Handy: Drei der vier Stücke fahren mit, solange man tippt. Dasselbe HTML wie in den Karten. -->
+      <div class="mitlauf" id="mitlauf" role="group" aria-label="Vorschau, läuft beim Tippen mit">
+        <div class="mini mini--aushang">
+          <div class="mini-stueck"><div class="exponat--aushang" id="m-aushang" aria-hidden="true"></div></div>
+          <p class="mini-wort" aria-hidden="true"><span>Aushang</span><b class="siegel">druckbereit</b></p>
+          <button type="button" data-mini="aushang" aria-label="Aushang gross ansehen"></button>
+        </div>
+        <div class="mini mini--bildschirm">
+          <div class="mini-stueck"><div class="exponat--bildschirm" id="m-bildschirm" aria-hidden="true"></div></div>
+          <p class="mini-wort" aria-hidden="true"><span>Bildschirm im Lokal</span><b class="siegel">neu geladen</b></p>
+          <button type="button" data-mini="bildschirm" aria-label="Bildschirm gross ansehen"></button>
+        </div>
+        <div class="mini mini--beitrag">
+          <div class="mini-stueck"><div class="post-rahmen" id="m-beitrag" aria-hidden="true"></div></div>
+          <p class="mini-wort" aria-hidden="true"><span>Beitrag</span><b class="siegel">bereit</b></p>
+          <button type="button" data-mini="beitrag" aria-label="Beitrag gross ansehen"></button>
+        </div>
+      </div>
+
+      <div class="los-zeile">
+        <h2 id="eingabe-titel">Das tippst du am Handy</h2>
+        <button type="button" class="tat-knopf" id="vorfuehren">
+          <svg class="zeichen-los" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8L13.5 8z" fill="currentColor"/></svg>
+          <svg class="zeichen-weiter" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3v10L10 8zM11 3h2.4v10H11z" fill="currentColor"/></svg>
+          <span id="vorfuehren-text">Vorführen</span>
+        </button>
+      </div>
+
+      <div class="handy">
+        <div class="app" id="app" role="group" data-haus="spule" aria-labelledby="eingabe-titel">
+          <div class="app-leiste">
+            <svg class="marke" viewBox="0 0 48 48" aria-hidden="true"><use id="app-marke" href="#spule"/></svg>
+            <p class="app-titel"><strong id="app-titel">Mittagsmenü</strong><span id="app-betrieb">Zur Spule, Musterwil</span></p>
+            <div class="umschalter" role="group" aria-label="Ansicht der App">
+              <button type="button" data-modus="tag" aria-pressed="true">Tag</button>
+              <button type="button" data-modus="woche" aria-pressed="false">Woche</button>
+            </div>
+          </div>
+          <div class="app-inhalt" id="app-inhalt">
+            <div class="wochenleiste" id="wochenleiste" role="group" aria-label="Wochentag wählen"></div>
+            <p class="sr" id="vorschlag-hilfe">Beim Tippen erscheinen Vorschläge. Mit Pfeil nach unten wechselst du hinein, mit Enter übernimmst du einen.</p>
+            <div id="app-tag"></div>
+            <div id="app-woche" hidden></div>
+            <noscript><p class="ohne-js">Hier tippst du das Menü ein. Dafür braucht die Demo JavaScript, und das ist in deinem Browser ausgeschaltet.</p></noscript>
+          </div>
+          <div class="app-fuss">
+            <p class="wochenstand" id="wochenstand"></p>
+            <div class="meldung" id="meldung" hidden></div>
+            <button type="button" class="app-knopf" id="veroeffentlichen">Veröffentlichen</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ausgaben" id="ausgaben">
+      <div class="wahl-zeile">
+        <h2 id="ausgaben-titel">So sieht es an den vier Orten aus</h2>
+        <div class="umschalter" id="wahl" role="group" aria-label="Ausgabe wählen">
+          <button type="button" data-ansicht="alle" aria-pressed="true">Alle vier</button>
+          <button type="button" data-ansicht="website" aria-pressed="false">Website</button>
+          <button type="button" data-ansicht="aushang" aria-pressed="false">Aushang</button>
+          <button type="button" data-ansicht="bildschirm" aria-pressed="false">Bildschirm</button>
+          <button type="button" data-ansicht="beitrag" aria-pressed="false">Beitrag</button>
+        </div>
+      </div>
+
+      <!-- Unter jedem Titel steht, wozu das Stück da ist. Nach «Veröffentlichen» steht dort der Stempel: nie auf dem
+           Stück selbst, sonst deckt er ein Gericht zu. -->
+      <div class="karten" id="karten" data-ansicht="alle">
+        <noscript><p class="ohne-js">Hier stehen Website, Aushang, Bildschirm und Beitrag. Auch dafür braucht es JavaScript.</p></noscript>
+
+        <article class="karte karte--website" data-karte="website" aria-labelledby="t-website">
+          <header class="karte-kopf">
+            <h3 id="t-website">Website</h3>
+            <p class="karte-was"><span>Geht mit einem Tipp online</span><b class="siegel" aria-hidden="true">online</b></p>
+          </header>
+          <div class="stueck">
+            <div class="exponat--website" id="x-website"></div>
+          </div>
+        </article>
+
+        <article class="karte karte--aushang" data-karte="aushang" aria-labelledby="t-aushang">
+          <header class="karte-kopf">
+            <h3 id="t-aushang">Aushang<span class="a4-wort"> A4</span></h3>
+            <div class="karte-taten">
+              <div class="umschalter" id="blatt-wahl" role="group" aria-label="Aushang für einen Tag oder die Woche">
+                <button type="button" data-blatt="tag" aria-pressed="true">Tag</button>
+                <button type="button" data-blatt="woche" aria-pressed="false">Woche</button>
+              </div>
+              <button type="button" class="rand-knopf" id="drucken">Drucken</button>
+            </div>
+            <p class="karte-was"><span>Druckt sich direkt von hier</span><b class="siegel" aria-hidden="true">druckbereit</b></p>
+          </header>
+          <div class="stueck">
+            <div class="exponat--aushang" id="x-aushang"></div>
+          </div>
+          <p class="karte-hinweis" id="druck-hinweis" role="status"></p>
+        </article>
+
+        <article class="karte karte--bildschirm" data-karte="bildschirm" aria-labelledby="t-bildschirm">
+          <header class="karte-kopf">
+            <h3 id="t-bildschirm">Bildschirm im Lokal</h3>
+            <div class="karte-taten">
+              <a class="strich-knopf" id="lokal-fenster" href="#bildschirm" target="tagesmenue-bildschirm" hidden>Eigenes Fenster</a>
+              <button type="button" class="rand-knopf" id="lokal-gross">Vollbild</button>
+            </div>
+            <p class="karte-was"><span>Zeigt hier den Tag, den du bearbeitest</span><b class="siegel" aria-hidden="true">neu geladen</b></p>
+          </header>
+          <div class="stueck tv-gehaeuse">
+            <div class="exponat--bildschirm" id="x-bildschirm"></div>
+          </div>
+          <p class="karte-hinweis" id="lokal-hinweis" role="status"></p>
+        </article>
+
+        <article class="karte karte--beitrag" data-karte="beitrag" aria-labelledby="t-beitrag">
+          <header class="karte-kopf">
+            <h3 id="t-beitrag">Beitrag für soziale Medien</h3>
+            <p class="karte-was"><span>Bild und Text, fertig zum Posten</span><b class="siegel" aria-hidden="true">bereit</b></p>
+          </header>
+          <div class="beitrag">
+            <div class="stueck">
+              <div class="post-rahmen" id="x-beitrag"></div>
+            </div>
+            <div class="post-text">
+              <div class="post-knoepfe">
+                <button type="button" class="rand-knopf" id="bild-speichern">Bild speichern</button>
+                <button type="button" class="rand-knopf" id="kopieren">Text kopieren</button>
+                <button type="button" class="strich-knopf" id="text-ganz">Ganz lesen</button>
+              </div>
+              <p class="karte-hinweis" id="beitrag-stand" role="status"></p>
+              <div class="post-zeilen" id="beitrag-text" tabindex="0" role="textbox" aria-readonly="true" aria-multiline="true" aria-label="Text zum Beitrag"></div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <p class="ehrlich">Diese Demo veröffentlicht nichts. Betrieb, Gerichte und Preise sind erfunden. Im echten Einsatz bringt ein Tipp das Menü auf die Website und auf den Bildschirm im Lokal, den Aushang druckst du aus, den Beitrag postest du selbst. Beim Neuladen beginnt die Demo von vorn. <button type="button" class="strich-knopf" id="zuruecksetzen">Demo zurücksetzen</button></p>
+
+  <!-- Der andere Betrieb: dieselben Stücke aus demselben HTML, mit anderen Daten und anderem Kleid. -->
+  <section class="anderes" id="anderes" data-haus="schnuerli" aria-labelledby="anderes-titel">
+    <div class="anderes-kopf">
+      <h2 id="anderes-titel">Eine Bäckerei hat keine Vorspeise.</h2>
+      <div>
+        <p id="anderes-text">Darum heissen die Felder dort Brot des Tages, Znüni, Zmittag und Süsses. Getippt wird gleich, Schrift und Farben kommen vom Betrieb. Dasselbe geht für Metzgerei, Kantine und Take-away.</p>
+        <button type="button" class="tat-knopf" id="anderes-knopf">Bäckerei ausprobieren</button>
+      </div>
+    </div>
+    <div class="anderes-stuecke" role="img" aria-labelledby="anderes-name">
+      <div class="exponat--aushang" id="a-aushang" aria-hidden="true"></div>
+      <div class="tv-gehaeuse"><div class="exponat--bildschirm" id="a-bildschirm" aria-hidden="true"></div></div>
+      <div class="post-rahmen" id="a-beitrag" aria-hidden="true"></div>
+    </div>
+    <p class="anderes-name" id="anderes-name">Bäckerei Schnürli, erfunden</p>
+  </section>
+
+  <section class="mkr-schluss" aria-labelledby="mkr-schluss-t">
+    <h2 id="mkr-schluss-t">So etwas für deinen Betrieb?</h2>
+    <p>Ich baue dir die Eingabe fürs Handy und schliesse sie an deine Website an. Den Aushang und die Anzeige für den Bildschirm gestalte ich in deinen Farben und Schriften. Von dir brauche ich dein Logo, zwei, drei bisherige Menükarten als Muster und einen Zugang zu deiner Website. Hast du noch keine Website, baue ich sie gleich mit.</p>
+    <div class="mkr-acts"><a class="mkr-go" href="mailto:contact@marius-koenig.ch?subject=Anfrage%20%C3%BCber%20marius-koenig.ch%3A%20so%20etwas%20wie%20%C2%ABTagesmen%C3%BC%20in%20einer%20Minute%C2%BB&amp;body=Hallo%20Marius%0D%0A%0D%0AIch%20habe%20auf%20deiner%20Angebotsinsel%20die%20Demo%20%C2%ABTagesmen%C3%BC%20in%20einer%20Minute%C2%BB%20gesehen%20und%20m%C3%B6chte%20etwas%20%C3%84hnliches%20f%C3%BCr%20meinen%20Betrieb.%0D%0A%0D%0AMein%20Betrieb%3A%0D%0A%0D%0AWas%20ich%20brauche%3A%0D%0A%0D%0ABis%20wann%3A%0D%0A%0D%0ABudget%2C%20falls%20schon%20klar%3A%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A" data-mk-anfrage>Projekt anfragen</a><span>oder per E-Mail: <a href="mailto:contact@marius-koenig.ch">contact@marius-koenig.ch</a></span></div>
+  </section>
+</main>
+
+<footer class="mkr-fuss">
+  <p>Demo von Marius König · Inhalte erfunden · mit KI-Assistenten gebaut, Konzept und Prüfung von mir</p>
+  <!-- Vorschlag, erst einblenden, wenn Impressum und Datenschutz auf marius-koenig.ch online sind (Marius entscheidet):
+  <nav class="mkr-recht" aria-label="Rechtliches"><a href="https://marius-koenig.ch/#impressum">Impressum</a><a href="https://marius-koenig.ch/#datenschutz">Datenschutz</a></nav>
+  -->
+</footer>
+
+<!-- Während der Vorführung am Handy: Die Seite rollt mit, der Knopf bleibt unter dem Daumen. -->
+<div class="vorfuehr-fuss" id="vorfuehr-fuss" hidden>
+  <span>Die Demo tippt für dich</span>
+  <button type="button" class="tat-knopf" id="ueberspringen">Überspringen</button>
+</div>
+
+<!-- Der Bildschirm im Lokal über das ganze Fenster: drei Seiten, die sich ablösen. Gefüllt von js/lokal.js. -->
+<div class="lokal" id="lokal" role="dialog" aria-modal="true" aria-label="Bildschirm im Lokal" hidden>
+  <div class="lokal-schirm" id="lokal-schirm"></div>
+  <div class="lokal-leiste" id="lokal-leiste">
+    <div class="umschalter" id="lokal-seiten" role="group" aria-label="Seite am Bildschirm"></div>
+    <button type="button" class="strich-knopf" id="lokal-halt" aria-pressed="false">Anhalten</button>
+    <button type="button" class="tat-knopf" id="lokal-ende">Beenden</button>
+  </div>
+</div>
+
+<!-- Das fertige Bild zum Beitrag, wo der Browser es nicht selbst speichern darf. Gefüllt von js/bild.js. -->
+<div class="bildblatt" id="bildblatt" role="dialog" aria-modal="true" aria-labelledby="bildblatt-titel" hidden>
+  <div class="bildblatt-kasten">
+    <h2 id="bildblatt-titel">Das Bild zum Beitrag</h2>
+    <p>1080 × 1080 Pixel. Halt das Bild gedrückt oder klick mit der rechten Maustaste, dann kannst du es sichern.</p>
+    <img id="bildblatt-bild" alt="" width="1080" height="1080">
+    <button type="button" class="tat-knopf" id="bildblatt-zu">Schliessen</button>
+  </div>
+</div>
+
+<!-- Ansagen für Vorleseprogramme: steht immer da, gefüllt von js/eingabe.js. -->
+<p class="sr" id="ansage" role="status"></p>
+
+<!-- Unsichtbare Musterstücke: Hier wird gemessen, ob das Menü auf Blatt und Bildschirm passt. -->
+<div class="mass" aria-hidden="true">
+  <div class="exponat--aushang" id="mass-aushang"></div>
+  <div class="exponat--bildschirm" id="mass-bildschirm"></div>
+</div>
+
+<!-- Dieser Bogen wird gedruckt: derselbe Aushang, 210 × 297 mm. Gefüllt wird er erst beim Drucken. -->
+<div class="druckbogen" id="druckbogen" aria-hidden="true"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

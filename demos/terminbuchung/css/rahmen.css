@@ -1,0 +1,123 @@
+/* rahmen.css
+   Was rund um die Demo steht: Grundregeln, Auftakt und die Abschnitte unter der Demo (Nutzen, andere Betriebe).
+   Kopfzeile, Knopf «Projekt anfragen», Schlussblock, Fusszeile und alle Farben (--mk-…) kommen aus
+   rahmen-mk.css, der gemeinsamen Vorlage im Look von marius-koenig.ch: Nacht ist der Normalfall, Tag bei data-mk="tag".
+   Der Salon selbst (Bühne, Handy, Kalender) steht mit eigener Schrift in salon.css. */
+
+:root {
+  --seite: clamp(10px, 3vw, 32px);      /* Abstand des Inhalts zum Fensterrand */
+  --breite: 1320px;                     /* grösste Breite des Inhalts, aussen wie in der Bühne */
+  --mkr-breit: 1320px;                  /* Kopfzeile: Zeichen und Knopf stehen über den Kanten des Inhalts */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--mkr-h) + 16px); }
+body { -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, dt, figure, fieldset { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+svg { display: block; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 3px solid var(--mk-fokus); outline-offset: 3px; border-radius: 6px; }
+
+/* Nur für Screenreader sichtbar */
+.sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.sprung {
+  position: absolute; left: 12px; top: -80px; z-index: 60;
+  background: var(--mk-ink); color: var(--mk-bg); padding: 10px 16px; border-radius: 14px; font-weight: 800;
+}
+.sprung:focus { top: 8px; }
+
+/* ---------- Auftakt ---------- */
+
+/* Überschrift und Satz bleiben flach, damit die Demo auf dem ersten Bild steht. */
+.auftakt {
+  width: min(var(--breite), 100% - 2 * var(--seite));
+  margin: 0 auto;
+  padding: 14px 0 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px 28px;
+}
+h1 {
+  grid-column: 1 / -1;
+  font-weight: 900;
+  font-size: clamp(2rem, 4.1vw, 3.25rem);
+  line-height: 1.03;
+  letter-spacing: -.022em;
+  text-wrap: balance;
+}
+.auftakt .mkr-satz { max-width: none; padding-bottom: 16px; text-wrap: pretty; }
+
+/* Die Beispielbetriebe als Karteireiter: Der gewählte sitzt in seiner Farbe auf der Bühne, der andere steht
+   dahinter und zeigt seine Farbe nur als kleines Feld. */
+.beispiele { align-self: end; display: flex; align-items: flex-end; gap: 6px; min-height: 44px; scroll-margin-top: calc(var(--mkr-h) + 14px); }      /* feste Höhe: Beim Laden springt nichts */
+.beispiele button {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 44px; padding: 0 20px;
+  border: 0; border-radius: 14px 14px 0 0;
+  background: var(--mk-card2); color: var(--mk-ink);
+  font-weight: 800; font-size: 1rem; white-space: nowrap;
+}
+.beispiele button::before { content: ''; width: 12px; height: 12px; border-radius: 3px; background: var(--farbe); box-shadow: 0 0 0 1px rgba(0, 0, 0, .25); }
+.beispiele button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.beispiele button[aria-pressed="true"] { background: var(--farbe); color: #000; text-decoration: none; }
+.beispiele button[aria-pressed="true"]::before { background: #000; box-shadow: none; }
+.beispiele button:focus-visible { outline-offset: -5px; border-radius: 14px; }
+.beispiele button[aria-pressed="true"]:focus-visible { outline-color: #000; }
+@media (max-width: 859.98px) {
+  .auftakt { grid-template-columns: minmax(0, 1fr); }
+  .auftakt .mkr-satz { padding-bottom: 5px; }
+  .nur-breit { display: none; }
+  .beispiele { padding: 0 14px; }
+  .beispiele button { flex: 1 1 auto; padding: 0 8px; gap: 7px; }
+}
+@media (max-width: 349.98px) { .beispiele button::before { display: none; } }
+
+/* ---------- Abschnitte unter der Demo ---------- */
+
+h2 { font-weight: 900; font-size: clamp(1.5rem, 2.6vw, 2.125rem); line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; }
+
+/* Schlussblock und Fusszeile stehen auf derselben Linie wie Titel, Bühne und Abschnitte */
+.nutzen, .branchen, main .mkr-schluss, body > .mkr-fuss { width: min(var(--breite), 100% - 2 * var(--seite)); }
+.nutzen, .branchen, main .mkr-schluss { margin: clamp(44px, 6vw, 88px) auto 0; }
+
+/* Beide Abschnitte teilen sich dieselben Zeilen: links ein Stichwort (30 %), rechts, was dahintersteckt. */
+.zeilen { margin: clamp(16px, 2.2vw, 26px) 0 0; border-top: 2px solid var(--mk-line); border-bottom: 2px solid var(--mk-line); }
+.zeilen > div { padding: 16px 0 18px; border-top: 1px solid var(--mk-line); }
+.zeilen > div:first-child { border-top: 0; }
+.zeilen dt { font-weight: 900; font-size: 1.1875rem; line-height: 1.35; }
+.zeilen dd { max-width: 68ch; color: var(--mk-mut); text-wrap: pretty; }
+#nutzen-uhr { font-weight: 800; color: var(--mk-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (min-width: 700px) {
+  .zeilen > div { display: grid; grid-template-columns: 30% minmax(0, 1fr); }
+  .zeilen dt { padding-right: 20px; }
+}
+
+/* Andere Betriebe: eine Tabelle, die «Leistung» und «Person» in andere Branchen übersetzt */
+.branchen-tabelle { width: 100%; margin-top: clamp(16px, 2.2vw, 26px); border-collapse: collapse; text-align: left; }
+.branchen-tabelle thead th { padding: 0 20px 9px 0; border-bottom: 2px solid var(--mk-line); font-size: .875rem; font-weight: 800; color: var(--mk-mut); }
+.branchen-tabelle tbody tr { border-bottom: 1px solid var(--mk-line); }
+.branchen-tabelle tbody tr:last-child { border-bottom: 2px solid var(--mk-line); }
+.branchen-tabelle tbody th, .branchen-tabelle td { padding: 13px 20px 14px 0; vertical-align: baseline; line-height: 1.4; }
+.branchen-tabelle tbody th { width: 30%; font-weight: 900; font-size: 1.0625rem; }
+.branchen-tabelle td { font-weight: 600; color: var(--mk-mut); }
+.branchen-tabelle td:last-child { width: 30%; padding-right: 0; }
+.branchen-tabelle button { margin: -11px 0 -11px 6px; padding: 11px 4px; border: 0; background: none; font-size: .9375rem; white-space: nowrap; }
+.mkr-seite button.mkr-link { color: var(--mk-ink); font-weight: 800; text-decoration: underline; text-decoration-color: var(--mk-acc); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.branchen-notiz { margin-top: 12px; max-width: 68ch; font-size: .9375rem; color: var(--mk-mut); text-wrap: pretty; }
+@media (max-width: 699.98px) {
+  .branchen-tabelle, .branchen-tabelle tbody, .branchen-tabelle tr, .branchen-tabelle th, .branchen-tabelle td { display: block; width: auto; }
+  .branchen-tabelle thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .branchen-tabelle tbody { border-top: 2px solid var(--mk-line); }
+  .branchen-tabelle tbody tr { padding: 13px 0 14px; }
+  .branchen-tabelle tbody th, .branchen-tabelle td, .branchen-tabelle td:last-child { padding: 0; width: auto; }
+  .branchen-tabelle td { margin-top: 3px; }
+  .branchen-tabelle td::before { content: attr(data-titel) ': '; font-weight: 800; color: var(--mk-ink); }
+}
+
+main .mkr-schluss p { text-wrap: pretty; }

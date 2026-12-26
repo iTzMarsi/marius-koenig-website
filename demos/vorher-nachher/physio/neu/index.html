@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="de" data-name="Physiotherapie Weidenhof" data-ort="Musterwil">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physiotherapie Weidenhof in Musterwil: Angebot, Öffnungszeiten, Termin anfragen</title>
+<meta name="claude:search" content="Neue Website der erfundenen Praxis Physiotherapie Weidenhof in Musterwil (Demo von Marius König). Der erste Bildschirm ist ein Wochenplan: Man kreuzt an, wann es passt, gibt Name und Telefon an und fragt so einen Termin an, daneben ein Foto einer Übung mit dem Band. Darunter das Angebot in Alltagssprache, Trainingsraum, Antworten vor dem ersten Termin, Team, Anfahrt und Öffnungszeiten. Helles Salbeigrün, weisse Felder, Petrol als Akzentfarbe.">
+<meta name="description" content="Physiotherapie Weidenhof in Musterwil: Im Wochenplan ankreuzen, wann es passt, und einen Termin anfragen. Dazu Angebot, Öffnungszeiten, Anfahrt und Antworten vor dem ersten Termin. Demo, erfundener Betrieb.">
+<meta name="theme-color" content="#dbe7e4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='4' fill='%231d5c68'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='3.8' stroke-linecap='round' d='M8 11v8.5a6 6 0 0 0 12 0V11M20 19.5a6 6 0 0 0 12 0V11'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+<script>
+/* Nur im Vergleichsrahmen (iframe mit name="vn-…"): Der Demo-Hinweis steht dort aussen, zeig.js ist das Gegenstück der Bühne. */
+if (/^vn-/.test(window.name) && window.parent !== window) {
+  document.documentElement.classList.add('eingebettet');
+  document.addEventListener('DOMContentLoaded', function () { var s = document.createElement('script'); s.src = '../../zeig.js'; document.body.appendChild(s); });
+}
+/* Ohne JavaScript bleibt der Knopf der Terminanfrage verborgen, stattdessen steht dort die Telefonnummer. */
+document.documentElement.classList.add('js');
+</script>
+</head>
+<body>
+
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<p class="demo-hinweis"><span>Demo · erfundener Betrieb. Namen, Angaben und Preise sind Beispiele, Fotos mit KI erzeugt.</span> <a href="../../index.html#physio">Zurück zum Vergleich</a></p>
+
+<header class="kopf">
+  <div class="innen kopf-innen">
+    <a class="marke" href="#inhalt">
+      <!-- Zeichen: ein W aus zwei Schlaufen, wie ein aufgehängtes Übungsband -->
+      <svg class="marke-zeichen" viewBox="2 6 36 24" aria-hidden="true"><path d="M5 9v11a7.5 7.5 0 0 0 15 0V9M20 20a7.5 7.5 0 0 0 15 0V9"/></svg>
+      <span class="marke-name" data-statt="{name}">Physiotherapie Weidenhof</span>
+    </a>
+    <button type="button" class="menue-knopf" id="menue-knopf" aria-expanded="false" aria-controls="kopf-nav" hidden>Menü</button>
+    <nav class="kopf-nav" id="kopf-nav" aria-label="Seitenbereiche">
+      <a href="#termin">Termin anfragen</a>
+      <a href="#angebot">Angebot</a>
+      <a href="#ablauf">Vor dem ersten Termin</a>
+      <a href="#team">Team</a>
+      <a href="#praxis">Anfahrt und Zeiten</a>
+    </nav>
+    <a class="kopf-tel" href="tel:+41710000000" data-zeig="telefon"><span class="kopf-tel-wort">Telefon </span>071 000 00 00</a>
+  </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+
+  <!-- ===== Auftakt: der Wochenplan. Ankreuzen, wann es passt, Name und Telefon, fertig. Rechts das Bild. ===== -->
+  <section class="auftakt" id="termin" aria-labelledby="auftakt-titel">
+    <figure class="auftakt-bild">
+      <img src="bilder/band-1041.webp"
+           srcset="bilder/band-640.webp 640w, bilder/band-1041.webp 1041w"
+           sizes="(min-width: 1000px) 60vw, 100vw"
+           width="1041" height="789" decoding="async" fetchpriority="high"
+           alt="Eine Patientin zieht ein petrolfarbenes Übungsband nach hinten. Die Hand der Therapeutin liegt auf ihrem Schulterblatt.">
+    </figure>
+
+    <div class="auftakt-text">
+      <h1 id="auftakt-titel">Physiotherapie in Musterwil</h1>
+      <p class="status" id="status" data-zustand="unbekannt" data-zeig="zeiten">
+        <span class="status-punkt" aria-hidden="true"></span>
+        <span><strong id="status-haupt">Montag bis Freitag ab 7.30 Uhr</strong> <span id="status-neben">Samstag 8.00 bis 12.00 Uhr</span> <a class="status-mehr" href="#zeiten">Alle Zeiten</a></span>
+      </p>
+
+      <form class="termin" id="termin-form" method="dialog" novalidate data-zeig="termin">
+        <fieldset class="gruppe" aria-describedby="t-f-fenster">
+          <legend>Wann passt es Ihnen?</legend>
+          <p class="gruppe-hilfe" id="fenster-zahl" aria-live="polite">Kreuzen Sie an, was in der Regel geht. Wir rufen Sie an und schlagen einen Termin vor.</p>
+          <p class="fehler" id="t-f-fenster" role="alert" hidden>Bitte wählen Sie mindestens ein Zeitfenster.</p>
+          <div class="wochenplan" id="fenster">
+            <p class="ohne-js">Die Zeitfenster lassen sich in diesem Browser nicht ankreuzen. Bitte rufen Sie uns an: <a href="tel:+41710000000">071 000 00 00</a>.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="gruppe angaben">
+          <legend class="nur-vorlesen">Wie erreichen wir Sie?</legend>
+          <div class="feld">
+            <label for="t-name">Vorname und Name</label>
+            <input type="text" id="t-name" name="name" autocomplete="name" aria-describedby="t-f-name">
+            <p class="fehler" id="t-f-name" role="alert" hidden>Bitte geben Sie Ihren Namen an.</p>
+          </div>
+          <div class="feld">
+            <label for="t-tel">Telefon</label>
+            <input type="tel" id="t-tel" name="telefon" autocomplete="tel" inputmode="tel" aria-describedby="t-f-tel">
+            <p class="fehler" id="t-f-tel" role="alert" hidden>Bitte geben Sie eine Telefonnummer an, damit wir Sie anrufen können.</p>
+          </div>
+          <button type="submit" class="knopf">Termin anfragen</button>
+          <div class="angaben-fuss">
+            <label class="erstes-mal"><input type="checkbox" id="t-erstes" name="erstes" value="ja"><span>Ich bin zum ersten Mal bei Ihnen.</span></label>
+            <p class="demo-vorab">Gesundheitliches besprechen wir am Telefon.<br>Demo: Beim Absenden wird nichts übermittelt.</p>
+          </div>
+        </fieldset>
+
+        <div class="termin-fertig" id="termin-fertig" hidden tabindex="-1">
+          <h2>Danke, <span id="t-fertig-name"></span>.</h2>
+          <p id="t-fertig-text"></p>
+          <p class="demo-zeile"><strong>Demo: nichts wurde gesendet.</strong> In der echten Praxis käme jetzt diese E-Mail am Empfang an:</p>
+          <div class="mail" id="t-mail" role="group" aria-label="So käme die Anfrage in der Praxis an"></div>
+          <button type="button" class="knopf knopf-leise" id="t-neu">Neue Anfrage</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== Angebot: schlichte Liste, je zwei Zeilen ===== -->
+  <section class="abschnitt" id="angebot" aria-labelledby="a-titel">
+    <div class="innen angebot-raster">
+      <div class="angebot-text">
+        <h2 id="a-titel">Was wir behandeln</h2>
+        <p class="einleitung">Das sind die häufigsten Gründe, weshalb Patientinnen und Patienten zu uns kommen. Steht Ihr Anliegen nicht in der Liste, rufen Sie an. Wir sagen Ihnen, ob Sie bei uns richtig sind.</p>
+
+        <figure class="bild angebot-bild">
+          <picture>
+            <source media="(max-width: 999px)"
+                    srcset="bilder/haende-quer-720.webp 720w, bilder/haende-quer-1041.webp 1041w"
+                    sizes="calc(100vw - 2.5rem)" width="1041" height="789">
+            <img src="bilder/haende-631.webp"
+                 srcset="bilder/haende-420.webp 420w, bilder/haende-631.webp 631w"
+                 sizes="min(30vw, 405px)"
+                 width="631" height="789" loading="lazy" decoding="async"
+                 alt="Zwei Hände behandeln den Oberarm einer Person, die auf einer Liege liegt.">
+          </picture>
+          <figcaption>Behandlung von Hand, hier am Oberarm.</figcaption>
+        </figure>
+
+        <ul class="liste" data-zeig="angebot">
+          <li>
+            <h3>Rücken und Nacken</h3>
+            <p>Hexenschuss, Verspannungen, Bandscheibenvorfall, Schmerzen vom langen Sitzen.</p>
+          </li>
+          <li>
+            <h3>Schulter, Arm und Hand</h3>
+            <p>Steife oder schmerzende Schulter, Tennisarm, Beschwerden am Handgelenk.</p>
+          </li>
+          <li>
+            <h3>Hüfte, Knie und Fuss</h3>
+            <p>Arthrose, Schmerzen beim Treppensteigen, ein umgeknickter Fuss.</p>
+          </li>
+          <li>
+            <h3>Nach Operation oder Unfall</h3>
+            <p>Neues Knie- oder Hüftgelenk, Bruch, Bänderriss. Aufbau nach den Vorgaben Ihrer Ärztin oder Ihres Arztes.</p>
+          </li>
+          <li>
+            <h3>Sportverletzungen</h3>
+            <p>Zerrung, Muskelfaserriss, Läuferknie. Behandlung und Aufbau im Trainingsraum.</p>
+          </li>
+          <li>
+            <h3>Lymphdrainage</h3>
+            <p>Bei Schwellungen nach einer Operation oder bei einem Lymphödem.</p>
+          </li>
+          <li>
+            <h3>Beckenboden</h3>
+            <p>Nach einer Geburt, bei Inkontinenz, nach einer Prostata-Operation. Immer im Einzelraum.</p>
+          </li>
+          <li>
+            <h3>Hausbesuche</h3>
+            <p>Wenn der Weg in die Praxis nicht möglich ist: bei Ihnen zu Hause oder im Pflegeheim.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Trainingsraum: grosses Bild, schmale Textspalte, kleines Bild versetzt ===== -->
+  <section class="abschnitt" aria-labelledby="tr-titel">
+    <div class="innen training-raster">
+      <figure class="bild training-gross">
+        <img src="bilder/training-1049.webp"
+             srcset="bilder/training-720.webp 720w, bilder/training-1049.webp 1049w"
+             sizes="(min-width: 1000px) min(62vw, 842px), calc(100vw - 2.5rem)"
+             width="1049" height="789" loading="lazy" decoding="async"
+             alt="Trainingsraum mit Holzboden: links ein Seilzug und Übungsbänder an der Wand, daneben Gymnastikbälle und eine Sprossenwand, am Boden eine Matte.">
+        <figcaption>Der Trainingsraum: Seilzug, Bänder, Sprossenwand und Matten.</figcaption>
+      </figure>
+      <div class="training-seite">
+        <h2 id="tr-titel">Behandeln und üben</h2>
+        <p>Eine Sitzung hat meist zwei Teile: die Behandlung von Hand und Übungen, die Sie selbst machen. Im Trainingsraum zeigen wir Ihnen, wie die Übungen gehen, und passen sie von Mal zu Mal an. Was Sie zu Hause üben, geben wir Ihnen aufgeschrieben mit.</p>
+        <figure class="bild training-klein">
+          <img src="bilder/raum-1052.webp"
+               srcset="bilder/raum-720.webp 720w, bilder/raum-1052.webp 1052w"
+               sizes="(min-width: 1000px) min(30vw, 405px), 72vw"
+               width="1052" height="789" loading="lazy" decoding="async"
+               alt="Heller Behandlungsraum mit Holzboden: in der Mitte eine Behandlungsliege, an der Wand eine Sprossenwand, am Fenster eine Zimmerpflanze.">
+          <figcaption>Einer von vier Behandlungsräumen. Jeder hat Tageslicht und eine Tür, die schliesst.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Vor dem ersten Termin: die Fragen, alle Antworten offen ===== -->
+  <section class="abschnitt" id="ablauf" aria-labelledby="ab-titel">
+    <div class="innen fragen-raster">
+      <div class="fragen-kopf">
+        <h2 id="ab-titel">Vor dem ersten Termin</h2>
+        <p class="einleitung">Sechs Fragen, die wir am Telefon am häufigsten hören.</p>
+      </div>
+      <div class="fragen">
+        <div class="frage">
+          <h3>Wie komme ich zu einem Termin?</h3>
+          <p>Rufen Sie an oder kreuzen Sie <a href="#termin">zuoberst im Wochenplan</a> an, wann es Ihnen passt. Wir rufen zurück, in der Regel am nächsten Arbeitstag, und schlagen Ihnen einen Termin vor.</p>
+        </div>
+        <div class="frage">
+          <h3>Brauche ich eine Verordnung?</h3>
+          <p>Ja, wenn die Krankenkasse die Behandlung bezahlen soll. Die Verordnung stellt Ihre Ärztin oder Ihr Arzt aus. Sie können den Termin schon vorher abmachen und die Verordnung zur ersten Sitzung mitbringen.</p>
+        </div>
+        <div class="frage">
+          <h3>Was zahlt die Krankenkasse?</h3>
+          <p>Mit ärztlicher Verordnung übernimmt die Grundversicherung in der Regel die Kosten, abzüglich Franchise und Selbstbehalt. Nach einem Unfall ist in der Regel die Unfallversicherung zuständig. Ohne Verordnung bezahlen Sie die Behandlung selbst. Ob Ihre Zusatzversicherung etwas daran zahlt, sagt Ihnen Ihre Kasse.</p>
+        </div>
+        <div class="frage">
+          <h3>Was bringe ich mit?</h3>
+          <p>Die Verordnung, Ihre Versichertenkarte und bequeme Kleidung. Wenn Sie Arztberichte oder Röntgenbilder haben, nehmen Sie diese bitte auch mit.</p>
+        </div>
+        <div class="frage">
+          <h3>Wie lange dauert eine Sitzung?</h3>
+          <p>Der erste Termin dauert 45&nbsp;Minuten. Wir fragen nach, untersuchen und legen mit Ihnen fest, woran wir arbeiten. Jede weitere Sitzung dauert 30&nbsp;Minuten.</p>
+        </div>
+        <div class="frage">
+          <h3>Und wenn ich absagen muss?</h3>
+          <p>Bitte melden Sie sich mindestens 24&nbsp;Stunden vorher, am einfachsten per Telefon. Termine, die später abgesagt werden, müssen wir Ihnen verrechnen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Team: Namen und Schwerpunkte, daneben der Empfang ===== -->
+  <section class="abschnitt" id="team" aria-labelledby="tm-titel">
+    <div class="innen team-raster">
+      <div class="team-text">
+        <h2 id="tm-titel">Wer Sie behandelt</h2>
+        <ul class="team">
+          <li><b>Corinne Muster</b><span>Physiotherapeutin FH, Inhaberin. Rücken, Schulter, Beckenboden.</span></li>
+          <li><b>Jonas Hälg</b><span>Physiotherapeut FH. Sportverletzungen und Aufbautraining.</span></li>
+          <li><b>Lea Ammann</b><span>Physiotherapeutin FH. Lymphdrainage und Hausbesuche.</span></li>
+          <li><b>Sandra Koller</b><span>Empfang. Nimmt Ihren Anruf entgegen und sucht mit Ihnen einen Termin.</span></li>
+        </ul>
+        <p class="team-notiz">Wenn immer möglich behandelt Sie jedes Mal dieselbe Person. Möchten Sie lieber zu einer Therapeutin oder zu einem Therapeuten, sagen Sie es uns am Telefon.</p>
+      </div>
+      <figure class="bild team-bild">
+        <img src="bilder/empfang-1049.webp"
+             srcset="bilder/empfang-720.webp 720w, bilder/empfang-1049.webp 1049w"
+             sizes="(min-width: 1000px) min(47vw, 624px), calc(100vw - 2.5rem)"
+             width="1049" height="789" loading="lazy" decoding="async"
+             alt="Empfang mit einer Theke aus Eichenholz, daneben zwei helle Sessel und eine Zimmerpflanze am Fenster.">
+        <figcaption>Empfang und Wartebereich. Beim ersten Termin melden Sie sich hier an.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== So finden Sie uns: Haus, Adresse, Parkieren, Öffnungszeiten ===== -->
+  <section class="abschnitt" id="praxis" aria-labelledby="pr-titel">
+    <div class="innen">
+      <h2 id="pr-titel">So finden Sie uns</h2>
+      <figure class="bild haus-bild">
+        <picture>
+          <source media="(max-width: 699px)"
+                  srcset="bilder/haus-hoch-720.webp 720w, bilder/haus-hoch-1052.webp 1052w"
+                  sizes="calc(100vw - 2.5rem)" width="1052" height="789">
+          <img src="bilder/haus-1399.webp"
+               srcset="bilder/haus-800.webp 800w, bilder/haus-1399.webp 1399w"
+               sizes="(min-width: 1440px) 1280px, 90vw"
+               width="1399" height="789" loading="lazy" decoding="async"
+               alt="Älteres Wohnhaus mit hellem Verputz, Sprossenfenstern und graugrünen Fensterläden. In der Mitte der ebenerdige Eingang mit Glastür und Vordach, davor ein Plattenweg und Parkplätze im Kies, links eine Trauerweide mit Veloständer.">
+        </picture>
+        <figcaption>Im Weidenhof&nbsp;3. Der Empfang ist gleich hinter der Glastür, die Behandlungsräume sind im 1.&nbsp;Stock. Die beiden Besucherparkplätze sind im Kies markiert, der Veloständer steht unter der Weide.</figcaption>
+      </figure>
+
+      <div class="praxis-raster">
+        <div class="praxis-adresse">
+          <h3>Adresse</h3>
+          <address>
+            Physiotherapie Weidenhof<br>
+            Im Weidenhof&nbsp;3<br>
+            9999&nbsp;Musterwil
+          </address>
+          <p class="praxis-kontakt">
+            <a href="tel:+41710000000">071 000 00 00</a><br>
+            <span>hallo@beispiel.ch</span>
+          </p>
+        </div>
+
+        <div class="praxis-wege">
+          <h3>Wo parkiere ich?</h3>
+          <p>Auf einem der zwei Besucherparkplätze direkt vor dem Haus. Sind beide besetzt, parkieren Sie beim Dorfplatz, drei Minuten zu Fuss.</p>
+          <h3>Mit dem Bus</h3>
+          <p>Bis zur Haltestelle «Musterwil, Dorf», von dort drei Minuten zu Fuss.</p>
+          <h3>Mit Rollstuhl oder Rollator</h3>
+          <p>Der Eingang hat keine Stufen. Ein Lift führt zu den Behandlungsräumen, das WC ist rollstuhlgängig.</p>
+        </div>
+
+        <div class="praxis-zeiten">
+          <h3>Öffnungszeiten</h3>
+          <!-- data-offen je Wochentag, data-zu für Feiertage und Praxisferien: Daraus rechnet seite.js «jetzt geöffnet».
+               data-zu: «12-25» gilt jedes Jahr, «2027-03-26» nur an diesem Datum, «12-24/01-03» ist ein Zeitraum (Praxisferien, auch mit Jahr
+               möglich). karfreitag, ostermontag, auffahrt und pfingstmontag rechnet seite.js für jedes Jahr aus.
+               Der Satz unter der Tabelle sagt dasselbe in Worten und muss dazu passen. -->
+          <table class="zeiten" id="zeiten" data-zu="01-01,01-02,karfreitag,ostermontag,auffahrt,pfingstmontag,08-01,12-25,12-26,12-24/01-03,07-26/08-08">
+            <caption class="nur-vorlesen">Öffnungszeiten nach Wochentag</caption>
+            <tbody>
+              <tr data-tag="1" data-offen="07:30-12:00,13:00-18:30"><th scope="row">Montag</th><td>7.30–12.00</td><td>13.00–18.30</td></tr>
+              <tr data-tag="2" data-offen="07:30-12:00,13:00-20:00"><th scope="row">Dienstag</th><td>7.30–12.00</td><td>13.00–20.00</td></tr>
+              <tr data-tag="3" data-offen="07:30-12:00,13:00-18:30"><th scope="row">Mittwoch</th><td>7.30–12.00</td><td>13.00–18.30</td></tr>
+              <tr data-tag="4" data-offen="07:30-12:00,13:00-20:00"><th scope="row">Donnerstag</th><td>7.30–12.00</td><td>13.00–20.00</td></tr>
+              <tr data-tag="5" data-offen="07:30-12:00,13:00-17:00"><th scope="row">Freitag</th><td>7.30–12.00</td><td>13.00–17.00</td></tr>
+              <tr data-tag="6" data-offen="08:00-12:00"><th scope="row">Samstag</th><td>8.00–12.00</td><td></td></tr>
+              <tr data-tag="0"><th scope="row">Sonntag</th><td colspan="2">geschlossen</td></tr>
+            </tbody>
+          </table>
+          <p class="zeiten-notiz">Das Telefon ist während der Öffnungszeiten bedient.</p>
+          <p class="zeiten-notiz">Praxisferien: 24.&nbsp;Dezember bis 3.&nbsp;Januar und 26.&nbsp;Juli bis 8.&nbsp;August. Geschlossen auch an Karfreitag, Ostermontag, Auffahrt, Pfingstmontag und am 1.&nbsp;August.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="fuss">
+  <div class="innen fuss-innen">
+    <p><b>Physiotherapie Weidenhof</b><br>Corinne Muster<br>Im Weidenhof&nbsp;3, 9999&nbsp;Musterwil</p>
+    <p><a href="tel:+41710000000">071 000 00 00</a><br><span>hallo@beispiel.ch</span></p>
+    <p class="fuss-platzhalter">Demo: Impressum und Datenschutzerklärung kommen auf der echten Seite dazu.</p>
+  </div>
+</footer>
+
+<script src="seite.js"></script>
+</body>
+</html>

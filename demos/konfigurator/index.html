@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1E2148">
+<script>try{if(localStorage.getItem('mk.night')==='0'){document.documentElement.setAttribute('data-mk','tag');document.querySelector('meta[name="theme-color"]').content='#F1E1C5'}}catch(e){}</script>
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+<title>3D-Konfigurator mit Richtpreis · Demo von Marius König</title>
+<meta name="claude:search" content="Demo eines 3D-Konfigurators für einen erfundenen Holzbauer: Man stellt eine Pergola zusammen (Masse, Holz, Lasur, Dach, Montage, Extras), dreht sie in 3D bei Tag oder Abend, zerlegt sie in nummerierte Teile und sieht live Richtpreis und Stückliste. «Anfrage senden» zeigt die E-Mail beim Betrieb samt Werkblatt mit Plan. Grosse 3D-Bühne mit Haus und Garten, Optionen daneben.">
+<meta name="description" content="Demo: Pergola in 3D zusammenstellen, Richtpreis live sehen und Anfrage mit allen Massen schicken. So könnte der Konfigurator auf der Website eines Holzbauers aussehen.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF8A1F'/%3E%3Cpath d='M5 12h22M8 12v14M24 12v14M8 17l5-5M24 17l-5-5' fill='none' stroke='%232B1D12' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M10 8v4M16 8v4M22 8v4' stroke='%232B1D12' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/blatt.css">
+<link rel="stylesheet" href="css/rahmen-mk.css">
+<noscript><style>.optionen, .preisleiste, #anfrage, #zeige-post, .b-leiste { display: none !important; }</style></noscript>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<link rel="modulepreload" href="vendor/three.module.min.js">
+</head>
+<body class="mkr-seite">
+<a class="sprung" href="#konfigurator">Zum Konfigurator springen</a>
+
+<header class="mkr-top">
+  <a class="mkr-brand" href="https://marius-koenig.ch/" aria-label="Marius König, zur Website"><span class="mkr-mark" aria-hidden="true">MK</span><span class="mkr-name">Marius König</span></a>
+  <h1 class="mkr-demo">3D-Konfigurator mit Richtpreis</h1>
+  <a class="mkr-go" href="mailto:contact@marius-koenig.ch?subject=Anfrage%20%C3%BCber%20marius-koenig.ch%3A%20so%20etwas%20wie%20%C2%AB3D-Konfigurator%20mit%20Richtpreis%C2%BB&amp;body=Hallo%20Marius%0D%0A%0D%0AIch%20habe%20auf%20deiner%20Angebotsinsel%20die%20Demo%20%C2%AB3D-Konfigurator%20mit%20Richtpreis%C2%BB%20gesehen%20und%20m%C3%B6chte%20etwas%20%C3%84hnliches%20f%C3%BCr%20meinen%20Betrieb.%0D%0A%0D%0AMein%20Betrieb%3A%0D%0A%0D%0AWas%20ich%20brauche%3A%0D%0A%0D%0ABis%20wann%3A%0D%0A%0D%0ABudget%2C%20falls%20schon%20klar%3A%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A" data-mk-anfrage>Projekt anfragen</a>
+</header>
+
+<main>
+  <p class="mkr-satz satz"><span class="nur-breit">Demo für Holzbauer, Schreiner und Gartenbauer: Dein Kunde plant seine Pergola in 3D, sieht den Richtpreis und schickt die Anfrage mit allen Massen.</span><span class="nur-schmal">Demo für Holzbauer: Dein Kunde plant seine Pergola in 3D.</span> <a class="mkr-link" href="#postfach" id="zeige-post">So kommt die Anfrage bei dir an</a></p>
+
+  <div class="betrieb">
+    <div class="betrieb-kopf">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 30 20 9l15 21" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M12.5 30 20 19.5 27.5 30" fill="none" stroke="#E2B07A" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <p class="betrieb-name"><strong>Firstwald Holzbau</strong> <span class="betrieb-ort">Musterwil</span></p>
+      <p class="marke marke-hell">Demo · erfundener Betrieb</p>
+      <p class="betrieb-tel"><span class="sr">Telefon </span>071 000 00 00</p>
+    </div>
+
+    <div class="cfg" id="konfigurator">
+      <div class="cfg-raster">
+
+        <div class="buehne" id="buehne">
+          <picture class="standbild" id="standbild"><source media="(min-width: 1000px)" srcset="bilder/start-breit.jpg"><img src="bilder/start-schmal.jpg" alt=""></picture>
+          <canvas id="szene" tabindex="0" role="application" aria-roledescription="3D-Ansicht" aria-label="Ihre Pergola auf einer Terrasse. Mit den Pfeiltasten drehen, mit Plus und Minus zoomen."></canvas>
+          <div class="schilder" id="schilder" aria-hidden="true" hidden></div>
+          <div class="nummern" id="nummern" role="group" aria-label="Bauteile" hidden><svg aria-hidden="true"></svg></div>
+          <div class="b-leiste b-oben">
+            <div class="schalter" role="group" aria-label="Tageszeit">
+              <button type="button" data-zeit="tag" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>Tag</button>
+              <button type="button" data-zeit="abend" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7Z"/></svg>Abend</button>
+            </div>
+            <button type="button" class="b-tipp" id="tipp" hidden>LED-Band einschalten</button>
+            <p class="b-hinweis" id="hinweis">3D-Ansicht lädt …</p>
+          </div>
+          <div class="b-leiste b-unten">
+            <div class="schalter ansichten" role="group" aria-label="Ansicht">
+              <button type="button" data-ansicht="schraeg" aria-pressed="true">Schräg</button>
+              <button type="button" data-ansicht="vorne" aria-pressed="false">Vorne</button>
+              <button type="button" data-ansicht="oben" aria-pressed="false">Oben</button>
+              <button type="button" data-ansicht="innen" aria-pressed="false">Innen</button>
+              <button type="button" data-ansicht="teile" aria-pressed="false">Teile</button>
+            </div>
+            <div class="schalter werkzeug">
+              <button type="button" id="masse" aria-pressed="true" aria-label="Masslinien zeigen" title="Masslinien zeigen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6v12M20.5 6v12M3.5 12h17M7 8.5 3.5 12 7 15.5M17 8.5l3.5 3.5-3.5 3.5"/></svg><span class="nur-breit">Masse</span></button>
+            </div>
+            <div class="schalter zoom" role="group" aria-label="Zoom">
+              <button type="button" data-zoom="0.8" aria-label="Näher heran">+</button>
+              <button type="button" data-zoom="1.25" aria-label="Weiter weg">−</button>
+            </div>
+          </div>
+          <p class="teil-info" id="teil-info" aria-live="polite" hidden></p>
+          <p class="spar" id="spar" hidden>Sparbetrieb, damit es flüssig läuft. <button type="button" id="spar-aus">Volle Qualität</button></p>
+          <noscript><p class="b-fehler b-streifen">Der Konfigurator braucht JavaScript. Bitte schalten Sie es in Ihrem Browser ein.</p></noscript>
+          <p class="b-fehler" id="kein3d" hidden>Die 3D-Ansicht lässt sich auf diesem Gerät nicht starten. Richtpreis, Stückliste und Anfrage funktionieren trotzdem.</p>
+        </div>
+
+        <div class="optionen">
+          <div class="seitenkopf">
+            <h2>Pergola nach Mass</h2>
+            <p>Stellen Sie Ihre Pergola in fünf Schritten zusammen. Bild und Richtpreis passen sich sofort an.</p>
+          </div>
+
+          <section class="schritt" aria-labelledby="s1">
+            <h3 id="s1"><span class="nr" aria-hidden="true">1</span> Masse</h3>
+            <div class="mass" data-mass="breite">
+              <div class="mass-kopf">
+                <label for="breite-zahl">Breite</label>
+                <div class="zahl">
+                  <button type="button" data-schritt="-1" aria-label="Breite 10 cm kleiner">−</button>
+                  <input id="breite-zahl" inputmode="decimal" autocomplete="off" size="4" aria-describedby="breite-bereich">
+                  <span class="einheit" aria-hidden="true">m</span>
+                  <button type="button" data-schritt="1" aria-label="Breite 10 cm grösser">+</button>
+                </div>
+              </div>
+              <input type="range" id="breite-regler" min="2.5" max="6" step="0.1" aria-label="Breite in Metern">
+              <p class="mass-fuss" id="breite-bereich"><span>2.5 m</span><span>6.0 m</span></p>
+            </div>
+            <div class="mass" data-mass="tiefe">
+              <div class="mass-kopf">
+                <label for="tiefe-zahl">Tiefe</label>
+                <div class="zahl">
+                  <button type="button" data-schritt="-1" aria-label="Tiefe 10 cm kleiner">−</button>
+                  <input id="tiefe-zahl" inputmode="decimal" autocomplete="off" size="4" aria-describedby="tiefe-bereich">
+                  <span class="einheit" aria-hidden="true">m</span>
+                  <button type="button" data-schritt="1" aria-label="Tiefe 10 cm grösser">+</button>
+                </div>
+              </div>
+              <input type="range" id="tiefe-regler" min="2" max="4.5" step="0.1" aria-label="Tiefe in Metern">
+              <p class="mass-fuss" id="tiefe-bereich"><span>2.0 m</span><span>4.5 m</span></p>
+            </div>
+            <div class="mass" data-mass="hoehe">
+              <div class="mass-kopf">
+                <label for="hoehe-zahl">Durchgangshöhe</label>
+                <div class="zahl">
+                  <button type="button" data-schritt="-1" aria-label="Höhe 10 cm kleiner">−</button>
+                  <input id="hoehe-zahl" inputmode="decimal" autocomplete="off" size="4" aria-describedby="hoehe-bereich">
+                  <span class="einheit" aria-hidden="true">m</span>
+                  <button type="button" data-schritt="1" aria-label="Höhe 10 cm grösser">+</button>
+                </div>
+              </div>
+              <input type="range" id="hoehe-regler" min="2.2" max="3" step="0.1" aria-label="Durchgangshöhe in Metern">
+              <p class="mass-fuss" id="hoehe-bereich"><span>2.2 m</span><span>3.0 m</span></p>
+            </div>
+            <p class="bau-hinweis" id="bau-hinweis" aria-live="polite"></p>
+            <p class="klein statik">Querschnitte sind Richtwerte. Die Statik rechnen wir für Ihre Offerte nach.</p>
+          </section>
+
+          <section class="schritt" aria-labelledby="s2">
+            <h3 id="s2"><span class="nr" aria-hidden="true">2</span> Holz</h3>
+            <fieldset class="bretter">
+              <legend class="sr">Holzart</legend>
+              <label class="brett"><input type="radio" name="holz" value="fichte"><canvas data-holz="fichte" width="880" height="104" aria-hidden="true"></canvas><span class="k-titel">Fichte lasiert</span><span class="k-text">hell, die günstigste Wahl</span><span class="k-preis" data-delta="holz:fichte"></span></label>
+              <label class="brett"><input type="radio" name="holz" value="douglasie"><canvas data-holz="douglasie" width="880" height="104" aria-hidden="true"></canvas><span class="k-titel">Douglasie</span><span class="k-text">rötlich, kräftige Maserung</span><span class="k-preis" data-delta="holz:douglasie"></span></label>
+              <label class="brett"><input type="radio" name="holz" value="laerche"><canvas data-holz="laerche" width="880" height="104" aria-hidden="true"></canvas><span class="k-titel">Lärche</span><span class="k-text">warm, wetterfester als Fichte</span><span class="k-preis" data-delta="holz:laerche"></span></label>
+              <label class="brett"><input type="radio" name="holz" value="eiche"><canvas data-holz="eiche" width="880" height="104" aria-hidden="true"></canvas><span class="k-titel">Eiche</span><span class="k-text">hart und schwer, die dauerhafteste</span><span class="k-preis" data-delta="holz:eiche"></span></label>
+            </fieldset>
+            <fieldset class="lasuren">
+              <legend>Farbe der Lasur</legend>
+              <label class="punkt"><input type="radio" name="lasur" value="farblos"><canvas data-lasur="farblos" width="96" height="96" aria-hidden="true"></canvas><span>Farblos</span></label>
+              <label class="punkt"><input type="radio" name="lasur" value="honig"><canvas data-lasur="honig" width="96" height="96" aria-hidden="true"></canvas><span>Honig</span></label>
+              <label class="punkt"><input type="radio" name="lasur" value="nussbaum"><canvas data-lasur="nussbaum" width="96" height="96" aria-hidden="true"></canvas><span>Nussbaum</span></label>
+              <label class="punkt"><input type="radio" name="lasur" value="silbergrau"><canvas data-lasur="silbergrau" width="96" height="96" aria-hidden="true"></canvas><span>Silbergrau</span></label>
+              <label class="punkt"><input type="radio" name="lasur" value="anthrazit"><canvas data-lasur="anthrazit" width="96" height="96" aria-hidden="true"></canvas><span>Anthrazit</span></label>
+            </fieldset>
+          </section>
+
+          <section class="schritt" aria-labelledby="s3">
+            <h3 id="s3"><span class="nr" aria-hidden="true">3</span> Dach</h3>
+            <fieldset class="wahl">
+              <legend class="sr">Dach</legend>
+              <label class="foto"><input type="radio" name="dach" value="offen">
+                <span class="f-bild"><svg class="piktogramm" viewBox="0 0 96 44" aria-hidden="true"><path class="l" d="M8 30h80"/><path class="f" d="M12 20h6v10h-6zM28 20h6v10h-6zM45 20h6v10h-6zM62 20h6v10h-6zM78 20h6v10h-6z"/></svg><canvas data-foto="dach:offen" width="480" height="320" aria-hidden="true"></canvas></span>
+                <span class="k-titel">Offen</span><span class="k-text">nur Sparren, viel Himmel</span><span class="k-preis" data-delta="dach:offen"></span></label>
+              <label class="foto"><input type="radio" name="dach" value="lamellen">
+                <span class="f-bild"><svg class="piktogramm" viewBox="0 0 96 44" aria-hidden="true"><path class="l" d="M8 32h80"/><path class="l d" d="M12 24l8-9M24 24l8-9M36 24l8-9M48 24l8-9M60 24l8-9M72 24l8-9"/></svg><canvas data-foto="dach:lamellen" width="480" height="320" aria-hidden="true"></canvas></span>
+                <span class="k-titel">Lamellen</span><span class="k-text">fester Sonnenschutz</span><span class="k-preis" data-delta="dach:lamellen"></span></label>
+              <label class="foto"><input type="radio" name="dach" value="glas">
+                <span class="f-bild"><svg class="piktogramm" viewBox="0 0 96 44" aria-hidden="true"><path class="l" d="M8 33h80"/><path class="g" d="M8 14l80 8v5L8 19z"/><path class="l d" d="M26 9l-5 6M34 9l-5 6M60 4l-2 7M68 5l-2 7"/></svg><canvas data-foto="dach:glas" width="480" height="320" aria-hidden="true"></canvas></span>
+                <span class="k-titel">Glas</span><span class="k-text">trocken bei Regen</span><span class="k-preis" data-delta="dach:glas"></span></label>
+              <label class="foto"><input type="radio" name="dach" value="stoff">
+                <span class="f-bild"><svg class="piktogramm" viewBox="0 0 96 44" aria-hidden="true"><path class="l" d="M8 14h80"/><path class="l d" d="M8 16c7 16 13 16 20 0c7 16 13 16 20 0c7 16 13 16 20 0c7 16 13 16 20 0"/></svg><canvas data-foto="dach:stoff" width="480" height="320" aria-hidden="true"></canvas></span>
+                <span class="k-titel">Stoffbahnen</span><span class="k-text">Schatten, im Winter abnehmbar</span><span class="k-preis" data-delta="dach:stoff"></span></label>
+            </fieldset>
+          </section>
+
+          <section class="schritt" aria-labelledby="s4">
+            <h3 id="s4"><span class="nr" aria-hidden="true">4</span> Montage</h3>
+            <fieldset class="wahl">
+              <legend class="sr">Montage</legend>
+              <label class="foto"><input type="radio" name="montage" value="wand">
+                <span class="f-bild"><svg class="piktogramm" viewBox="0 0 96 44" aria-hidden="true"><path class="g" d="M8 4h14v36H8z"/><path class="l d" d="M8 14l14-8M8 24l14-8M8 34l14-8M12 40l10-6"/><path class="l" d="M22 14h66M80 14v26M80 22l-8-8"/></svg><canvas data-foto="montage:wand" width="480" height="320" aria-hidden="true"></canvas></span>
+                <span class="k-titel">An der Hauswand</span><span class="k-text">Pfosten nur vorne</span><span class="k-preis" data-delta="montage:wand"></span></label>
+              <label class="foto"><input type="radio" name="montage" value="frei">
+                <span class="f-bild"><svg class="piktogramm" viewBox="0 0 96 44" aria-hidden="true"><path class="l" d="M10 14h76M18 14v26M78 14v26M18 22l8-8M78 22l-8-8"/></svg><canvas data-foto="montage:frei" width="480" height="320" aria-hidden="true"></canvas></span>
+                <span class="k-titel">Freistehend</span><span class="k-text">Pfosten vorne und hinten</span><span class="k-preis" data-delta="montage:frei"></span></label>
+            </fieldset>
+          </section>
+
+          <section class="schritt" aria-labelledby="s5">
+            <h3 id="s5"><span class="nr" aria-hidden="true">5</span> Extras</h3>
+            <div class="extras">
+              <label class="extra"><input type="checkbox" name="seitenwand"><span class="f-bild"><canvas data-foto="seitenwand" width="384" height="288" aria-hidden="true"></canvas></span><span class="kasten" aria-hidden="true"></span><span class="e-text"><span class="k-titel">Seitenwand mit Lamellen</span><span class="k-text">Sichtschutz und Windschutz auf der linken Seite</span></span><span class="k-preis" data-delta="seitenwand"></span></label>
+              <label class="extra"><input type="checkbox" name="led"><span class="f-bild"><canvas data-foto="led" width="384" height="288" aria-hidden="true"></canvas></span><span class="kasten" aria-hidden="true"></span><span class="e-text"><span class="k-titel">LED-Band</span><span class="k-text">warmweiss und dimmbar. Oben im Bild auf «Abend» stellen</span></span><span class="k-preis" data-delta="led"></span></label>
+              <label class="extra"><input type="checkbox" name="pflanzdraht"><span class="f-bild"><canvas data-foto="pflanzdraht" width="384" height="288" aria-hidden="true"></canvas></span><span class="kasten" aria-hidden="true"></span><span class="e-text"><span class="k-titel">Pflanzdraht</span><span class="k-text">Edelstahlseile für Kletterpflanzen auf der rechten Seite</span></span><span class="k-preis" data-delta="pflanzdraht"></span></label>
+            </div>
+          </section>
+
+          <section class="schritt preis" id="preis" aria-labelledby="s6" tabindex="-1">
+            <h3 id="s6">Richtpreis <small>Beispielwerte</small></h3>
+            <p class="klein netto-hinweis">Einzelbeträge ohne MWST. Die Aufpreise bei den Optionen oben sind inklusive MWST. Ein Klick auf eine Nummer zeigt das Teil im Bild.</p>
+            <table class="posten" id="posten">
+              <caption class="sr">Aufschlüsselung des Richtpreises</caption>
+              <tfoot id="posten-fuss">
+                <tr><th scope="row" colspan="2">Zwischensumme ohne MWST</th><td id="p-netto"></td></tr>
+                <tr><th scope="row" colspan="2">Mehrwertsteuer <span id="p-satz"></span></th><td id="p-mwst"></td></tr>
+                <tr class="summe"><th scope="row" colspan="2">Richtpreis inkl. MWST, gerundet</th><td id="p-total"></td></tr>
+              </tfoot>
+            </table>
+            <p class="klein">Der Richtpreis rechnet mit Beispielwerten und ist keine Offerte. Den verbindlichen Preis erhalten Sie nach einem Besuch vor Ort. Möbel und Pflanzen im Bild gehören nicht dazu.</p>
+          </section>
+        </div>
+      </div>
+
+      <div class="preisleiste" id="preisleiste">
+        <div class="pl-preis">
+          <span class="pl-label">Richtpreis, Beispielwerte</span>
+          <strong id="pl-total">CHF 8'420</strong>
+          <span class="pl-klein">inkl. MWST und Montage</span>
+        </div>
+        <p class="pl-auswahl" id="pl-auswahl"></p>
+        <a class="pl-detail" href="#preis">So setzt sich der Preis zusammen</a>
+        <a class="knopf-f knopf-hell" href="#anfrage"><span class="nur-breit">Weiter zur Anfrage</span><span class="nur-schmal">Zur Anfrage</span></a>
+      </div>
+      <p class="sr" id="ansage" aria-live="polite"></p>
+    </div>
+
+    <section class="abschluss" id="anfrage" aria-labelledby="a-titel" tabindex="-1">
+      <h2 id="a-titel">Ihre Pergola auf einen Blick</h2>
+      <div class="ab-raster">
+        <div class="ab-liste">
+          <div class="ab-kopf">
+            <figure class="ab-bild" id="blick-figur"><canvas id="blick-bild" width="1200" height="900" role="img" aria-label="Bild Ihrer Pergola mit Masslinien"></canvas></figure>
+            <dl class="eckdaten" id="eckdaten"></dl>
+          </div>
+          <h3>Stückliste</h3>
+          <div class="tabelle-rahmen">
+            <table class="stueck">
+              <thead><tr><th scope="col">Nr.</th><th scope="col">Bauteil</th><th scope="col">Anzahl</th><th scope="col">Querschnitt</th><th scope="col">Länge</th></tr></thead>
+              <tbody id="stueckliste"></tbody>
+            </table>
+          </div>
+          <p class="klein statik">Querschnitte sind Richtwerte. Die Statik rechnen wir für Ihre Offerte nach.</p>
+          <p class="ab-total"><span>Richtpreis, Beispielwerte</span><strong id="ab-total"></strong><span class="klein">inkl. MWST und Montage</span></p>
+        </div>
+
+        <div class="ab-rechts">
+          <form class="ab-form" id="formular" novalidate>
+            <h3>Anfrage senden</h3>
+            <p>Wir melden uns innert zwei Arbeitstagen und kommen für das Ausmessen bei Ihnen vorbei.</p>
+            <div class="feld"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" value="Petra Muster" required></div>
+            <div class="feld-paar">
+              <div class="feld"><label for="f-tel">Telefon</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" value="079 000 00 00"></div>
+              <div class="feld"><label for="f-mail">E-Mail</label><input id="f-mail" name="email" type="email" autocomplete="email" value="petra.muster@beispiel.ch"></div>
+            </div>
+            <div class="feld"><label for="f-ort">PLZ und Ort</label><input id="f-ort" name="ort" autocomplete="off" value="9999 Musterwil"></div>
+            <div class="feld"><label for="f-text">Bemerkung <span class="frei">freiwillig</span></label><textarea id="f-text" name="bemerkung" rows="3">Die Terrasse liegt auf der Südseite. Bitte abends anrufen.</textarea></div>
+            <p class="form-fehler" id="form-fehler" role="alert" hidden></p>
+            <p class="demo-hinweis"><strong>Demo:</strong> Es wird nichts gesendet. Die Angaben sind Beispiele, Sie können sie überschreiben.</p>
+            <button class="knopf-f gross" type="submit" disabled>Anfrage senden</button>
+          </form>
+          <div class="ab-danke" id="danke" hidden>
+            <h3>Danke, <span id="danke-name"></span>.</h3>
+            <p>Ihre Anfrage wäre jetzt bei uns. Wir würden uns innert zwei Arbeitstagen melden.</p>
+            <p class="demo-hinweis"><strong>Demo:</strong> Es wurde nichts gesendet. Weiter unten steht die E-Mail, die der Betrieb bekommen hätte.</p>
+            <button type="button" class="knopf-f knopf-rand" id="nochmal">Angaben ändern</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="post" id="postfach" hidden aria-labelledby="post-titel" tabindex="-1">
+    <h2 id="post-titel">So kommt die Anfrage beim Betrieb an</h2>
+    <p class="post-text">Eine E-Mail mit Kontakt, Massen, Bild und Richtpreis. Im Anhang das Werkblatt: Stückliste, Teile mit Nummern und ein Plan im Massstab. Niemand muss etwas abtippen. <strong>Demo: Es wurde nichts gesendet.</strong></p>
+    <p class="post-zeile"><span>So eine Anfrage hättest du auch gern im Postfach?</span> <a class="mkr-go" href="mailto:contact@marius-koenig.ch?subject=Anfrage%20%C3%BCber%20marius-koenig.ch%3A%20so%20etwas%20wie%20%C2%AB3D-Konfigurator%20mit%20Richtpreis%C2%BB&amp;body=Hallo%20Marius%0D%0A%0D%0AIch%20habe%20auf%20deiner%20Angebotsinsel%20die%20Demo%20%C2%AB3D-Konfigurator%20mit%20Richtpreis%C2%BB%20gesehen%20und%20m%C3%B6chte%20etwas%20%C3%84hnliches%20f%C3%BCr%20meinen%20Betrieb.%0D%0A%0D%0AMein%20Betrieb%3A%0D%0A%0D%0AWas%20ich%20brauche%3A%0D%0A%0D%0ABis%20wann%3A%0D%0A%0D%0ABudget%2C%20falls%20schon%20klar%3A%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A" data-mk-anfrage>Projekt anfragen</a> <a class="mkr-link" href="#konfigurator">Zurück zur Pergola</a></p>
+    <article class="mail" aria-label="Vorschau der E-Mail">
+      <header class="mail-kopf">
+        <h3 class="mail-betreff" id="mail-betreff"></h3>
+        <div class="mail-von"><span class="mail-kreis" aria-hidden="true">P</span>
+          <p><strong>Pergola-Konfigurator</strong> &lt;website@beispiel.ch&gt;<br>an hallo@beispiel.ch<br>Antwort an <span id="mail-antwort"></span></p>
+          <p class="mail-datum" id="mail-datum"></p></div>
+      </header>
+      <div class="mail-koerper">
+        <p>Guten Tag</p>
+        <p><span id="mail-name"></span> hat auf Ihrer Website eine Pergola geplant und bittet um eine Offerte.</p>
+        <div class="mail-spalten">
+          <div>
+            <dl class="mail-liste" id="mail-kontakt"></dl>
+            <dl class="mail-liste" id="mail-auswahl"></dl>
+          </div>
+          <figure class="mail-bild"><canvas id="mail-bild" width="1200" height="900" role="img" aria-label="Bild der gewählten Pergola mit Masslinien"></canvas></figure>
+        </div>
+        <p class="mail-preis">Richtpreis, den der Kunde gesehen hat: <strong id="mail-total"></strong> inkl. MWST und Montage</p>
+        <a class="mail-anhang" href="#werkblatt"><svg viewBox="0 0 30 38" aria-hidden="true"><path d="M2 2h18l8 8v26H2z" fill="#fff" stroke="#1F3D2F" stroke-width="2" stroke-linejoin="round"/><path d="M20 2v8h8M8 18h14M8 24h14M8 30h8" fill="none" stroke="#1F3D2F" stroke-width="2"/></svg><span><strong id="mail-anhang"></strong><br>3 Seiten A4: Anfrage, Teile, Plan</span></a>
+        <p class="mail-fuss">Automatisch erstellt vom Konfigurator auf der Website. Alle Preise sind Beispielwerte.</p>
+      </div>
+    </article>
+    <div class="werk-kopf" id="werkblatt" tabindex="-1"><h2>Das Werkblatt im Anhang</h2>
+      <p class="post-text">Aus den Klicks deines Kunden werden Zuschnittliste und Plan. Jede Nummer steht im Bild, in der Liste und im Preis gleich.</p>
+      <button type="button" class="mkr-knopf" id="drucken">Drucken oder als PDF sichern</button><p class="post-text" id="druck-hinweis" hidden>Ausdrucken geht, wenn die Demo direkt im Browser offen ist.</p></div>
+  </section>
+  <div class="blaetter" id="blaetter" role="region" aria-label="Werkblatt, drei Seiten" tabindex="0" hidden></div>
+
+  <section class="mkr-schluss" aria-labelledby="mkr-schluss-t">
+    <h2 id="mkr-schluss-t">So etwas für deinen Betrieb?</h2>
+    <p>Ich baue dir einen Konfigurator für dein Produkt, zum Beispiel für Pergolen, Carports, Zäune, Treppen oder Küchen. Deine Kunden sehen ihr Stück in 3D und einen Richtpreis, du bekommst Anfragen mit allen Massen. Von dir brauche ich deine Preisliste, deine Regeln für Masse und Querschnitte und ein paar Fotos fertiger Arbeiten.</p>
+    <div class="mkr-acts"><a class="mkr-go" href="mailto:contact@marius-koenig.ch?subject=Anfrage%20%C3%BCber%20marius-koenig.ch%3A%20so%20etwas%20wie%20%C2%AB3D-Konfigurator%20mit%20Richtpreis%C2%BB&amp;body=Hallo%20Marius%0D%0A%0D%0AIch%20habe%20auf%20deiner%20Angebotsinsel%20die%20Demo%20%C2%AB3D-Konfigurator%20mit%20Richtpreis%C2%BB%20gesehen%20und%20m%C3%B6chte%20etwas%20%C3%84hnliches%20f%C3%BCr%20meinen%20Betrieb.%0D%0A%0D%0AMein%20Betrieb%3A%0D%0A%0D%0AWas%20ich%20brauche%3A%0D%0A%0D%0ABis%20wann%3A%0D%0A%0D%0ABudget%2C%20falls%20schon%20klar%3A%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A" data-mk-anfrage>Projekt anfragen</a><span>oder per E-Mail: <a href="mailto:contact@marius-koenig.ch">contact@marius-koenig.ch</a></span></div>
+  </section>
+</main>
+
+<footer class="mkr-fuss">
+  <p>Demo von Marius König · Inhalte erfunden · mit KI-Assistenten gebaut, Konzept und Prüfung von mir</p>
+  <!-- Vorschlag, erst einblenden, wenn Impressum und Datenschutz auf marius-koenig.ch online sind (Marius entscheidet):
+  <nav class="mkr-recht" aria-label="Rechtliches"><a href="https://marius-koenig.ch/#impressum">Impressum</a><a href="https://marius-koenig.ch/#datenschutz">Datenschutz</a></nav>
+  -->
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

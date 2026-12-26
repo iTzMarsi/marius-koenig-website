@@ -1,0 +1,142 @@
+/* rahmen.css
+   Alles ausserhalb der Werkbank (der Auftakt steht in auftakt.css): Zeit-Rechner, weitere Beispiele, Anordnung des Schlussblocks.
+   Kopfzeile, Knopf, Schlussblock und Fusszeile selbst stehen in rahmen-mk.css. Das ist die gemeinsame
+   Vorlage aller Demos im Look von marius-koenig.ch und bleibt unverändert. Sie wird zuletzt geladen, lädt
+   Nunito und liefert die Farben --mk-…: Nacht ist der Normalfall, data-mk="tag" am <html> schaltet auf Tag. */
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../fonts/fraunces.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Farben der hellen Stücke (E-Mail, Karteikarte, Rechenstreifen …). Papier bleibt Papier, bei Nacht und Tag. */
+  --tinte: #2B1D12;
+  --gedaempft: #6A5641;
+  --linie: rgba(43, 29, 18, .14);
+  --akzent: var(--mk-acc);
+  --petrol: #14505A;
+  --band: #EBDA90;
+  --gruen: #1D6B3A;
+  --fokus: var(--mk-fokus);
+  --seite: clamp(12px, 3vw, 32px);
+  --breite: 1280px;
+  --mkr-breit: 1280px; /* Kopfzeile: MK und Knopf stehen über den Kanten der Werkbank */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--mkr-h) + 16px); }
+/* Beim Wechsel der Station führt app.js das Bild selbst nach. Ohne «none» am body springt die Seite an grossen
+   Bildschirmen zusätzlich, weil der Browser sich an etwas unter der wachsenden Bühne festhält. */
+body { -webkit-font-smoothing: antialiased; overflow-wrap: break-word; overflow-anchor: none; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, dt, figure, fieldset, address { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+address { font-style: normal; }
+button, input { font: inherit; color: inherit; }
+svg { display: block; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 3px solid var(--fokus); outline-offset: 3px; border-radius: 6px; }
+
+/* Ganz deckend. Die 99 % der Vorlage braucht es nur über 3D-Leinwänden, hier schiene sonst die Schrift darunter durch. */
+.mkr-seite .mkr-top { background: var(--mk-top); }
+
+/* Nur für Screenreader sichtbar */
+.sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.sprung {
+  position: absolute; left: 12px; top: -80px; z-index: 60;
+  background: var(--mk-ink); color: var(--mk-bg); padding: 10px 16px; border-radius: 10px; font-weight: 800;
+}
+.sprung:focus { top: 8px; }
+
+/* Oranger Knopf auf der Werkbank («Ablauf starten», «Freigeben»), in derselben Form wie .mkr-go */
+.knopf {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 48px; padding: 0 24px;
+  border: 0; border-radius: 14px;
+  background: var(--mk-acc); color: var(--mk-acc-ink);
+  font-weight: 900; text-decoration: none; white-space: nowrap; cursor: pointer;
+  box-shadow: 0 3px 0 var(--mk-acc-edge);
+  transition: transform .14s ease, box-shadow .14s ease, background-color .2s ease;
+}
+.knopf:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--mk-acc-edge); }
+.knopf:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--mk-acc-edge); }
+
+/* Der Auftakt steht in auftakt.css. */
+
+/* ---------- Abschnitte ---------- */
+
+h2 { font-weight: 900; font-size: clamp(1.5rem, 2.6vw, 2.125rem); line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; }
+
+/* Schlussblock und Fusszeile sind so breit wie die Werkbank. */
+.rechner, .mehr, .mkr-seite .mkr-schluss, .mkr-seite .mkr-fuss { width: min(var(--breite), 100% - 2 * var(--seite)); }
+.rechner, .mehr, .mkr-seite .mkr-schluss { margin: clamp(40px, 6vw, 84px) auto 0; }
+
+/* Zeit-Rechner: ein Satz mit änderbaren Zahlen, direkt auf dem Seitengrund */
+.rechner { display: grid; gap: 18px; }
+.rechner-text p { margin-top: 8px; color: var(--mk-mut); max-width: 72ch; }
+.rechner-felder { display: grid; gap: 8px; font-weight: 700; font-size: clamp(1.125rem, 2vw, 1.5rem); line-height: 1.45; }
+.rz { display: inline-flex; align-items: center; gap: 6px; margin: 3px .2em; vertical-align: middle; white-space: nowrap; }
+.rz-knopf {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0;
+  border: 2px solid var(--mk-line); border-radius: 50%; background: none; color: var(--mk-ink);
+  font-weight: 900; font-size: 1.25rem; line-height: 1; cursor: pointer; transition: border-color .15s ease;
+}
+.rz-knopf:hover { border-color: var(--mk-ink); }
+.rz input {
+  width: 2.1em; height: 44px; padding: 0; border: 0; border-bottom: 4px solid var(--mk-acc); border-radius: 0; background: none;
+  text-align: center; font-weight: 900; font-size: 1.35em; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.rz input:focus-visible { outline-offset: 2px; border-radius: 6px; }
+.rechner-grenze { font-size: .9375rem; font-weight: 700; color: var(--mk-mut); }
+
+.rechner-ergebnis { display: grid; gap: 10px; align-content: start; }
+.balken-zeile { display: grid; grid-template-columns: 6.2em 1fr; gap: 2px 12px; align-items: center; }
+.balken-name { font-weight: 800; }
+.balken-bahn { display: block; height: 26px; border-radius: 7px; background: var(--mk-line); overflow: hidden; }
+.balken { display: block; height: 100%; min-width: 4px; border-radius: 7px; transition: width .3s ease; }
+.balken--heute { background: var(--mk-ink); }
+.balken--neu { background: var(--mk-acc); }
+.balken-wert { grid-column: 2; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rechner-satz { margin-top: 6px; font-weight: 800; font-size: 1.125rem; line-height: 1.35; text-wrap: pretty; }
+.rechner-klein { font-size: .9375rem; color: var(--mk-mut); max-width: 70ch; }
+@media (min-width: 900px) {
+  .rechner-ergebnis { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 10px clamp(32px, 5vw, 72px); margin-top: 6px; }
+  .rechner-ergebnis .balken-zeile { grid-column: 1; }
+  .rechner-ergebnis .rechner-satz { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; font-size: 1.375rem; }
+}
+
+/* Was sich sonst automatisieren lässt: steht direkt auf dem Seitengrund */
+.mehr-vorspann { margin-top: 10px; max-width: 62ch; font-size: 1.0625rem; color: var(--mk-mut); }
+.mehr-liste { margin-top: 22px; display: grid; gap: 0 clamp(28px, 4vw, 64px); border-bottom: 2px solid var(--mk-line); }
+.mehr-liste li { padding: 18px 0 20px; border-top: 2px solid var(--mk-line); }
+.mehr-weg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-weight: 900; font-size: 1.1875rem; line-height: 1.25; }
+.mehr-weg svg { width: 28px; height: 12px; color: var(--mk-acc); flex: none; }
+.mehr-liste li > p + p { margin-top: 6px; color: var(--mk-mut); max-width: 52ch; }
+@media (min-width: 800px) {
+  .mehr-liste { grid-template-columns: 1fr 1fr; }
+}
+
+/* Schlussblock: links der Text aus der Vorlage, rechts, was es dafür braucht */
+.schluss-text { display: grid; gap: 12px; align-content: start; }
+.schluss-text > p { max-width: 54ch; }
+.schluss-brauche h3 { font-size: 1.0625rem; font-weight: 800; }
+.schluss-brauche dl { margin-top: 10px; border-bottom: 1px solid var(--mk-line); }
+.schluss-brauche dl div { padding: 12px 0; border-top: 1px solid var(--mk-line); line-height: 1.35; }
+.schluss-brauche dt { font-weight: 800; }
+.schluss-brauche dd { color: var(--mk-mut); }
+@media (max-width: 899.98px) { .schluss-brauche { margin-top: 18px; } }
+@media (min-width: 900px) {
+  .mkr-seite .mkr-schluss { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); padding: clamp(28px, 3vw, 40px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}

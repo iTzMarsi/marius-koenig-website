@@ -1,0 +1,421 @@
+/* buehne.css
+   Aufbau der Demo: die Eingabe im Handyrahmen und die vier Ausgaben.
+   Vier Stufen:
+     unter 900 px     alles untereinander: Leiste mit drei Stücken (haftet oben), Eingabe, die vier als Wischkarten
+     900 bis 1239 px  links das Handy über die ganze Höhe, rechts eine Ausgabe aufs Mal (Reiter)
+     ab 1240 px       rechts alle vier als Raster oder eine gross
+     ab 1360 px       «Vorführen», Betrieb und Reiter in einer Zeile */
+
+.buehne { width: min(var(--breite), 100% - 2 * var(--seite)); margin: 0 auto; }
+.eingabe, .ausgaben { min-width: 0; }
+.ausgaben { margin-top: 30px; }
+
+.los-zeile, .wahl-zeile { display: flex; align-items: center; justify-content: space-between; gap: 2px 20px; min-height: 44px; }
+.wahl-zeile { flex-wrap: wrap; }
+.los-zeile { gap: 8px; margin-bottom: 8px; }
+.los-zeile h2, .wahl-zeile h2 { font-size: 1.125rem; font-weight: 900; letter-spacing: -.01em; line-height: 1.2; }
+
+/* «Demo · erfundener Betrieb» und der Wechsel zum anderen Betrieb */
+.haus-zeile {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px 16px;
+  min-height: 44px;
+  font-size: .875rem; font-weight: 700; color: var(--gedaempft);
+}
+.haus-zeile .strich-knopf { color: var(--tinte); }
+
+@media (min-width: 900px) {
+  .buehne {
+    display: grid;
+    grid-template-columns: calc(372px + clamp(4px, 1.5vw, 22px)) auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      "handy titel  titel"
+      "handy los    haus"
+      "handy wahl   wahl"
+      "handy karten karten";
+    column-gap: 22px;
+    padding-top: 18px;
+  }
+  .eingabe, .ausgaben { display: contents; }
+  .auftakt { grid-area: titel; }
+  .handy { grid-area: handy; }
+  .los-zeile { grid-area: los; margin: 12px 0 0; }
+  .haus-zeile { grid-area: haus; justify-content: flex-start; margin-top: 12px; }
+  .wahl-zeile { grid-area: wahl; margin-top: 6px; }
+  .karten { grid-area: karten; }
+  /* «Das tippst du am Handy» sieht man hier: Die Überschrift bleibt für Vorleseprogramme. */
+  .los-zeile h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (min-width: 1360px) {
+  .buehne {
+    grid-template-columns: 394px auto auto minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "handy titel  titel  titel"
+      "handy los    haus   wahl"
+      "handy karten karten karten";
+  }
+  .wahl-zeile { margin-top: 12px; justify-content: flex-end; }
+  .wahl-zeile h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* ---------- Papier ----------
+   Titel, Legenden, Stempel und Knöpfe stehen auf dem Seitengrund, ihre Farben kommen aus rahmen.css. Die App
+   steht auf Weiss, auch wenn die Seite Nacht zeigt: Darin gelten dieselben Namen mit festen Werten. */
+
+.app {
+  --tinte: #2B1D12;
+  --gedaempft: #6A5641;
+  --linie: rgba(43, 29, 18, .14);
+  --blass: #8A7963;
+}
+/* Kein Stück erbt Strichstärke oder dunkle Bedienelemente vom Rahmen. Der Druckbogen auch nicht. */
+.app, .stueck, .mini-stueck, .anderes-stuecke, .mass, .druckbogen, .lokal-schirm { font-weight: 400; color-scheme: light; }
+
+/* ---------- Knöpfe der Bühne ----------
+   Drei Sorten: gefüllt für die Haupttat, ruhige Fläche für Drucken und Kopieren, sonst unterstrichene Wörter.
+   Form und harte Unterkante wie auf marius-koenig.ch, Orange bleibt «Projekt anfragen» vorbehalten. */
+
+.tat-knopf, .rand-knopf {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 16px;
+  border: 0; border-radius: 14px;
+  box-shadow: var(--mk-sh);
+  font-weight: 800; font-size: .9375rem; line-height: 1.2; white-space: nowrap;
+}
+.tat-knopf { background: var(--tinte); color: var(--auf-tinte); }
+.tat-knopf svg { width: 14px; height: 14px; flex: none; }
+.tat-knopf .zeichen-weiter, .tat-knopf.laeuft .zeichen-los { display: none; }
+.tat-knopf.laeuft .zeichen-weiter { display: block; }
+.rand-knopf { padding: 0 14px; border-radius: 13px; background: var(--mk-card2); font-size: .875rem; }
+.rand-knopf:disabled { background: transparent; box-shadow: inset 0 0 0 1.5px var(--linie); color: var(--blass); cursor: default; }
+.tat-knopf:active, .rand-knopf:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+
+.strich-knopf {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 0;
+  border: 0; background: none;
+  font-weight: 800; font-size: .875rem; white-space: nowrap;
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px;
+}
+.strich-knopf svg { width: 12px; height: 12px; flex: none; }
+.strich-knopf--leise { color: var(--gedaempft); font-weight: 700; }
+.strich-knopf:disabled { color: var(--blass); text-decoration: none; cursor: default; }
+
+/* Umschalter: Wörter mit einem Strich unter dem gewählten. Die Tippfläche ist breiter als das Wort. */
+.umschalter { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.umschalter button {
+  position: relative;
+  min-height: 44px; margin: 0 -9px; padding: 0 9px;
+  border: 0; background: none;
+  font-weight: 700; font-size: .9375rem; white-space: nowrap;
+}
+.umschalter button::after {
+  content: ''; position: absolute; left: 9px; right: 9px; bottom: 7px; height: 3px;
+  background: var(--tinte); transform: scaleX(0); transform-origin: left;
+  transition: transform .16s ease-out;
+}
+.umschalter button[aria-pressed="true"] { font-weight: 900; }
+.umschalter button[aria-pressed="true"]::after { transform: none; }
+
+/* Mit der Maus: Das Darüberfahren zeigt, was man drücken kann. Am Finger bliebe es sonst hängen. */
+@media (hover: hover) {
+  .tat-knopf:hover { background: color-mix(in srgb, var(--tinte) 88%, var(--auf-tinte)); }
+  .rand-knopf:hover:not(:disabled) { background: var(--tinte); color: var(--auf-tinte); }
+  .strich-knopf:hover:not(:disabled) { text-decoration-thickness: 3px; }
+  .umschalter button:hover::after { transform: none; opacity: .35; }
+  .umschalter button[aria-pressed="true"]:hover::after { opacity: 1; }
+}
+
+/* ---------- Eingabe: am Handy ein Blatt, das Gerät ist ja schon da. Am Rechner ein schlichter Geräterand. ---------- */
+
+.handy {
+  position: relative;
+  margin: 0 calc(-1 * var(--seite));
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: var(--mk-sh2);
+  overflow: hidden; overflow: clip;
+}
+@media (min-width: 560px) and (max-width: 899.98px) { .handy { margin: 0; } }
+
+@media (min-width: 900px) {
+  /* Über die ganze Fensterhöhe: So sind alle vier Gänge und «Veröffentlichen» auf einmal zu sehen. */
+  .handy {
+    position: sticky; top: calc(var(--mkr-h) + 18px); align-self: start;
+    width: 372px; height: calc(100vh - var(--mkr-h) - 36px); min-height: 500px; max-height: 872px;
+    margin: 0;
+    border: 8px solid var(--geraet);
+    border-radius: 38px;
+    box-shadow: 0 0 0 1.5px var(--kante), var(--mk-sh2);
+    background: var(--geraet);
+  }
+}
+@media (min-width: 900px) and (max-height: 599.98px) { .handy { position: relative; top: 0; } }
+
+/* ---------- Leiste: drei Stücke, die am Handy mitlaufen ---------- */
+
+.mitlauf { display: none; }
+
+@media (max-width: 899.98px) {
+  :root { --mini: min(150px, (100vw - 2 * var(--seite) - 16px) / 3.486); --leiste: calc(var(--mini) + 37px); }
+  .mitlauf {
+    position: sticky; z-index: 24;
+    top: max(var(--mkr-h), var(--sicht-oben, 0px));
+    display: flex; align-items: flex-start; gap: 8px;
+    margin: 0 calc(-1 * var(--seite)) 8px;
+    padding: 8px var(--seite) 6px;
+    background: var(--mk-bg);
+    border-bottom: 1.5px solid var(--linie);
+  }
+  .mini { position: relative; flex: none; }
+  .mini-stueck { height: var(--mini); container-type: inline-size; }
+  .mini--aushang { width: calc(var(--mini) * .7071); }
+  .mini--bildschirm { width: calc(var(--mini) * 1.7778); }
+  .mini--beitrag { width: var(--mini); }
+  .mini .exponat--aushang { box-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
+  .mini .exponat--bildschirm { box-shadow: 0 0 0 1px var(--kante); }
+  .mini-wort { height: 21px; padding-top: 3px; font-size: .75rem; font-weight: 700; line-height: 18px; color: var(--gedaempft); white-space: nowrap; }
+  .mini button { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; }
+
+  /* Beim Tippen: Kopfzeile und Wörter weg, Leiste ganz oben. Über der Bildschirmtastatur zählt jede Zeile. */
+  .tippt .mkr-top { position: relative; }
+  .tippt .mitlauf { top: var(--sicht-oben, 0px); padding-bottom: 8px; }
+  .tippt .mini-wort { display: none; }
+
+  /* Springt der Browser zu einem Feld, soll es nicht unter der Leiste landen. */
+  html { scroll-padding-top: calc(var(--mkr-h) + var(--leiste) + 12px); }
+  .ausgaben { scroll-margin-top: calc(-1 * var(--leiste) - 4px); }
+  .buehne { scroll-margin-top: calc(-1 * var(--leiste) - 4px); }
+}
+
+/* Fuss während der Vorführung am Handy: Die Seite rollt mit, der Knopf bleibt unter dem Daumen. */
+.vorfuehr-fuss {
+  position: fixed; z-index: 40; left: 0; right: 0; bottom: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 8px var(--seite) calc(8px + env(safe-area-inset-bottom, 0px));
+  background: var(--mk-top); border-top: 1.5px solid var(--linie);
+  font-weight: 700;
+}
+
+/* ---------- Karten: wischen (Handy und Tablet hochkant) ---------- */
+
+.karten {
+  display: flex; align-items: flex-start; gap: 16px;
+  margin: 0 calc(-1 * var(--seite));
+  padding: 0 var(--seite) 44px;      /* Platz für die Schatten, sonst schneidet das Rollen sie ab */
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--seite);
+  scrollbar-width: none;
+  transition: height .25s ease;
+}
+.karten::-webkit-scrollbar { display: none; }
+.karte {
+  flex: 0 0 min(87%, 420px);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+@media (max-width: 899.98px) {
+  #wahl [data-ansicht="alle"] { display: none; }
+  #wahl { justify-content: space-between; width: 100%; gap: 0 10px; max-width: 420px; }
+}
+@media (min-width: 900px) and (max-width: 1239.98px) { #wahl [data-ansicht="alle"] { display: none; } }
+
+/* Titel, rechts die Knöpfe, darunter wozu das Stück da ist */
+.karte-kopf {
+  display: grid; grid-template: 44px auto / minmax(0, 1fr) auto; align-items: center; column-gap: 14px;
+  min-height: 72px; padding-bottom: 10px;
+}
+.karte-kopf h3 { font-size: 1.0625rem; font-weight: 900; line-height: 1.2; }
+@media (max-width: 389.98px), (min-width: 1240px) and (max-width: 1359.98px) { .a4-wort { display: none; } }     /* sonst bricht der Titel neben den Knöpfen */
+.karte-was { position: relative; grid-column: 1 / -1; font-size: .875rem; line-height: 1.3; color: var(--gedaempft); }
+.karte-taten { display: flex; align-items: center; gap: 16px; }
+.karte-taten .umschalter { gap: 0 14px; }
+.karte-taten .umschalter button { font-size: .875rem; }
+.karte-hinweis { margin-top: 10px; font-size: .875rem; font-weight: 700; line-height: 1.35; }
+.karte-hinweis:empty { display: none; }
+
+/* ---------- Die vier Stücke als Gegenstände ---------- */
+
+.stueck { position: relative; container-type: inline-size; }
+
+/* Blatt Papier */
+.exponat--aushang {
+  container-type: inline-size;
+  aspect-ratio: 210 / 297;
+  display: grid;
+  background: #fff;
+  box-shadow: var(--schatten-stueck);
+}
+
+/* Bildschirm an der Wand: der Innenabstand ist der Gehäuserand */
+.tv-gehaeuse {
+  padding: 1.2%;
+  border-radius: 1.6% / 2.8%;
+  background: #07080F;
+  box-shadow: 0 0 0 1px var(--kante), var(--schatten-stueck);
+}
+.exponat--bildschirm {
+  container-type: inline-size;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  background: #13152B;
+  overflow: hidden;
+}
+
+/* Website: oben nur die Adresse, wie im Browser am Handy */
+.exponat--website {
+  container: web / inline-size;
+  display: grid;
+  min-height: 300px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(43, 29, 18, .22), var(--schatten-stueck);
+}
+
+/* Beitrag: das quadratische Bild, darunter der Text wie er im Netz steht */
+.post-rahmen { container-type: inline-size; aspect-ratio: 1; display: grid; }
+.beitrag { display: grid; gap: 10px; align-content: start; }
+.post-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
+.post-knoepfe + .karte-hinweis { margin: -2px 0 10px; }
+.post-zeilen {
+  white-space: pre-wrap;
+  font-size: .9375rem; line-height: 1.45;
+}
+.post-zeilen.ist-leer { color: var(--gedaempft); font-style: italic; }
+#text-ganz { display: none; }
+
+/* ---------- Stempel nach «Veröffentlichen» ----------
+   Zeigen, was im echten Einsatz mit jedem Stück passiert. Sie stehen beim Titel statt auf dem Stück, so decken
+   sie nie ein Gericht oder einen Preis zu. */
+
+.siegel {
+  position: absolute; left: 0; top: 50%;
+  padding: .24em .5em .1em;
+  border: 2px solid currentColor;
+  color: var(--tinte);
+  font: 400 1.0625rem/1 'League Gothic', 'Arial Narrow', sans-serif;
+  letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+  transform-origin: 30% 50%;
+  transform: translateY(-50%) rotate(-3deg) scale(1.7);
+  opacity: 0; visibility: hidden; pointer-events: none;
+}
+.mini-wort { position: relative; }
+.mini-wort .siegel { top: 12px; font-size: .8125rem; border-width: 1.5px; padding: .2em .35em .05em; letter-spacing: .04em; }
+.ist-gesendet :is(.karte-was, .mini-wort) > span { visibility: hidden; }
+.ist-gesendet .siegel {
+  opacity: 1; visibility: visible;
+  transform: translateY(-50%) rotate(-3deg);
+  transition: transform .17s cubic-bezier(.3, 1.4, .5, 1), opacity .08s linear;
+}
+.ist-gesendet .karte--website .siegel { transition-delay: .05s; }
+.ist-gesendet :is(.mini--aushang, .karte--aushang) .siegel { transition-delay: .14s; }
+.ist-gesendet :is(.mini--bildschirm, .karte--bildschirm) .siegel { transition-delay: .3s; }
+.ist-gesendet :is(.mini--beitrag, .karte--beitrag) .siegel { transition-delay: .4s; }
+
+/* Der Bildschirm wird kurz dunkel und zeigt dann das Neue, wie ein Gerät, das seine Seite neu lädt. */
+@keyframes laedt-neu { 0%, 100% { opacity: 1; } 18%, 55% { opacity: 0; } }
+.ist-gesendet :is(#x-bildschirm, #m-bildschirm) > * { animation: laedt-neu .55s linear; }
+
+/* ---------- ab 900 px: eine Ausgabe aufs Mal ---------- */
+
+@media (min-width: 900px) {
+  .karten {
+    display: block;
+    margin: 0; padding: 0;
+    overflow: visible;
+    height: auto !important;
+  }
+  .karte { display: none; }
+  .karten[data-ansicht="website"] .karte--website,
+  .karten[data-ansicht="aushang"] .karte--aushang,
+  .karten[data-ansicht="bildschirm"] .karte--bildschirm,
+  .karten[data-ansicht="beitrag"] .karte--beitrag { display: block; }
+
+  /* Der Aushang soll ganz ins Fenster passen. */
+  .karten[data-ansicht="aushang"] .karte--aushang { width: clamp(340px, (100vh - var(--mkr-h) - 182px) / 1.4143, 100%); }
+  .karten[data-ansicht="website"] .exponat--website { min-height: 0; }
+  .karten[data-ansicht="beitrag"] .beitrag {
+    grid-template-columns: minmax(0, min(54%, 520px)) minmax(0, 1fr); gap: 32px;
+  }
+  .karten[data-ansicht="beitrag"] .post-zeilen { font-size: 1rem; }
+}
+
+/* ---------- ab 1240 px: Raster mit allen vier ---------- */
+
+@media (min-width: 1240px) {
+  .karten[data-ansicht="alle"] {
+    display: grid;
+    grid-template-columns: minmax(0, .62fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "aushang bildschirm"
+      "aushang website"
+      "beitrag website";
+    gap: 14px 28px;
+  }
+  .karten[data-ansicht="alle"] .karte { display: flex; flex-direction: column; }
+  .karten[data-ansicht="alle"] .karte--aushang { grid-area: aushang; align-self: start; }
+  .karten[data-ansicht="alle"] .karte--bildschirm { grid-area: bildschirm; }
+  .karten[data-ansicht="alle"] .karte--website { grid-area: website; }
+  .karten[data-ansicht="alle"] .karte--beitrag { grid-area: beitrag; }
+  .karten[data-ansicht="alle"] :is(.karte--website, .karte--beitrag) .karte-kopf { grid-template-rows: auto auto; row-gap: 5px; min-height: 58px; }
+  /* Im Raster bleibt der Text zum Beitrag kurz, damit beide Spalten gleich hoch enden. */
+  .karten[data-ansicht="alle"] .post-zeilen {
+    max-height: 9.9em; overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent);
+  }
+  .karten[data-ansicht="alle"] #text-ganz { display: inline-flex; margin-left: auto; }
+}
+
+/* ---------- Der andere Betrieb ---------- */
+
+.anderes-kopf { display: grid; gap: 10px 48px; }
+.anderes-kopf p { font-size: 1.0625rem; max-width: 60ch; color: var(--gedaempft); text-wrap: pretty; }
+.anderes-kopf .tat-knopf { margin-top: 14px; }
+.anderes-stuecke {
+  margin-top: 22px;
+  display: grid; gap: 12px; align-items: start;
+  grid-template: "tv tv" auto "blatt post" auto / minmax(0, .7071fr) minmax(0, 1fr);
+}
+.anderes-stuecke .exponat--aushang { grid-area: blatt; }
+.anderes-stuecke .tv-gehaeuse { grid-area: tv; }
+.anderes-stuecke .post-rahmen { grid-area: post; }
+.anderes-name { margin-top: 12px; font-size: .875rem; font-weight: 700; color: var(--gedaempft); }
+@media (min-width: 760px) {
+  .anderes-kopf { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; }
+  .anderes-stuecke { gap: clamp(14px, 2vw, 28px); grid-template: "blatt tv post" auto / minmax(0, .7071fr) minmax(0, 1.7778fr) minmax(0, 1fr); }
+}
+
+/* ---------- Messstücke (unsichtbar) ---------- */
+
+.mass {
+  position: absolute; left: -9999px; top: 0;
+  width: 640px; visibility: hidden; pointer-events: none;
+}
+.mass .gang, .mass .wb-tag { flex: none !important; }
+
+/* ---------- Druck: nur der Aushang, randlos auf A4 ---------- */
+
+.druckbogen { display: none; }
+
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  /* Weder Nacht noch Grund des Rahmens gehören aufs Blatt. .mkr-seite: sonst gewinnt rahmen-mk.css. */
+  :root, .mkr-seite, body.mkr-seite { color-scheme: light; }
+  html, body.mkr-seite { margin: 0; padding: 0; background: #fff; color: #000; }
+  body > *:not(.druckbogen) { display: none !important; }
+  .a4-leer-klein { display: none; }
+  /* Breite statt fester Millimeter: Kennt ein Browser @page nicht (Safari vor 18.2) und lässt er Ränder,
+     wird der Bogen kleiner statt angeschnitten. In Chrome sind es genau 210 × 296.5 mm. */
+  .druckbogen {
+    display: grid;
+    width: 100%; max-width: 210mm; height: auto; aspect-ratio: 210 / 296.5;
+    container-type: inline-size;
+    overflow: hidden;
+    background: #fff;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+}

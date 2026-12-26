@@ -1,0 +1,444 @@
+/* Vorher und nachher · Vergleichsseite im Rahmen von marius-koenig.ch
+   Kopfzeile, Knopf «Projekt anfragen», Schlussblock, Fuss und alle Farben (--mk-…, Nacht und Tag) stehen in
+   css/rahmen-mk.css. Hier: Einstieg · Wahl · Bühne mit Regler · Vorführung · zwei Handys · Ausprobieren ·
+   Zeile darunter · Gegenüberstellung · schmale Bildschirme · wenig Bewegung */
+
+:root {
+  --seite: clamp(14px, 4vw, 40px);   /* derselbe Rand wie die Kopfzeile */
+  --mkr-breit: 1282px;               /* Kopfzeile bündig mit der Bühne */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body.mkr-seite { font-size: 1.0625rem; line-height: 1.5; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 2px; text-decoration-color: var(--mk-acc); }
+button { font: inherit; color: inherit; cursor: pointer; }
+svg { display: block; }
+:focus-visible { outline: 3px solid var(--mk-fokus); outline-offset: 3px; border-radius: 4px; }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sprung { position: absolute; left: 14px; top: -5rem; z-index: 70; padding: .7rem 1rem; border-radius: 14px; background: var(--mk-ink); color: var(--mk-top); font-weight: 800; }
+.sprung:focus { top: .5rem; }
+
+/* ---------- Knopf der Demo: Form wie die Knöpfe der Website, Creme statt Orange ---------- */
+.knopf {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: .2rem 1.35rem;
+  border: 0; border-radius: 14px;
+  background: var(--mk-ink); color: var(--mk-top);
+  font-weight: 900; font-size: 1rem; line-height: 1.15; white-space: nowrap;
+  box-shadow: var(--mk-sh);
+  transition: transform .14s ease;
+}
+.knopf:hover { transform: translateY(-1px); }
+.knopf:active { transform: translateY(2px); }
+.knopf:focus-visible { border-radius: 14px; }
+
+/* ---------- Einstieg ---------- */
+/* 1282 = Bühne von 1280 Pixeln plus feine Linie links und rechts: Dann steht die Seite in wahrer Grösse */
+main { max-width: calc(1282px + 2 * var(--seite)); margin-inline: auto; padding: 0 var(--seite); }
+.einstieg { padding: clamp(.75rem, 1.6vw, 1.2rem) 0 clamp(.5rem, 1.4vw, 1rem); } /* knapp: Die Höhe gehört der Bühne */
+.einstieg h1 { font-weight: 900; font-size: clamp(1.625rem, 1rem + 2.7vw, 3rem); line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
+.mkr-seite .einstieg-satz { margin-top: .45rem; max-width: 37em; text-wrap: pretty; }
+.einstieg-satz a { color: var(--mk-ink); font-weight: 800; }
+@media (min-width: 1280px) {
+  .einstieg { display: flex; align-items: flex-end; justify-content: space-between; gap: 3rem; }
+  .einstieg h1 { flex: none; }
+  .mkr-seite .einstieg-satz { margin: 0 0 .3rem; max-width: 35em; }
+}
+@media (min-width: 1280px) and (max-width: 1399px) { #zu-eigen { display: none; } } /* neben dem Titel sind hier nur zwei Zeilen Platz */
+
+/* ---------- Wahl: Betrieb und Ansicht als Textschalter ---------- */
+.wahl { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: .55rem; }
+.tabs { display: flex; gap: clamp(1.1rem, 3vw, 2rem); }
+.tab, .schalter button {
+  min-height: 44px; padding: 0;
+  background: none; border: 0; border-radius: 0;
+  color: var(--mk-mut); font-weight: 800; line-height: 1.2; white-space: nowrap;
+  box-shadow: inset 0 -3px 0 transparent;
+}
+.tab { font-size: clamp(1.0625rem, .9rem + .7vw, 1.3125rem); }
+.tab:hover, .schalter button:hover { color: var(--mk-ink); }
+/* gewählt: Strich in Orange, wie in der Navigation der Website */
+.tab[aria-selected="true"], .schalter button[aria-pressed="true"] { color: var(--mk-ink); box-shadow: inset 0 -3px 0 var(--mk-acc); }
+.tab-lang { display: none; }
+.schalter { display: flex; gap: 1.1rem; }
+.schalter button { font-size: 1rem; }
+.schalter-unten { display: none; }
+@media (min-width: 480px) { .tab-lang { display: inline; } }
+
+/* ---------- Bühne ---------- */
+.platz { min-width: 0; }
+.geraet {
+  /* Breite und Höhe des Schirms setzt vergleich.js. Reihen: Leiste, Schirm, (schmal) Vorführung */
+  display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center;
+  width: fit-content; max-width: 100%; margin-inline: auto;
+  border: 1px solid var(--mk-line); border-radius: 20px;
+  background: var(--mk-card);
+  box-shadow: var(--mk-sh2);
+  overflow: hidden;
+}
+
+/* Leiste über dem Schirm: «Vorher» und «Nachher» benennen die Seiten und sind zugleich Knöpfe */
+.leiste {
+  grid-row: 1; grid-column: 1; justify-self: stretch;
+  display: flex; align-items: stretch; justify-content: space-between;
+  height: 40px;
+  border-bottom: 1px solid var(--mk-line);
+}
+.geraet.breit .leiste { height: 48px; }
+.seite-knopf {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: 0 1.1rem;
+  background: none; border: 0;
+  color: var(--mk-mut); font-size: .9375rem; font-weight: 600; white-space: nowrap;
+}
+.seite-knopf b { font-weight: 800; font-size: 1rem; color: var(--mk-ink); box-shadow: 0 2px 0 transparent; }
+.seite-knopf:hover b, .seite-knopf.ist-da b { box-shadow: 0 2px 0 var(--mk-acc); }
+.seite-knopf:focus-visible, .probe-zurueck:focus-visible { outline-offset: -4px; border-radius: 8px; }
+.geraet.schmal .seite-knopf span, .geraet.mittel .seite-knopf span { display: none; } /* mittel: Die Vorführung steht in derselben Leiste */
+
+.schirm {
+  grid-row: 2; grid-column: 1;
+  position: relative; overflow: hidden;
+  width: 320px; height: 520px;
+  background: #FFFFFF;
+  --p: 50%;
+  --griff-hoehe: 50%;
+  isolation: isolate;
+}
+.lage { position: absolute; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; isolation: isolate; } /* jede Ebene stapelt für sich: Das Licht der alten Seite bleibt unter der neuen */
+.lage iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #FFFFFF; color-scheme: light; }
+.lage-neu { clip-path: inset(0 0 0 var(--p)); }
+
+/* Fangfläche: nimmt Maus und Finger auf. Senkrechtes Wischen scrollt die Seite weiter. */
+.fang { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 3; cursor: ew-resize; touch-action: pan-y; }
+
+/* Trennlinie: hell mit dunklem Saum, auf hellen und dunklen Seiten sichtbar. Sie fängt nichts ab. */
+.trennlinie {
+  position: absolute; top: 0; bottom: 0; left: var(--p); z-index: 4;
+  width: 2px; margin-left: -1px;
+  background: #FFFFFF; box-shadow: 0 0 0 1px rgba(43, 29, 18, .8);
+  pointer-events: none;
+}
+.schirm.am-rand .trennlinie { visibility: hidden; }
+.schirm.weicht .regler { transition: top .28s cubic-bezier(.23, 1, .32, 1); } /* Vorführung: Der Griff macht dem Licht Platz */
+/* Griff: der eigentliche Regler. An den Enden bleibt er ganz im Bild.
+   Nur er sperrt das Wischen, der Rest der Bühne lässt senkrecht scrollen. */
+.regler {
+  position: absolute; z-index: 5;
+  left: clamp(var(--griff-halb), var(--p), calc(100% - var(--griff-halb)));
+  top: var(--griff-hoehe);
+  --griff-halb: 23px;
+  width: calc(2 * var(--griff-halb)); height: calc(2 * var(--griff-halb));
+  margin: calc(-1 * var(--griff-halb)) 0 0 calc(-1 * var(--griff-halb));
+  display: grid; place-items: center;
+  border-radius: 50%; background: var(--mk-acc); color: var(--mk-acc-ink);
+  border: 2px solid var(--mk-acc-ink);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .3);
+  cursor: ew-resize; touch-action: none; outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.regler svg { width: 24px; height: 24px; }
+.regler:focus-visible { box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 6px #2B1D12; }
+@media (pointer: coarse) { .regler { --griff-halb: 27px; } }
+.geraet.flach .regler { --griff-halb: 22px; }
+
+/* ---------- Vorführung ----------
+   Die Knöpfe stehen am Computer in der Leiste, am Handy in einer eigenen Zeile unter dem Schirm.
+   Auf jeder Seite: ein Licht auf der gesuchten Stelle, der Rest wird dunkel, unten ein Satz. Beides gehört zur Ebene der
+   Seite, der Regler schneidet es also mit. Auf der alten Seite dazu ein Zeiger, der den Weg dorthin zeigt. */
+.fuehrung {
+  grid-row: 3; grid-column: 1; justify-self: stretch;
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  height: 46px; padding: 0 .75rem 0 .375rem;
+  border-top: 1px solid var(--mk-line);
+}
+.fuehrung-frage { display: none; color: var(--mk-mut); font-size: .9375rem; font-weight: 600; white-space: nowrap; }
+.schritt {
+  min-height: 44px; padding: 0;
+  background: none; border: 0;
+  color: var(--mk-mut); font-size: .9375rem; font-weight: 800; line-height: 1.2; white-space: nowrap;
+  box-shadow: inset 0 -3px 0 transparent;
+}
+.schritt .lang { display: none; }
+.geraet.breit .schritt .lang { display: inline; }
+.geraet.breit .schritt .kurz { display: none; }
+.schritt:hover { color: var(--mk-ink); }
+.schritt[aria-pressed="true"] { color: var(--mk-ink); box-shadow: inset 0 -3px 0 var(--mk-acc); }
+.film {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  min-width: 44px; min-height: 36px; padding: 0 .5rem;
+  border: 0; border-radius: 11px; background: transparent; color: var(--mk-ink);
+  font-size: .9375rem; font-weight: 900; line-height: 1; white-space: nowrap;
+}
+.film svg { width: 18px; height: 18px; fill: currentColor; }
+.film .film-halt { display: none; }
+.film[aria-pressed="true"] .film-los { display: none; }
+.film[aria-pressed="true"] .film-halt { display: inline; }
+@media (max-width: 559px) { .film span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } } /* am Handy reicht der Platz nur für das Zeichen */
+.film:focus-visible, .schritt:focus-visible { outline-offset: -2px; border-radius: 8px; }
+.geraet.breit .fuehrung { grid-row: 1; justify-self: center; justify-content: center; gap: 1.35rem; height: 47px; padding: 0; border-top: 0; }
+.geraet.breit .fuehrung-frage { display: inline; margin-left: .35rem; }
+.geraet.breit .film { padding: 0 .85rem 0 .65rem; background: var(--mk-ink); color: var(--mk-top); transition: transform .14s ease; }
+.geraet.breit .film:active { transform: scale(.97); }
+.geraet.breit .film:focus-visible { outline-offset: 2px; border-radius: 11px; }
+.geraet.mittel .fuehrung-frage { display: none; }
+.geraet.mittel .fuehrung { gap: 1.1rem; }
+
+.licht {
+  position: absolute; left: 0; top: 0; z-index: 1; width: 0; height: 0;
+  border-radius: 8px;
+  box-shadow: 0 0 0 3px var(--mk-acc), 0 0 0 4000px rgba(16, 18, 44, .62);
+  opacity: 0; transform: scale(1.14);
+  transition: opacity .22s ease, transform .38s cubic-bezier(.23, 1, .32, 1);
+  pointer-events: none;
+}
+.licht.an { opacity: 1; transform: none; }
+.lage-neu .licht { box-shadow: 0 0 0 3px var(--mk-acc), 0 0 0 4000px rgba(16, 18, 44, .44); } /* die neue Seite bleibt als Bild erkennbar */
+.satz {
+  position: absolute; z-index: 2; bottom: 14px; left: 14px;
+  max-width: min(24rem, calc(100% - 28px)); padding: .6rem .9rem .65rem;
+  border-radius: 12px; background: #1E2148; color: #F5ECDD; box-shadow: 0 0 0 1px rgba(255, 255, 255, .18);
+  font-size: 1.0625rem; font-weight: 800; line-height: 1.3; text-wrap: balance;
+  opacity: 0; transform: translateY(8px);
+  transition: opacity .22s ease, transform .32s cubic-bezier(.23, 1, .32, 1);
+  pointer-events: none;
+}
+.satz.an { opacity: 1; transform: none; }
+.lage-neu .satz { left: auto; right: 14px; }
+.geraet.breit .satz { bottom: 20px; left: 20px; }
+.geraet.breit .lage-neu .satz { left: auto; right: 20px; }
+.geraet .lage .satz.oben { bottom: auto; top: 14px; }
+.geraet .lage .satz.links { left: 20px; right: auto; }
+.geraet:not(.breit) .satz { font-size: 1rem; }
+
+/* Zeiger: am Computer ein Mauspfeil, am Handy eine Fingerspitze, zum Zoomen zwei */
+.zeiger { position: absolute; left: 0; top: 0; z-index: 3; width: 0; height: 0; opacity: 0; pointer-events: none; transition: opacity .18s ease; }
+.zeiger.an { opacity: 1; }
+.zeiger svg { position: absolute; left: -6px; top: -3px; width: 30px; height: 30px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .45)); }
+.zeiger::after { content: ""; position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--mk-acc); opacity: 0; }
+.zeiger.tippt::after { animation: tipp .45s ease-out; }
+@keyframes tipp { from { opacity: 1; transform: scale(.3); } to { opacity: 0; transform: scale(1.25); } }
+.zeiger.finger svg { display: none; }
+.zeiger.finger::before { content: ""; position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, .82); box-shadow: 0 0 0 2px rgba(20, 22, 46, .75), 0 3px 8px rgba(0, 0, 0, .4); }
+
+/* ---------- Handy-Ansicht an einem grossen Bildschirm: zwei Handys nebeneinander ---------- */
+.rand { display: none; }
+.geraet.zwei { width: 100%; }
+.geraet.zwei .schirm {
+  display: flex; justify-content: center; align-items: center; gap: clamp(1.25rem, 4vw, 3.5rem);
+  width: 100% !important; padding-inline: 1.5rem; background: transparent; overflow: visible;
+}
+.geraet.zwei .lage {
+  position: relative; inset: auto; flex: none; width: var(--b); height: var(--h);
+  border-radius: 24px; clip-path: none; background: #FFFFFF;
+  box-shadow: 0 0 0 7px #0D0F27, 0 0 0 8px rgba(255, 255, 255, .22), 0 22px 34px -14px rgba(0, 0, 0, .6);
+}
+.geraet.zwei .fang, .geraet.zwei .trennlinie, .geraet.zwei .regler { display: none; }
+.geraet.zwei .seite-knopf { cursor: default; }
+.geraet.zwei .seite-knopf b, .geraet.zwei .seite-knopf:hover b { box-shadow: none; color: var(--mk-ink); }
+.geraet.zwei .satz { font-size: .9375rem; bottom: 12px; left: 12px; max-width: calc(100% - 24px); }
+.geraet.zwei .lage-neu .satz { left: 12px; right: auto; }
+@media (min-width: 1100px) {
+  .geraet.zwei .rand { display: block; flex: 1 1 0; max-width: 17rem; font-weight: 600; text-wrap: pretty; }
+  .geraet.zwei .rand-alt { text-align: right; }
+  /* Während der Vorführung stehen hier die Sätze, gross neben den Handys statt darüber */
+  .geraet.zwei .rand.sagt { font-size: 1.5rem; font-weight: 900; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+  .geraet.zwei .rand.wartet { visibility: hidden; }
+  .geraet.zwei .satz { display: none; }
+}
+
+/* ---------- Neue Seite ausprobieren ----------
+   Regler und Fangfläche weg, die neue Seite ist frei, die Leiste zeigt den Rückweg */
+.geraet[data-modus="probe"] .fang,
+.geraet[data-modus="probe"] .trennlinie,
+.geraet[data-modus="probe"] .regler,
+.geraet[data-modus="probe"] .seite-knopf,
+.geraet[data-modus="probe"] .fuehrung,
+.geraet[data-modus="probe"] .rand { display: none; }
+.geraet[data-modus="probe"] .lage-neu { clip-path: none; }
+.geraet[data-modus="probe"] .lage-alt { visibility: hidden; }
+.geraet[data-modus="probe"] .leiste { background: var(--mk-top); color: var(--mk-ink); }
+.probe-zurueck {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: 0 .95rem;
+  background: none; border: 0;
+  font-size: .9375rem; font-weight: 800; white-space: nowrap;
+  text-decoration: underline; text-decoration-color: var(--mk-acc); text-decoration-thickness: 2px; text-underline-offset: .18em;
+}
+.probe-zurueck svg { width: 16px; height: 16px; }
+.leiste-probe { display: inline-flex; align-items: center; padding: 0 .95rem; font-size: .9375rem; font-weight: 600; white-space: nowrap; color: var(--mk-mut); }
+.leiste-probe-kurz { display: none; }
+.geraet.schmal .leiste-probe-lang { display: none; }
+.geraet.schmal .leiste-probe-kurz { display: inline; }
+
+/* Ausprobieren im ganzen Fenster: Die Bühne legt sich über die Seite, die neue Seite steht in wahrer Grösse.
+   So verschiebt ein Sprunglink in der neuen Seite nichts mehr an der Vergleichsseite. Die Bildlaufleiste gehört dann der
+   neuen Seite: Die Vergleichsseite dahinter rollt nicht (html.ausprobieren). */
+html.ausprobieren { overflow: hidden; }
+.geraet.ueber {
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 60;
+  display: flex; flex-direction: column; align-items: stretch;
+  width: auto; max-width: none; margin: 0;
+  border: 0; border-radius: 0; box-shadow: none;
+  background: var(--mk-bg);
+}
+.geraet.ueber .leiste { flex: none; height: 48px; }
+.geraet.ueber .schirm { display: block; flex: 1 1 auto; min-height: 0; width: auto !important; height: auto; max-width: 100%; }
+.geraet.ueber .lage { position: absolute; inset: 0; width: auto; height: auto; border-radius: 0; box-shadow: none; }
+.geraet.ueber .lage-neu iframe { width: 100%; height: 100%; }
+.geraet.ueber .leiste-probe-lang { display: inline; }
+.geraet.ueber .leiste-probe-kurz { display: none; }
+/* Handy-Ansicht an einem grossen Bildschirm: die neue Seite in Handybreite, mittig */
+.geraet.ueber.spalte { padding-bottom: 16px; }
+.geraet.ueber.spalte .leiste { margin-bottom: 16px; }
+.geraet.ueber.spalte .schirm {
+  flex: 0 1 844px; align-self: center;
+  width: 390px !important; margin: auto 0;
+  background: #FFFFFF; overflow: hidden;
+  border-radius: 24px; box-shadow: 0 0 0 7px #0D0F27, 0 0 0 8px rgba(255, 255, 255, .22);
+}
+
+/* ---------- Zeile unter der Bühne ---------- */
+.darunter { margin-top: 1.1rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .9rem 2.5rem; align-items: start; }
+.handeln { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 1.5rem; }
+.legende { grid-column: 1; grid-row: 1; min-width: 0; }
+.verweis { font-weight: 800; white-space: nowrap; padding: .6rem 0; }
+.legende-name { font-size: 1.125rem; font-weight: 800; line-height: 1.25; }
+.legende-ansicht, .legende-probe { margin-top: .15rem; max-width: 46em; font-weight: 600; }
+.legende-probe a { font-weight: 800; }
+.legende-demo { margin-top: .2rem; max-width: 46em; color: var(--mk-mut); font-size: .9375rem; font-weight: 600; }
+.ohne-js { margin-top: 1rem; font-weight: 600; }
+
+/* ---------- Für deinen Betrieb: Name, Ort und Farbe einsetzen ---------- */
+.eigen {
+  display: grid; grid-template-columns: minmax(0, 1fr) 15.5rem 10rem auto auto; gap: .45rem 1.15rem; align-items: end;
+  margin-top: 2rem; padding: 1.15rem 1.35rem 1.1rem;
+  border-radius: 20px; background: var(--mk-card); box-shadow: var(--mk-sh);
+}
+.eigen-frage { align-self: center; font-size: 1.25rem; font-weight: 900; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+.eigen-feld { display: grid; gap: .25rem; font-size: .9375rem; font-weight: 700; line-height: 1.3; }
+.eigen-feld input {
+  width: 100%; height: 46px; padding: .45rem .8rem;
+  border: 1px solid var(--mk-mut); border-radius: 12px; background: var(--mk-bg); color: var(--mk-ink);
+  font: 700 1.0625rem/1.3 var(--mk-f);
+}
+.eigen-feld input:focus-visible { border-radius: 12px; outline-offset: 1px; }
+.eigen-feld input[aria-invalid="true"] { border-color: var(--mk-acc); box-shadow: 0 0 0 1px var(--mk-acc); }
+/* Farben wie Musterkärtchen, so hoch wie die Felder daneben */
+.eigen-farben { min-width: 0; margin: 0; padding: 0; border: 0; }
+.eigen-farben legend { padding: 0; font-size: .9375rem; font-weight: 700; line-height: 1.3; }
+.farben { display: flex; gap: 8px; margin-top: .25rem; }
+.farbe { position: relative; flex: 0 0 32px; height: 46px; cursor: pointer; }
+.farbe input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.farbe span { display: block; height: 100%; border-radius: 9px; background: var(--f); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mk-ink) 38%, transparent); transition: transform .14s ease; }
+.farbe input:hover + span { transform: translateY(-2px); }
+.farbe input:checked + span { box-shadow: 0 0 0 2px var(--mk-card), 0 0 0 5px var(--mk-ink); }
+.farbe input:focus-visible + span { outline: 3px solid var(--mk-fokus); outline-offset: 2px; }
+.farbe input:checked:focus-visible + span { outline-offset: 6px; }
+.eigen-los { display: contents; }
+.eigen .mkr-knopf { min-height: 46px; background: var(--mk-ink); color: var(--mk-top); font-weight: 900; }
+.eigen-fuss { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1.25rem; }
+.eigen-notiz { color: var(--mk-mut); font-size: .9375rem; font-weight: 600; line-height: 1.4; }
+.eigen .eigen-weg { margin: -.4rem 0; padding: .4rem 0; }
+
+/* ---------- Was sich geändert hat ---------- */
+.wandel { margin-top: clamp(3rem, 7vw, 5.5rem); }
+.wandel h2 { font-weight: 900; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem); line-height: 1.1; letter-spacing: -.01em; }
+.wandel-kopf p { margin-top: .5rem; max-width: 30em; color: var(--mk-mut); font-weight: 600; }
+.gegen { width: 100%; margin-top: 1rem; border-collapse: collapse; table-layout: fixed; }
+.gegen thead td { width: 24%; }
+.gegen thead th, .gegen thead td { padding: 0 1.75rem .55rem 0; border-bottom: 2px solid var(--mk-ink); text-align: left; font-weight: 800; }
+.gegen tbody th, .gegen tbody td { padding: .9rem 1.75rem .95rem 0; border-bottom: 1px solid var(--mk-line); text-align: left; vertical-align: top; }
+.gegen tbody th { font-weight: 800; }
+.gegen tbody td:nth-child(2) { color: var(--mk-mut); }
+.gegen tbody td:nth-child(3) { font-weight: 700; }
+.gegen tr > :last-child { padding-right: 0; }
+/* «zeigen»: führt die Zeile oben in der Bühne vor */
+.zeig { display: inline-block; margin: -.7rem 0 -.7rem .35rem; padding: .7rem 0; background: none; border: 0; color: var(--mk-mut); font-size: .9375rem; font-weight: 700; text-decoration: underline; text-decoration-color: var(--mk-acc); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.zeig:hover { color: var(--mk-ink); }
+
+.gemessen { margin-top: 2.75rem; }
+.gemessen h3 { font-weight: 900; font-size: 1.25rem; line-height: 1.2; }
+.gegen-mass { margin-top: .8rem; }
+/* Muster in der gemessenen Schriftgrösse: Die Zahl wird sichtbar */
+.muster { display: block; margin-top: .3rem; color: var(--mk-ink); font-weight: 500; line-height: 1.3; }
+.gemessen-wie { margin-top: .85rem; max-width: 56em; color: var(--mk-mut); font-size: .9375rem; font-weight: 600; }
+
+@media (min-width: 1000px) {
+  /* Überschrift links, Tabelle rechts: die Zeilen bleiben kurz */
+  .wandel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 16fr); column-gap: 2.5rem; }
+  .wandel-kopf { grid-column: 1; grid-row: 1; }
+  .wandel-kopf h2 { max-width: 8em; }
+  .wandel-kopf p { margin-top: .75rem; max-width: 17em; }
+  .wandel > .gegen { grid-column: 2; grid-row: 1; margin-top: .35rem; }
+  .gemessen { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+  .gemessen h3 { grid-column: 1; grid-row: 1; max-width: 9em; }
+  .gemessen .gegen-mass { grid-column: 2; grid-row: 1; margin-top: .1rem; }
+  .gemessen-wie { grid-column: 2; }
+}
+
+/* ---------- Schlussblock und Fuss: so breit wie die Bühne ---------- */
+.mkr-seite .mkr-schluss { width: 100%; margin-top: clamp(3rem, 7vw, 5.5rem); }
+.mkr-schluss p { text-wrap: pretty; }
+.mkr-seite .mkr-fuss { width: min(1282px, calc(100% - 2 * var(--seite))); }
+
+/* ---------- Schmale Bildschirme (steht am Schluss, damit es die Regeln oben überschreibt) ---------- */
+@media (max-width: 719px) {
+  /* Die Bühne füllt fast die ganze Breite */
+  main { padding-inline: 8px; }
+  .mkr-seite .mkr-fuss { width: calc(100% - 28px); }
+  .einstieg, .wahl, .darunter, .wandel { padding-inline: 6px; }
+  .mkr-seite .einstieg-satz { font-size: 1rem; line-height: 1.4; }
+  .nur-breit { display: none; }
+  .wahl { margin-bottom: .35rem; }
+  .schalter-oben { display: none; }
+  .schalter-unten { display: flex; }
+  .geraet.ueber .leiste-probe-lang { display: none; }
+  .geraet.ueber .leiste-probe-kurz { display: inline; }
+  .zeig-handy { display: none; }   /* Am Handy ist das schon die Ansicht */
+
+  .darunter { grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1rem; align-items: center; margin-top: .75rem; }
+  .handeln { display: contents; }
+  .handeln .knopf { grid-column: 1 / -1; grid-row: 1; min-height: 52px; }
+  .handeln .verweis { grid-column: 1; grid-row: 2; justify-self: start; }
+  .schalter-unten { grid-column: 2; grid-row: 2; }
+  .legende { grid-column: 1 / -1; grid-row: 3; margin-top: .5rem; }
+
+  .eigen { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: .8rem .75rem; padding: 1.1rem 1rem 1rem; }
+  .eigen-frage, .eigen-farben, .eigen-los { grid-column: 1 / -1; }
+  .farben { gap: clamp(6px, 2.4vw, 12px); }
+  .farbe { flex: 1 1 0; max-width: 56px; }
+  .eigen-los { display: grid; gap: .7rem; margin-top: .2rem; }
+  .eigen .mkr-knopf { min-height: 50px; }
+  .eigen-fuss { display: grid; gap: .5rem; }
+  .eigen-weg { justify-self: center; }
+}
+@media (min-width: 720px) and (max-width: 999px) {
+  /* Zuerst die zwei Wege, darunter der Text in voller Breite */
+  .darunter { grid-template-columns: minmax(0, 1fr); }
+  .handeln { grid-column: 1; grid-row: 1; }
+  .legende { grid-column: 1; grid-row: 2; }
+}
+@media (min-width: 720px) and (max-width: 1239px) {
+  .eigen { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) auto; row-gap: .8rem; }
+  .eigen-frage, .eigen-los { grid-column: 1 / -1; }
+  .eigen-los { display: flex; align-items: center; gap: 1.25rem; }
+}
+@media (max-width: 639px) {
+  /* Gegenüberstellung: Thema als Zeile, darunter «Vorher» und «Nachher» nebeneinander */
+  .gegen, .gegen thead, .gegen tbody { display: block; }
+  .gegen tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1.1rem; }
+  .gegen thead td { display: none; }
+  .gegen thead th { padding-right: 0; }
+  .gegen tbody tr { border-bottom: 1px solid var(--mk-line); padding: .7rem 0 .8rem; }
+  .gegen tbody th { grid-column: 1 / -1; padding: 0 0 .15rem; border: 0; }
+  .gegen tbody td { padding: 0; border: 0; font-size: 1rem; line-height: 1.4; }
+}
+/* ---------- Wenig Bewegung ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .knopf, .film, .licht, .satz, .zeiger, .farbe span { transition: none; }
+  .zeiger { display: none; }
+}

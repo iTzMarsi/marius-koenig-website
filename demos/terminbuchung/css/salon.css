@@ -1,0 +1,708 @@
+/* salon.css
+   Der eigene Look der Bühne: Handy mit Buchungsstrecke, Kalender mit Tages- und Wochenansicht,
+   Blätter (Termin, Eintrag, Ferien, Erinnerung). Gilt für alle Beispielbetriebe.
+
+   Grundsätze
+   - Eine Farbe pro Betrieb (--farbe, kommt aus js/betriebe/): im Salon Rosa, in der Garage Gelb. Sie füllt die
+     Bühne und zeigt im Kalender, was belegt ist. Alles Übrige ist Schwarz, Weiss und Grau. Weiss ist frei, Grau ist geschlossen oder vorbei, Schwarz ist gewählt oder neu.
+   - Eine Schrift: Schibsted Grotesk. Gliederung durch Linien und Schriftgrösse, nicht durch Kästen.
+   - Eine Ecke: 3 px. Nur das Gerät (Handy) und die Bühne selbst sind rund.
+   - Die Bühne liegt als Fenster auf dem Seitengrund (Ecken und Schatten wie die Karten von marius-koenig.ch).
+     Sie bleibt immer hell, auch wenn der Rahmen Nacht zeigt.
+   Alles, was unter der haftenden Kopfzeile Platz braucht, rechnet mit --mkr-h (rahmen-mk.css). */
+
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  src: url('../fonts/schibsted-grotesk.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.buehne {
+  --farbe: #F3A6B8;                /* wird von app.js gesetzt, dieser Wert gilt bis dahin */
+  --papier: #FFFFFF;
+  --schwarz: #000000;
+  --grau: #625B5F;                 /* Nebentext */
+  --zu: #F2F0F1;                   /* geschlossen, nicht frei */
+  --vorbei: #E0DCDE;               /* vergangene Termine */
+  --linie: #D9D4D7;
+  --feld: #7D7579;                 /* Rand von Eingabefeldern, mindestens 3 : 1 */
+  --rot: #C4002B;                  /* nur für «jetzt», Fehler und Ablehnung */
+  --ecke: 3px;
+  --std: 64px;                     /* Höhe einer Stunde im Kalender */
+  --rand: 16px;                    /* Seitenrand im Handy */
+
+  position: relative;
+  background: var(--farbe);
+  color: var(--schwarz);
+  font-family: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 400;
+  color-scheme: light;
+  border-radius: 20px;
+  box-shadow: var(--mk-sh2);
+  overflow-x: clip;
+  transition: background-color .25s ease;
+}
+.buehne-innen {
+  position: relative;
+  width: min(var(--breite), 100% - 2 * var(--seite));
+  margin: 0 auto;
+  padding: 12px 0 0;
+}
+.buehne :focus-visible { outline: 3px solid var(--schwarz); outline-offset: 2px; border-radius: var(--ecke); }
+
+/* ---------- Knöpfe ---------- */
+
+/* Der eine gefüllte Knopf */
+.haupt {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; min-height: 48px; padding: 0 18px;
+  border: 2px solid var(--schwarz); border-radius: var(--ecke);
+  background: var(--schwarz); color: var(--papier);
+  font-weight: 700; font-size: 1rem; white-space: nowrap;
+}
+.haupt:hover { background: #2B2629; }
+.haupt[disabled] { background: var(--zu); border-color: var(--zu); color: var(--grau); cursor: default; }
+/* Alle übrigen Knöpfe: Umriss oder nur Text */
+.zweit {
+  min-height: 44px; width: 100%; padding: 0 10px;
+  border: 1.5px solid var(--schwarz); border-radius: var(--ecke);
+  background: var(--papier); color: var(--schwarz);
+  font-weight: 600; font-size: .9375rem;
+}
+.zweit:hover { box-shadow: inset 0 0 0 1px var(--schwarz); }
+.paar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.textknopf, .werkzeug, .kal-heute {
+  min-height: 44px; padding: 0;
+  border: 0; background: transparent; color: var(--schwarz);
+  font-weight: 600; font-size: .9375rem; text-align: left; white-space: nowrap;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px;
+}
+.textknopf:hover, .werkzeug:hover, .kal-heute:hover { text-decoration-thickness: 2px; }
+
+/* Textreiter: Tag oder Woche, Personen */
+.reiter { display: flex; gap: 18px; }
+.reiter button {
+  position: relative; min-height: 44px; padding: 0;
+  border: 0; background: transparent; color: var(--grau);
+  font-weight: 600; font-size: 1rem;
+}
+.reiter button:hover:not([disabled]) { color: var(--schwarz); }
+.reiter button[aria-pressed="true"] { color: var(--schwarz); font-weight: 800; }
+.reiter button[aria-pressed="true"]::after { content: ''; position: absolute; left: 0; right: 0; bottom: 6px; height: 3px; background: var(--schwarz); }
+.reiter button[disabled] { text-decoration: line-through; cursor: default; }
+
+/* ---------- Kopf der Bühne ---------- */
+
+.buehne-hinweis { display: none; }
+.buehne-knoepfe { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px; }
+.buehne-knoepfe svg { width: 15px; height: 15px; flex: none; }
+#vorfuehren .i-stopp, #vorfuehren.laeuft .i-start { display: none; }
+#vorfuehren.laeuft .i-stopp { display: block; }
+
+/* Vorführen: ein «Finger» zeigt, wo gerade getippt wird */
+.tipp-finger {
+  position: fixed; z-index: 60; width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  border-radius: 50%; background: rgba(0, 0, 0, .34); box-shadow: 0 0 0 2px #fff;
+  pointer-events: none;
+  animation: finger .6s ease-out both;
+}
+@keyframes finger {
+  0% { opacity: 0; transform: scale(1.7); }
+  45% { opacity: 1; transform: scale(1); }
+  70% { opacity: 1; transform: scale(.8); }
+  100% { opacity: 0; transform: scale(.8); }
+}
+
+/* Umschalter Kundin / Salon, solange beide Seiten nicht nebeneinander passen: zwei Karteireiter,
+   der gewählte geht weiss in die Seite darunter über. */
+.umschalter {
+  position: sticky; top: var(--mkr-h); z-index: 12;
+  display: grid; grid-template-columns: 1fr 1fr;
+  margin: 10px calc(-1 * var(--seite)) 0;
+  background: var(--farbe);
+}
+.umschalter button {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; border: 0; background: transparent; color: var(--schwarz);
+  font-weight: 700; font-size: 1.0625rem;
+}
+.umschalter button[aria-pressed="true"] { background: var(--papier); font-weight: 800; }
+.umschalter button:focus-visible { outline-offset: -5px; }
+.umschalter-neu { padding: 0 7px; border-radius: var(--ecke); background: var(--schwarz); color: var(--papier); font-size: .8125rem; font-weight: 700; line-height: 22px; }
+
+.flaeche { margin: 0 calc(-1 * var(--seite)); background: var(--papier); }
+.flaeche[data-seite="kundin"] .seite--salon,
+.flaeche[data-seite="kundin"] .tipps,
+.flaeche[data-seite="salon"] .seite--kundin { display: none; }
+.seite { min-width: 0; }
+.seite-titel {
+  position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.seite-demo { padding: 12px 12px 0; font-size: .8125rem; color: var(--grau); }
+.tipps { padding: 14px 12px 22px; border-top: 2px solid var(--schwarz); display: grid; gap: 6px; font-size: .9375rem; line-height: 1.4; }
+.tipps b { font-weight: 700; }
+.tipps-demo { display: none; }
+.legende { display: flex; flex-wrap: wrap; gap: 5px 16px; padding-bottom: 4px; font-size: .875rem; line-height: 1.35; }
+.legende li { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.legende .lang-text { white-space: normal; align-items: flex-start; }
+.legende i { flex: none; width: 16px; height: 16px; border-radius: var(--ecke); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .55); }
+.legende .lang-text i { margin-top: 1px; }
+.legende svg { flex: none; width: 15px; height: 15px; }
+.legende .farbe { background: var(--farbe); }
+.legende .weiss { background: var(--papier); }
+.legende .schwarz { background: var(--schwarz); }
+.legende .grau { background: var(--vorbei); }
+.legende .schraffiert { background: repeating-linear-gradient(135deg, var(--farbe) 0 2px, var(--papier) 2px 5px); }
+@media (hover: none) { .nur-maus { display: none; } }
+
+/* ---------- Handy ---------- */
+
+.handy { width: 100%; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; background: var(--papier); }
+.handy-leiste { display: none; }
+.app { flex: 1; min-height: 600px; display: flex; flex-direction: column; }      /* gleich hoch in allen Schritten, damit nichts springt */
+.app button { scroll-margin: calc(var(--mkr-h) + 76px) 0 28px; }      /* Platz für Kopfzeile und Umschalter, wenn die Vorführung rollt */
+.ohne-js { padding: 24px; font-weight: 700; }
+
+.app-kopf { display: flex; align-items: center; gap: 2px; min-height: 50px; padding: 0 var(--rand); }
+.app-zurueck { width: 40px; height: 44px; margin-left: -14px; display: grid; place-items: center; flex: none; border: 0; background: transparent; }
+.app-zurueck svg { width: 18px; height: 18px; }
+.app-marke { flex: 1; min-width: 0; white-space: nowrap; font-size: .8125rem; color: var(--grau); }
+.app-marke { overflow: hidden; text-overflow: ellipsis; }
+.app-marke strong { margin-right: 4px; font-size: 1.375rem; font-weight: 800; letter-spacing: -.045em; color: var(--schwarz); }
+.app-marke.ist-lang strong { font-size: 1.125rem; letter-spacing: -.03em; }
+.app-zurueck + .app-marke span { display: none; }
+.app-stand { font-size: .8125rem; font-weight: 600; color: var(--grau); white-space: nowrap; }
+.app-weg { flex: none; height: 3px; background: var(--linie); }
+.app-weg i { display: block; height: 100%; width: calc(var(--anteil) * 100%); background: var(--schwarz); }
+
+.app-inhalt { flex: 1; min-height: 0; padding: 0 var(--rand) 24px; }
+.schritt { animation: schritt-rein .2s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes schritt-rein { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+.schritt.rueckwaerts { animation-name: schritt-rein-zurueck; }
+@keyframes schritt-rein-zurueck { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+.schritt.ruhig { animation: none; }
+
+.schritt-titel { margin-top: 18px; font-weight: 800; font-size: 1.625rem; line-height: 1.12; letter-spacing: -.028em; text-wrap: balance; }
+.buehne .schritt-titel:focus, .buehne .blatt-kopf h3:focus { outline: none; }
+.schritt-unter { margin-top: 4px; font-size: .875rem; line-height: 1.4; color: var(--grau); }
+.schritt-unter b { font-weight: 600; color: var(--schwarz); }
+
+/* Schritt 1: Foto des Betriebs über der Preisliste, randlos (nur wenn die Betriebsdatei eines nennt) */
+.app-bild { margin: 0 calc(-1 * var(--rand)); background: var(--linie); }
+.app-bild img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; }
+
+/* Schritt 1: die Preisliste */
+.preis-gruppe { margin-top: 18px; }
+.preis-kopf { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 5px; border-bottom: 2px solid var(--schwarz); font-size: .8125rem; font-weight: 600; }
+.preis-kopf strong { font-size: 1rem; font-weight: 800; }
+.preis-gruppe li, .wahl-liste li { border-bottom: 1px solid var(--linie); }
+.preis-gruppe li:last-child { border-bottom: 0; }
+.preis-zeile, .wahl-zeile {
+  width: calc(100% + 2 * var(--rand)); margin: 0 calc(-1 * var(--rand)); padding: 0 var(--rand);
+  border: 0; background: transparent; color: var(--schwarz); text-align: left;
+}
+.preis-zeile { display: grid; grid-template-columns: minmax(0, 1fr) auto var(--preisspalte, 2.2em); align-items: center; column-gap: 10px; min-height: 46px; }
+.preis-name { font-weight: 600; font-size: .9375rem; line-height: 1.2; }
+.preis-name small { margin-left: 6px; font-size: .8125rem; font-weight: 400; color: var(--grau); }
+.preis-dauer { font-size: .8125rem; color: var(--grau); text-align: right; white-space: nowrap; }
+.preis-zahl { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1rem; text-align: right; }
+.preis-zeile:hover, .wahl-zeile:hover:not([disabled]) { background: var(--zu); }
+.preis-zeile:active, .wahl-zeile:active:not([disabled]) { background: var(--schwarz); color: var(--papier); }
+.preis-zeile:active :is(small, .preis-dauer), .wahl-zeile:active:not([disabled]) :is(span, b) { color: inherit; }
+.buehne :is(.preis-zeile, .wahl-zeile):focus-visible { outline-offset: -4px; }
+
+/* Schritt 2: bei wem */
+.wahl-liste { margin-top: 14px; border-top: 2px solid var(--schwarz); }
+.wahl-zeile { display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; justify-content: space-between; gap: 0 12px; min-height: 58px; }
+.wahl-zeile strong { font-size: 1.0625rem; font-weight: 700; }
+.wahl-zeile span { font-size: .875rem; color: var(--grau); }
+.wahl-zeile b { font-weight: 600; color: var(--schwarz); }
+.wahl-zeile[disabled] { cursor: default; color: var(--grau); }
+.wahl-zeile[disabled] strong { font-weight: 500; }
+
+/* Schritt 3: zwei Raster, wie im Kalender des Salons. Weiss ist frei, Grau ist zu, Schwarz ist gewählt. */
+.tage { margin-top: 12px; }
+.tage-vorher { margin-top: 12px; font-size: .875rem; font-weight: 600; }
+.tage-vorher + .tage { margin-top: 8px; }
+.tage-kopf { display: grid; grid-template-columns: repeat(7, 1fr); padding: 0 1px 5px; font-size: .8125rem; color: var(--grau); }
+.tage-kopf span { padding-left: 6px; }
+.tage-raster, .zeiten { display: grid; gap: 1px; padding: 1px; background: var(--linie); }
+.tage-raster { grid-template-columns: repeat(7, 1fr); }
+.tagknopf, .zeit { border: 0; border-radius: 0; background: var(--papier); color: var(--schwarz); text-align: left; }
+.tagknopf { height: 48px; padding: 0 0 0 6px; display: grid; align-content: center; gap: 2px; line-height: 1; }
+.tk-zahl { font-weight: 700; font-size: 1.0625rem; }
+.tk-klein { height: 12px; font-size: .75rem; color: var(--grau); }
+.tagknopf:not(.ist-frei) { background: var(--zu); color: var(--grau); }
+.tagknopf:not(.ist-frei) .tk-zahl { font-weight: 400; text-decoration: line-through; text-decoration-thickness: 1px; }
+.tagknopf:hover:not([disabled]), .zeit:hover { box-shadow: inset 0 0 0 2px var(--schwarz); }
+.tagknopf.ist-gewaehlt, .zeit.ist-gewaehlt { background: var(--schwarz); color: var(--papier); }
+.tagknopf.ist-gewaehlt .tk-klein { color: inherit; }
+.tagknopf[disabled] { cursor: default; }
+.buehne :is(.tagknopf, .zeit):focus-visible { position: relative; z-index: 1; outline-offset: 0; }
+.buehne :is(.tagknopf, .zeit).ist-gewaehlt:focus-visible { box-shadow: inset 0 0 0 2px var(--papier); }
+
+.zeiten-titel { margin-top: 16px; font-weight: 800; font-size: 1.0625rem; line-height: 1.25; }
+.zeiten-hinweis { font-size: .875rem; color: var(--grau); }
+.zeiten { margin-top: 8px; grid-template-columns: repeat(4, 1fr); }
+.zeit { height: 44px; padding: 0 0 0 10px; font-weight: 600; font-size: 1rem; }
+.zeit-leer { background: var(--zu); }
+
+.leer { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--linie); display: grid; justify-items: start; gap: 2px; line-height: 1.4; }
+.leer .textknopf { white-space: normal; }
+.hinweis-voll { margin-top: 12px; font-weight: 600; line-height: 1.35; color: var(--rot); }
+
+/* Schritt 4 und 5: der Zettel. Umrandet = vorgemerkt, schwarz = gebucht. */
+.zettel { margin-top: 16px; padding: 13px 14px 14px; border: 2px solid var(--schwarz); border-radius: var(--ecke); background: var(--papier); line-height: 1.35; }
+.zettel.ist-gebucht { background: var(--schwarz); color: var(--papier); }
+.zettel-wann strong { display: block; font-weight: 800; font-size: 1.1875rem; line-height: 1.2; letter-spacing: -.015em; }
+.zettel-wann span { font-size: 1.0625rem; }
+.zettel-was { margin-top: 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 14px; font-size: .9375rem; }
+.zettel-was b { font-weight: 700; white-space: nowrap; }
+.zettel-wer { font-size: .9375rem; }
+
+.angaben { margin-top: 12px; display: grid; }
+.angaben label, .feld label { margin-top: 8px; font-weight: 600; font-size: .875rem; }
+.angaben input, .feld input, .feld select {
+  width: 100%; height: 46px; margin-top: 4px; padding: 0 12px;
+  border: 1.5px solid var(--feld); border-radius: var(--ecke);
+  background: var(--papier); color: var(--schwarz); font: inherit; font-size: 1rem;
+}
+.buehne :is(.angaben input, .feld input, .feld select):focus-visible { outline-width: 2px; outline-offset: 0; border-color: var(--schwarz); }
+.angaben input[aria-invalid="true"] { border-color: var(--rot); }
+.fehler { margin-top: 6px; color: var(--rot); font-weight: 600; font-size: .9375rem; line-height: 1.35; }
+.angaben .haupt { margin-top: 16px; }
+
+.demo-notiz { margin-top: 14px; font-size: .8125rem; line-height: 1.45; color: var(--grau); }
+.demo-notiz b { font-weight: 700; color: var(--schwarz); }
+
+.fertig-text { margin: 14px 0 12px; font-size: .9375rem; line-height: 1.45; }
+.fertig .haupt { margin-top: 12px; }
+.fertig .textknopf { margin-top: 6px; }
+.bisher { margin-top: 10px; font-size: .9375rem; color: var(--grau); }
+.haupt--unten { position: sticky; bottom: 10px; margin-top: 14px; }
+
+.kurz { display: none; }
+
+/* ---------- Kalender ---------- */
+
+.kalender { position: relative; background: var(--papier); padding: 0 20px 18px; }
+.kal-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; min-height: 58px; }
+.kal-marke { font-size: 1.625rem; font-weight: 800; letter-spacing: -.045em; line-height: 1; white-space: nowrap; }
+.kal-werkzeug { display: flex; gap: 22px; margin-left: auto; }
+
+.kal-nav { display: flex; align-items: center; gap: 0 14px; min-height: 56px; border-top: 1px solid var(--linie); }
+.pfeil { width: 32px; height: 44px; margin-left: -8px; display: grid; place-items: center; border: 0; background: transparent; }
+.pfeil svg { width: 20px; height: 20px; }
+.pfeil + .pfeil { margin-left: -14px; }
+.pfeil:hover svg { transform: scale(1.18); }
+.pfeil[disabled] { opacity: .3; cursor: default; }
+.pfeil[disabled]:hover svg { transform: none; }
+.kal-datum { font-size: 1.625rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+.kal-datum small { margin-left: 4px; font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--grau); }
+.kal-zahlen { margin-left: auto; font-size: .875rem; line-height: 1.35; color: var(--grau); text-align: right; }
+.kal-zahlen b { font-weight: 700; color: var(--schwarz); }
+
+/* Tagesansicht. Die Namen bleiben beim Rollen oben stehen. */
+.tag { --achse: 50px; }
+.tag-personen, .tag-raster { display: grid; grid-template-columns: var(--achse) repeat(var(--personen, 3), minmax(0, 1fr)); }
+.tag-personen { position: sticky; top: var(--mkr-h); z-index: 8; margin: 0 -20px; padding: 0 20px; background: var(--papier); box-shadow: inset 0 -2px 0 var(--schwarz); }
+.tag-person { padding: 9px 0 10px 8px; min-width: 0; line-height: 1.2; white-space: nowrap; }
+.tag-person strong { margin-right: 6px; font-weight: 800; font-size: 1.0625rem; }
+.tag-person span { font-size: .8125rem; color: var(--grau); }
+
+.tag-raster { position: relative; isolation: isolate; margin-top: 10px; height: calc(var(--stunden, 12) * var(--std)); }
+.tag-achse { position: relative; }
+.tag-achse span { position: absolute; left: 0; transform: translateY(-50%); font-size: .75rem; line-height: 1; color: var(--grau); }
+.tag-spalte {
+  position: relative; min-width: 0; cursor: pointer;
+  border-left: 1px solid var(--linie);
+  background-image:
+    linear-gradient(to bottom, var(--linie) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--zu) 1px, transparent 1px);
+  background-size: 100% var(--std), 100% calc(var(--std) / 2);
+}
+.tag-raster::after { content: ''; position: absolute; left: var(--achse); right: 0; bottom: 0; border-bottom: 1px solid var(--linie); }
+
+/* Alles, was im Raster liegt, rechnet seine Lage aus --von und --dauer (Minuten). Beginn des Tages, Anzahl Stunden
+   und Anzahl Personen (--tag-von, --stunden, --personen) setzt salon.js aus den Daten des Betriebs. */
+.im-raster {
+  position: absolute; left: 0; right: 0;
+  top: calc((var(--von) - var(--tag-von, 480)) / 60 * var(--std));
+  height: calc(var(--dauer) / 60 * var(--std));
+}
+.zu { background: var(--zu); box-shadow: inset 0 1px 0 #B9B1B5, inset 0 -1px 0 #B9B1B5; cursor: default; }
+.zu span { position: absolute; left: 8px; top: 6px; font-size: .75rem; line-height: 1.2; color: var(--grau); }
+
+/* Ein Termin. Bewusst ohne eigenen z-index: Die Fläche (::before) liegt unter der Jetzt-Linie,
+   der Text darüber. Die Linie streicht so keine Namen durch. */
+.termin {
+  --f: var(--farbe);
+  left: 1px; right: 2px;
+  top: calc((var(--von) - var(--tag-von, 480)) / 60 * var(--std) + 1px);
+  height: calc(var(--dauer) / 60 * var(--std) - 1px);
+  padding: 0; border: 0; background: transparent; color: var(--schwarz);
+  text-align: left; font-size: .8125rem; line-height: 1.25;
+  touch-action: manipulation; scroll-margin: calc(var(--mkr-h) + 76px) 0 24px;
+}
+.teil { position: absolute; left: 0; right: 0; top: 0; height: 100%; }
+.teil::before { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: var(--ecke); background: var(--f); }
+.termin:hover .teil:not(.teil--warten)::before { box-shadow: inset 0 0 0 2px var(--schwarz); }
+.t-text { position: absolute; z-index: 3; left: 8px; right: 24px; top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t-text > span { background: var(--f); }
+.t-text b { font-weight: 700; }
+.termin--15 { font-size: .75rem; }
+.termin--15 .t-text { top: 0; line-height: calc(var(--std) / 4 - 1px); }
+.t-marke { position: absolute; z-index: 3; right: 7px; top: 7px; width: 13px; height: 13px; }
+em.t-marke { width: auto; height: auto; top: 6px; font-style: normal; font-weight: 700; }
+.termin--15 .t-marke { top: 2px; width: 11px; height: 11px; }
+.termin--15 .teil::after { content: ''; position: absolute; inset: -5px 0; }      /* Tippfläche: 24 px und mehr */
+.termin--15 em.t-marke { top: 0; width: auto; height: auto; line-height: calc(var(--std) / 4 - 1px); }
+
+/* Farbtermine: arbeiten, einwirken, arbeiten. In der Einwirkzeit geht der Klick auf den Kalender durch. */
+.teil--eng .t-text { top: 0; font-size: .75rem; line-height: calc(var(--std) / 4 - 1px); }
+.teil--eng .t-marke, .teil--eng .t-warten { top: 1px; }
+.termin--farbe { pointer-events: none; }
+.termin--farbe .teil:not(.teil--warten) { pointer-events: auto; cursor: pointer; }
+.teil--warten::before { z-index: 0; border-radius: 0; background: repeating-linear-gradient(135deg, var(--f) 0 1.5px, var(--papier) 1.5px 7px); box-shadow: inset 1.5px 0 0 var(--f), inset -1.5px 0 0 var(--f); }
+.t-warten { position: absolute; z-index: 0; right: 7px; top: 6px; padding: 0 4px; font-size: .75rem; background: var(--papier); color: var(--grau); }
+.termin.ist-dazwischen { left: 14px; }
+
+/* Termine vor Ort: Die Fahrt davor und danach liegt schraffiert ausserhalb des Termins und ist nicht buchbar. */
+.fahrt { position: absolute; left: 0; right: 0; height: calc(var(--dauer) / 60 * var(--std)); background: repeating-linear-gradient(135deg, var(--f) 0 2px, var(--papier) 2px 6px); box-shadow: inset 0 0 0 1px var(--f); border-radius: var(--ecke); pointer-events: none; }
+.fahrt--hin { bottom: 100%; border-radius: var(--ecke) var(--ecke) 0 0; }
+.fahrt--weg { top: 100%; border-radius: 0 0 var(--ecke) var(--ecke); }
+.termin.fliegt .fahrt { visibility: hidden; }
+.termin.ist-dazwischen .teil::before { box-shadow: 0 0 0 1.5px var(--papier); }
+
+.termin.ist-vorbei { --f: var(--vorbei); color: #554E52; }
+.termin.ist-neu { --f: var(--schwarz); color: var(--papier); }
+.termin.ist-gewaehlt .teil:not(.teil--warten)::before { box-shadow: 0 0 0 2px var(--papier), 0 0 0 4px var(--schwarz); z-index: 2; }
+.termin.wird-gezogen { opacity: .35; }
+.termin.hat-ring::after { content: ''; position: absolute; inset: -5px; z-index: 4; border: 3px solid var(--schwarz); border-radius: 6px; animation: ring 1.1s ease-out 3 both; }
+@keyframes ring { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(1.04, 1.25); } }
+.termin.fliegt .teil::before { background: var(--papier); box-shadow: none; border: 2px dashed var(--schwarz); }
+.termin.fliegt :is(.t-text, .t-marke, .t-warten) { visibility: hidden; }
+
+/* Vorgemerkt: Die Kundin tippt gerade, oder der Eintrag im Salon ist noch offen */
+.geist, .ziel, .hier { left: 1px; right: 2px; border-radius: var(--ecke); background: var(--papier); pointer-events: none; overflow: hidden; font-size: .8125rem; font-weight: 700; line-height: 1.2; }
+.geist { z-index: 4; border: 2px dashed var(--schwarz); padding: 4px 7px; }
+.geist-fahrt { left: 1px; right: 2px; z-index: 3; pointer-events: none; border-radius: var(--ecke); background: repeating-linear-gradient(135deg, var(--schwarz) 0 1px, var(--papier) 1px 6px); }
+.hier { z-index: 1; font-size: .75rem; font-weight: 600; line-height: calc(var(--std) / 4); padding-left: 8px; box-shadow: inset 0 0 0 1.5px var(--schwarz); }
+.ziel { z-index: 5; border: 2px solid var(--schwarz); padding: 0 7px; min-height: 20px; line-height: 17px; white-space: nowrap; }
+.ziel.geht-nicht { border-color: var(--rot); color: var(--rot); }
+
+.jetzt { position: absolute; left: var(--achse); right: 0; top: calc((var(--von) - var(--tag-von, 480)) / 60 * var(--std)); z-index: 2; border-top: 2px solid var(--rot); pointer-events: none; }
+.jetzt span { position: absolute; left: calc(-1 * var(--achse)); top: -7px; font-size: .75rem; font-weight: 700; line-height: 1; color: var(--rot); }
+
+.tag-hinweis { margin: 12px 0 0 var(--achse); padding-left: 8px; font-size: .9375rem; font-weight: 600; line-height: 1.4; color: var(--rot); }
+
+.tag-geschlossen { min-height: 420px; padding: 56px 0 40px 58px; border-top: 2px solid var(--schwarz); }
+.tag-geschlossen p { font-size: 1.125rem; line-height: 1.35; }
+.tag-geschlossen strong { font-size: 1.625rem; font-weight: 800; letter-spacing: -.028em; }
+.tag-geschlossen .zweit { width: auto; margin-top: 18px; padding: 0 16px; }
+
+/* Wochenansicht */
+.woche { border-top: 2px solid var(--schwarz); }
+.woche-raster { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.wtag { display: grid; justify-items: start; gap: 3px; min-width: 0; padding: 9px 10px 10px; border: 0; border-left: 1px solid var(--linie); background: transparent; color: var(--schwarz); text-align: left; }
+.wtag:first-child { border-left: 0; }
+.wtag:hover { box-shadow: inset 0 0 0 2px var(--schwarz); }
+.wtag-name { font-size: .875rem; color: var(--grau); white-space: nowrap; }
+.wtag-name b { font-weight: 800; font-size: 1rem; color: var(--schwarz); }
+.wtag.ist-heute .wtag-name b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.wtag-anteil { height: 34px; display: flex; align-items: center; font-size: 1.5rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.wtag-anteil small { font-size: .875rem; font-weight: 600; letter-spacing: 0; margin-left: 1px; }
+.wtag.ist-zu .wtag-anteil small { margin: 0; font-weight: 400; color: var(--grau); }
+.wtag-wer, .wtag-bahnen { width: 100%; display: grid; grid-template-columns: repeat(var(--personen, 3), 1fr); gap: 3px; }
+.wtag-wer { font-size: .75rem; line-height: 1.3; color: var(--grau); }
+.wtag-bahnen { height: 336px; }
+.bahn { position: relative; background: var(--papier); box-shadow: inset 0 0 0 1px var(--linie); }
+.bahn i { position: absolute; left: 0; right: 0; background: var(--farbe); border-radius: 1px; }
+.bahn i.vorbei { background: #BFB8BC; }
+.bahn i.neu { background: var(--schwarz); }
+.bahn i.luecke, .bahn.ist-frei { background: var(--zu); border-radius: 0; }
+.bahn.ist-frei { box-shadow: none; }
+.wtag-fuss { margin-top: 3px; font-size: .8125rem; color: var(--grau); }
+.woche-legende { margin-top: 14px; font-size: .875rem; line-height: 1.45; color: var(--grau); }
+.woche-legende b { font-weight: 700; color: var(--schwarz); }
+
+/* Meldung unten im Kalender */
+.kal-meldung { position: sticky; bottom: 14px; height: 0; z-index: 15; display: flex; justify-content: center; align-items: flex-end; pointer-events: none; }
+.meldung { max-width: 100%; padding: 11px 16px 12px; border-radius: var(--ecke); background: var(--schwarz); color: var(--papier); font-weight: 600; font-size: .9375rem; line-height: 1.35; box-shadow: 0 0 0 2px var(--papier); animation: meldung-rein .2s ease-out both; }
+.meldung.ist-fehler { background: var(--rot); }
+@keyframes meldung-rein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Der Zettel im Flug ---------- */
+
+.flug { position: absolute; z-index: 40; pointer-events: none; }
+.flug--fenster { position: fixed; }
+.flug-zettel { position: relative; overflow: hidden; border-radius: var(--ecke); background: var(--schwarz); color: var(--papier); }
+.flug-vorher.zettel { position: absolute; left: 0; top: 0; margin: 0; }
+.flug-nachher { position: absolute; left: 8px; top: 6px; white-space: nowrap; font-size: .8125rem; line-height: 1.25; }
+.flug-nachher b { font-weight: 700; }
+
+/* ---------- Blätter: Termin, Eintrag, Ferien, Erinnerung ---------- */
+
+.blatt-grund { display: none; }
+.blatt {
+  position: absolute; z-index: 30;
+  width: 348px; max-width: calc(100% - 8px); max-height: calc(100vh - var(--mkr-h) - 22px); overflow-y: auto;
+  padding: 14px 18px 16px;
+  background: var(--papier); border: 2px solid var(--schwarz); border-radius: var(--ecke);
+  animation: blatt-rein .14s ease-out both;
+}
+@keyframes blatt-rein { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.blatt-kopf { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: start; }
+.blatt-kopf h3 { font-weight: 800; font-size: 1.375rem; line-height: 1.15; letter-spacing: -.025em; }
+.blatt-zu { width: 44px; height: 44px; margin: -12px -14px 0 0; display: grid; place-items: center; border: 0; background: transparent; }
+.blatt-zu svg { width: 16px; height: 16px; }
+.blatt-unter { margin-top: 2px; font-size: .9375rem; line-height: 1.4; color: var(--grau); }
+.blatt dl { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--linie); display: grid; gap: 4px; }
+.blatt dl div { display: grid; grid-template-columns: 5.6em 1fr; gap: 10px; font-size: .9375rem; line-height: 1.4; }
+.blatt dt { color: var(--grau); }
+.blatt dd { font-weight: 600; }
+.blatt-teil { margin-top: 12px; padding: 10px 0 12px; border-top: 1px solid var(--linie); border-bottom: 1px solid var(--linie); display: grid; gap: 8px; }
+.blatt-teil h4 { font-weight: 800; font-size: 1rem; }
+.blatt .zweit { min-height: 40px; }
+.blatt .textknopf { margin-top: 4px; }
+.reiter--personen { justify-content: space-between; gap: 12px; }
+.reiter--personen button { min-height: 40px; }
+.blatt-notiz { margin-top: 10px; font-size: .875rem; line-height: 1.45; color: var(--grau); }
+.blatt-teil .blatt-notiz { margin-top: 0; }
+.blatt-notiz.ist-ok { color: var(--schwarz); font-weight: 600; }
+.blatt-notiz.ist-warnung { color: var(--rot); font-weight: 600; }
+.blatt .tage { margin-top: 6px; }
+.blatt .tagknopf { height: 42px; }
+.blatt .zeit { height: 36px; font-size: .9375rem; }
+
+.eintrag { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; }
+.feld--leistung, .feld--angabe, .eintrag .haupt, .eintrag .blatt-notiz { grid-column: 1 / -1; }
+.feld { display: grid; align-content: start; min-width: 0; }
+.feld input, .feld select { height: 42px; }
+.feld select {
+  appearance: none; padding-right: 30px; text-overflow: ellipsis;
+  background: var(--papier) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center / 14px;
+}
+.eintrag .haupt { margin-top: 14px; }
+
+/* Erinnerung: Schalter und Vorschau der Nachricht */
+.schalter { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; margin-top: 6px; padding: 0; border: 0; background: transparent; color: var(--schwarz); font-weight: 600; text-align: left; }
+.schalter i { position: relative; width: 46px; height: 26px; flex: none; border: 2px solid var(--schwarz); border-radius: var(--ecke); background: var(--papier); }
+.schalter i::after { content: ''; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; background: var(--schwarz); transition: transform .15s ease; }
+.schalter[aria-checked="true"] i { background: var(--schwarz); }
+.schalter[aria-checked="true"] i::after { background: var(--papier); transform: translateX(20px); }
+.sms-von { margin-top: 10px; font-size: .8125rem; color: var(--grau); }
+.sms { margin-top: 5px; padding: 12px 14px; border-radius: var(--ecke); background: var(--zu); line-height: 1.45; font-size: .9375rem; }
+.sms-link { padding: 0; border: 0; background: transparent; color: var(--schwarz); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Tagesplan: ein Blatt Papier. Dieselben Regeln gelten für die Vorschau und für den Druck, darum feste Farben. */
+.blatt[data-blatt="plan"] { width: 620px; }
+.plan-rahmen { margin-top: 10px; padding: 14px; background: var(--vorbei); }
+.plan { padding: 20px 22px 16px; background: #fff; color: #000; font-family: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: .8125rem; line-height: 1.35; }
+.plan header { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 6px; border-bottom: 2px solid #000; }
+.plan header strong { font-size: 1.25rem; font-weight: 800; letter-spacing: -.035em; line-height: 1.1; }
+.plan header span { font-weight: 600; }
+.plan h4 { margin-top: 10px; font-size: 1.125rem; font-weight: 800; letter-spacing: -.02em; }
+.plan section { margin-top: 12px; break-inside: avoid; }
+.plan h5 { margin: 0; padding-bottom: 3px; border-bottom: 1px solid #000; font-size: .9375rem; font-weight: 800; }
+.plan h5 span { margin-left: 4px; font-size: .8125rem; font-weight: 400; color: #4A4447; }
+.plan table { width: 100%; border-collapse: collapse; }
+.plan td { padding: 4px 10px 4px 0; border-bottom: 1px solid #CFC9CC; vertical-align: top; }
+.plan td:first-child { width: 7.6em; white-space: nowrap; }
+.plan td:last-child { width: 7.2em; padding-right: 0; text-align: right; white-space: nowrap; }
+.plan td b { font-weight: 700; margin-right: 3px; }
+.plan small { display: block; font-size: .75rem; color: #4A4447; }
+.plan-pause td { color: #4A4447; }
+.plan footer { display: flex; justify-content: space-between; gap: 14px; margin-top: 14px; font-size: .75rem; color: #4A4447; }
+.blatt[data-blatt="plan"] > .haupt { position: sticky; bottom: 0; margin-top: 12px; box-shadow: 0 0 0 8px var(--papier); }
+
+#druck { display: none; }
+@page { size: A4; margin: 13mm 15mm 12mm; }
+@media print {
+  body > :not(#druck) { display: none !important; }
+  .mkr-seite { background: #fff; }
+  #druck { display: block; }
+  #druck .plan { padding: 0; font-size: 10pt; }
+  #druck .plan header strong { font-size: 17pt; }
+  #druck .plan h4 { font-size: 14pt; }
+  #druck .plan h5 { font-size: 11.5pt; }
+  #druck .plan :is(h5 span, small, footer) { font-size: 9pt; }
+  /* Auch ein voller Tag hat auf einem Blatt Platz: Adresse und Kontrollschild stehen auf derselben Zeile. Reicht es einmal
+     nicht, geht eine ganze Person aufs zweite Blatt, nie nur die Fusszeile. */
+  #druck .plan td { padding-top: 3px; padding-bottom: 3px; }
+  #druck .plan small { display: inline; margin-left: 5px; }
+  #druck .plan footer { break-before: avoid; }
+}
+
+/* ---------- Eine Seite aufs Mal: Die Bühne reicht von Rand zu Rand, der Umschalter haftet unter der Kopfzeile ---------- */
+
+@media (max-width: 979.98px) {
+  .buehne { overflow: clip; }                                       /* die weisse Fläche folgt den runden Ecken */
+  .tag-personen { top: calc(var(--mkr-h) + 48px); }
+}
+
+/* ---------- Schmal: Blätter kommen von unten ---------- */
+
+@media screen and (max-width: 759.98px) {      /* nicht im Druck: Ein Blatt A4 ist schmaler als 760 px */
+  .buehne { --std: 80px; }
+  .blatt[data-blatt="plan"] { width: auto; }
+  .lang { display: none; }
+  .kurz { display: inline; }
+  .kalender { padding: 0 12px 16px; }
+  .kal-kopf { flex-wrap: wrap; gap: 0 20px; min-height: 0; padding-top: 6px; }
+  .kal-marke { font-size: 1.375rem; margin-right: auto; }
+  .kal-werkzeug { flex: 1 1 100%; justify-content: space-between; margin: 0; gap: 14px; border-top: 1px solid var(--linie); }
+  .kal-nav {
+    display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 0 10px; padding-bottom: 8px;
+    grid-template-areas: "zurueck vor datum heute" "zahlen zahlen zahlen druck";
+  }
+  .pfeil { width: 40px; margin-left: -12px; }
+  .pfeil[data-um^="-"] { grid-area: zurueck; }
+  .pfeil:not([data-um^="-"]) { grid-area: vor; margin-left: -10px; }
+  .kal-datum { grid-area: datum; font-size: 1.25rem; }
+  .kal-nav:not(:has([data-fk="n-heute"])) .kal-datum { grid-column: 3 / 5; }      /* ohne Knopf «Heute» hat das Datum die ganze Zeile */
+  .kal-zahlen { grid-area: zahlen; margin: 0; text-align: left; }
+  .kal-heute { grid-area: heute; }
+  .kal-druck { grid-area: druck; font-size: .875rem; }
+  .plan-rahmen { margin: 10px -16px 0; padding: 10px; }
+  .plan { padding: 14px 12px; }
+  .plan td { padding-right: 6px; }
+  .plan td:first-child { width: 6.4em; white-space: normal; }
+
+  .tag { --achse: 38px; }
+  .tag-personen { margin: 0 -12px; padding: 0 12px; }
+  .tag-person { padding: 8px 0 9px 5px; }
+  .tag-person strong { display: block; font-size: .9375rem; }
+  .tag-person span { font-size: .75rem; }
+  .termin { line-height: 1.22; scroll-margin: calc(var(--mkr-h) + 116px) 0 24px; }
+  .t-text { left: 5px; right: 4px; top: 5px; }
+  .t-zeit { display: none; }
+  .t-name { display: block; margin-right: 13px; overflow: hidden; text-overflow: ellipsis; }
+  .termin.ist-neu .t-name { margin-right: 0; }
+  .t-was { font-size: .75rem; }
+  .t-marke { right: 4px; top: 6px; width: 11px; height: 11px; }
+  em.t-marke { top: auto; bottom: 4px; font-size: .75rem; }
+  .termin--15 .t-text { top: 0; right: 16px; }
+  .termin--15 .t-name { display: inline; margin: 0; }
+  .termin--15 .t-marke { top: 4px; }
+  .t-warten { left: 5px; right: auto; }
+  .termin.ist-dazwischen { left: 8px; }
+  .tag-geschlossen { min-height: 0; padding: 26px 0 28px; }
+
+  .woche-legende { font-size: .8125rem; }
+  .wtag { padding: 8px 4px 8px; }
+  .wtag-name { font-size: .75rem; }
+  .wtag-name b { display: block; font-size: .9375rem; }
+  .wtag-anteil { font-size: 1.1875rem; }
+  .wtag-anteil small { font-size: .75rem; }
+  .wtag-wer, .wtag-bahnen { gap: 2px; }
+  .wtag-bahnen { height: 260px; }
+
+  .blatt-grund { display: block; position: fixed; inset: 0; z-index: 51; background: rgba(0, 0, 0, .55); }
+  .blatt {
+    position: fixed; z-index: 52; left: 0 !important; right: 0; top: auto !important; bottom: 0;
+    width: auto; max-width: none; max-height: 88vh;
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+    border-width: 2px 0 0; border-radius: 0;
+    animation-name: blatt-hoch;
+  }
+  @keyframes blatt-hoch { from { transform: translateY(28px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .blatt .zweit, .reiter--personen button { min-height: 44px; }
+  .blatt .tagknopf { height: 48px; }
+  .blatt .zeit { height: 44px; }
+  .feld input, .feld select { height: 46px; }
+}
+
+@media (max-width: 379.98px) {
+  .buehne { --rand: 14px; }
+  .buehne-knoepfe { gap: 14px; }
+  .preis-zeile { column-gap: 8px; }
+  .preis-name { font-size: .875rem; }
+  .kal-werkzeug { gap: 10px; }
+  .werkzeug { font-size: .875rem; }
+}
+
+/* ---------- Breit: Handy und Kalender nebeneinander ---------- */
+
+@media (min-width: 980px) {
+  .umschalter, .nur-umschalt, .seite-demo { display: none; }
+  /* Die Farbfläche steht 14 px vom Fensterrand, ihr Inhalt auf derselben Linie wie der Titel darüber */
+  .buehne { width: min(var(--breite) + 72px, 100% - 28px); margin: 0 auto; }
+  .buehne-innen { width: min(var(--breite), 100% - 2 * (var(--seite) - 14px)); padding: 12px 0 36px; }
+  /* Titel, Hinweis und Knöpfe teilen sich eine Zeile */
+  .buehne-kopf { position: absolute; right: 0; top: 12px; height: 44px; display: flex; align-items: center; gap: 24px; }
+  .buehne-knoepfe { display: flex; gap: 20px; }
+  .buehne-knoepfe .haupt { min-height: 42px; width: auto; }
+  .seite-titel {
+    position: static; width: auto; height: 44px; margin: 0 0 8px; overflow: visible; clip-path: none;
+    display: flex; align-items: center; font-weight: 800; font-size: 1.1875rem; letter-spacing: -.025em;
+  }
+
+  .flaeche {
+    margin: 0; background: none;
+    display: grid; grid-template-columns: 350px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 clamp(22px, 2.6vw, 38px); align-items: start;
+    grid-template-areas: "kundin salon" "tipps salon";
+  }
+  .flaeche[data-seite] .seite { display: block; }
+  .flaeche[data-seite] .tipps { display: grid; grid-area: tipps; gap: 9px; padding: 18px 4px 0; border: 0; }
+  .seite--kundin { grid-area: kundin; }
+  .seite--salon { grid-area: salon; }
+
+  .handy { height: 640px; max-width: none; border: 9px solid var(--schwarz); border-radius: 40px; overflow: hidden; }
+  .handy-leiste { display: flex; justify-content: space-between; align-items: flex-end; flex: none; height: 30px; padding: 0 22px 3px; font-size: .8125rem; font-weight: 600; }
+  .handy-leiste span:last-child { font-weight: 400; color: var(--grau); }
+  .app { min-height: 0; }
+  .app-kopf { min-height: 44px; }
+  .app-inhalt { overflow-y: auto; padding-bottom: 18px; scrollbar-width: thin; scrollbar-color: var(--linie) transparent; }
+  .schritt-titel { margin-top: 14px; font-size: 1.5rem; }
+  .preis-gruppe { margin-top: 12px; }
+  .preis-zeile { min-height: 41px; }
+  .preis-name { font-size: .875rem; letter-spacing: -.005em; }
+  .tagknopf { height: 45px; }
+  .zeit { height: 40px; }
+  .zettel { margin-top: 12px; }
+
+  /* Ein gefüllter Knopf pro Bild: Sobald im Handy einer steht, tritt «Buchung vorführen» zurück. */
+  .buehne:is([data-schritt="4"], [data-schritt="6"]) #vorfuehren:not(.laeuft) { background: transparent; color: var(--schwarz); }
+}
+
+@media (min-width: 980px) and (max-width: 1399.98px) {
+  .tipps-demo { display: block; }
+  .kal-marke.ist-lang { font-size: 1.25rem; letter-spacing: -.035em; }      /* langer Firmenname: Knöpfe bleiben auf derselben Zeile */
+}
+@media (min-width: 980px) and (max-width: 1279.98px) { .kal-kopf .lang { display: none; } }
+@media (min-width: 1400px) {
+  .buehne-hinweis { display: block; font-size: .8125rem; line-height: 1.35; white-space: nowrap; }
+  .buehne-hinweis b { display: block; font-weight: 700; }
+}
+
+@media (min-width: 980px) and (max-width: 1179.98px) {
+  /* Tablet quer, kleines Laptopfenster: Überschriften und Knöpfe etwas enger, damit sich nichts überdeckt */
+  .app-marke span { display: none; }
+  .seite-titel { font-size: 1rem; }
+  .buehne-kopf, .buehne-knoepfe { gap: 14px; }
+  .buehne-knoepfe .haupt { padding: 0 12px; }
+  .flaeche { grid-template-columns: 330px minmax(0, 1fr); gap: 0 20px; }
+  .kalender { padding: 0 14px 16px; }
+  .tag-personen { margin: 0 -14px; padding: 0 14px; }
+  .kal-kopf { gap: 0 12px; }
+  .kal-kopf .reiter { gap: 14px; }
+  .kal-marke.ist-lang { font-size: 1.125rem; }
+  .blatt { width: 306px; padding: 12px 14px 14px; }     /* schmaler, damit der gewählte Termin frei bleibt */
+  .kal-werkzeug { gap: 12px; }
+  .kal-nav { flex-wrap: wrap; }
+  .kal-zahlen { order: 3; flex-basis: 100%; margin: -3px 0 11px; text-align: left; }
+  .kal-druck { margin-left: auto; }
+  .tag { --achse: 42px; }
+  .tag-person .lang { display: none; }
+  .tag-person .kurz { display: inline; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buehne { transition: none; }
+  .tipp-finger, .schritt, .blatt, .meldung { animation: none; }
+  .termin.hat-ring::after { animation: none; }
+  .schalter i::after { transition: none; }
+}

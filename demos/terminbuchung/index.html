@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Tag oder Nacht: übernimmt die Wahl der Hauptseite, ohne Wahl gilt Nacht. Farben siehe css/rahmen-mk.css -->
+<meta name="theme-color" content="#1E2148">
+<script>try{if(localStorage.getItem('mk.night')==='0'){document.documentElement.setAttribute('data-mk','tag');document.querySelector('meta[name="theme-color"]').content='#F1E1C5'}}catch(e){}</script>
+<title>Termine online buchen · Demo von Marius König</title>
+<meta name="claude:search" content="Demo von Marius König: Online-Terminbuchung für drei erfundene Betriebe in Musterwil, umschaltbar über Reiter: Coiffeursalon, Garage und Maler. Links bucht man am Handy einen Termin, rechts erscheint er sofort im Kalender des Betriebs. Dort lässt er sich verschieben und absagen, dazu Termine von Hand und Ferien eintragen und die Erinnerung ansehen. Bühne in Rosa, Gelb oder Blau mit schwarzem Handy und weissem Kalender auf nachtblauem Grund.">
+<meta name="description" content="Demo: Kundinnen und Kunden buchen ihren Termin selbst am Handy, der Betrieb sieht ihn sofort im Kalender. Als Coiffeursalon, Garage und Malerbetrieb, mit echter Buchungslogik zum Ausprobieren.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='11' fill='%231E2148'/%3E%3Ctext x='18' y='23.2' text-anchor='middle' font-family='Nunito,sans-serif' font-weight='900' font-size='14.5' fill='%23F5ECDD'%3EMK%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/rahmen.css">
+<link rel="stylesheet" href="css/salon.css">
+<link rel="stylesheet" href="css/rahmen-mk.css">
+</head>
+<body class="mkr-seite">
+
+<!-- Zeichen, die mehrfach vorkommen -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="z-links" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="z-rechts" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="z-zu" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="z-handy" viewBox="0 0 16 16"><path d="M4.5 1.5h7v13h-7z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 12h2" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+
+<a class="sprung" href="#buehne">Direkt zur Demo</a>
+
+<header class="mkr-top">
+  <a class="mkr-brand" href="https://marius-koenig.ch/" aria-label="Marius König, zur Website"><span class="mkr-mark" aria-hidden="true">MK</span><span class="mkr-name">Marius König</span></a>
+  <span class="mkr-demo">Termine online buchen</span>
+  <a class="mkr-go" href="mailto:contact@marius-koenig.ch?subject=Anfrage%20%C3%BCber%20marius-koenig.ch%3A%20so%20etwas%20wie%20%C2%ABTermine%20online%20buchen%C2%BB&amp;body=Hallo%20Marius%0D%0A%0D%0AIch%20habe%20auf%20deiner%20Angebotsinsel%20die%20Demo%20%C2%ABTermine%20online%20buchen%C2%BB%20gesehen%20und%20m%C3%B6chte%20etwas%20%C3%84hnliches%20f%C3%BCr%20meinen%20Betrieb.%0D%0A%0D%0AMein%20Betrieb%3A%0D%0A%0D%0AWas%20ich%20brauche%3A%0D%0A%0D%0ABis%20wann%3A%0D%0A%0D%0ABudget%2C%20falls%20schon%20klar%3A%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A" data-mk-anfrage>Projekt anfragen</a>
+</header>
+
+<main>
+  <section class="auftakt">
+    <h1>Termine, ohne dass das Telefon klingelt.</h1>
+    <p class="mkr-satz">Buche selbst einen Termin und sieh zu, wie er im Kalender des Betriebs landet.<span class="nur-breit"> Ein System, drei Beispiele:</span></p>
+    <div class="beispiele" id="beispiele" role="group" aria-label="Beispiel wählen"></div>
+  </section>
+
+  <section class="buehne" id="buehne" data-schritt="1" aria-label="Demo: Termine online buchen">
+    <div class="buehne-innen">
+      <div class="buehne-kopf">
+        <p class="buehne-hinweis"><b>Demo, erfundener Betrieb.</b> Namen, Termine, Preise: Beispielwerte.</p>
+        <div class="buehne-knoepfe">
+          <button type="button" class="haupt" id="vorfuehren">
+            <svg class="i-start" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11L13.5 8z" fill="currentColor"/></svg>
+            <svg class="i-stopp" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5h9v9h-9z" fill="currentColor"/></svg>
+            <span id="vorfuehren-text">Buchung vorführen</span>
+          </button>
+          <button type="button" class="textknopf" id="zuruecksetzen">Zurücksetzen</button>
+        </div>
+      </div>
+
+      <div class="umschalter" id="umschalter" role="group" aria-label="Seite wählen">
+        <button type="button" id="tab-kundin" aria-pressed="true"><span data-wort="kundin">Kundin</span> <span class="umschalter-neu" id="tab-kundin-neu" hidden>neu</span></button>
+        <button type="button" id="tab-salon" aria-pressed="false"><span data-wort="betrieb">Salon</span> <span class="umschalter-neu" id="tab-salon-neu" hidden></span></button>
+      </div>
+
+      <div class="flaeche" id="flaeche" data-seite="kundin">
+        <div class="seite seite--kundin">
+          <h2 class="seite-titel" data-wort="titel-kundin">Die Kundin bucht am Handy</h2>
+          <div class="handy">
+            <div class="handy-leiste" aria-hidden="true"><span id="handy-uhr">09:41</span><span>beispiel.ch/termin</span></div>
+            <div class="app" id="app">
+              <noscript><p class="ohne-js">Diese Demo braucht JavaScript. Ohne JavaScript siehst du nur den Rahmen.</p></noscript>
+            </div>
+          </div>
+        </div>
+
+        <div class="seite seite--salon">
+          <h2 class="seite-titel" data-wort="titel-betrieb">Der Salon sieht es im Kalender</h2>
+          <p class="seite-demo">Demo: Betrieb, Namen und Termine sind erfunden.</p>
+          <div class="kalender" id="kalender">
+            <noscript><p class="ohne-js">Hier stünde der Kalender. Auch er braucht JavaScript.</p></noscript>
+          </div>
+        </div>
+
+        <div class="tipps">
+          <ul class="legende" aria-label="Legende zum Kalender">
+            <li><i class="farbe"></i>belegt</li>
+            <li><i class="weiss"></i>frei</li>
+            <li><i class="schwarz"></i>neu</li>
+            <li><i class="grau"></i>zu oder vorbei</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#z-handy"/></svg>online gebucht</li>
+            <li class="lang-text"><i class="schraffiert"></i><span data-wort="schraffur">Farbe wirkt ein. In dieser Zeit hat etwas Kurzes Platz.</span></li>
+          </ul>
+          <p><b>Termin antippen</b> zum Verschieben oder Absagen.<span class="nur-maus"> Mit der Maus lässt er sich auch ziehen.</span></p>
+          <p><b>Freie Stelle antippen</b>, wenn jemand anruft: Du trägst den Termin selbst ein.</p>
+          <p><b>Prüf es nach:</b> <span data-wort="probe">Buche eine Zeit und starte gleich eine zweite Buchung bei derselben Person. Die Zeit wird nicht mehr angeboten.</span></p>
+          <p class="tipps-demo"><b>Demo:</b> Betrieb, Namen, Termine und Preise sind erfunden.</p>
+        </div>
+      </div>
+      <p class="sr" id="ansage" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="nutzen" aria-labelledby="nutzen-titel">
+    <h2 id="nutzen-titel">Was das dem Betrieb bringt</h2>
+    <dl class="zeilen">
+      <div><dt>Buchen auch um 22 Uhr</dt><dd>Die Buchungsseite ist immer offen, auch am Sonntag. Verschieben und absagen geht dort ebenso, ohne Anruf. Es braucht keine App und kein Konto, nur den Link auf deiner Website. Bei dir ist es jetzt <span id="nutzen-uhr">gerade</span>, und die Seite oben nimmt Buchungen an.</dd></div>
+      <div><dt>Kein Doppelbuchen</dt><dd>Angeboten wird nur, was wirklich frei ist. Der Kalender rechnet mit Dauer, Pausen, Ruhetag, Ferien und Fahrzeit. Während eine Farbe einwirkt, bleibt Platz für einen kurzen Schnitt. Und ruft doch jemand an, trägst du den Termin selbst ein.</dd></div>
+      <div><dt>Erinnerung automatisch</dt><dd>Am Vortag geht eine Nachricht raus, per SMS oder E-Mail, mit einem Link zum Verschieben oder Absagen. Den Text legst du einmal fest, danach läuft es von selbst. Die Vorschau öffnet im Kalender der Knopf «Erinnerung».</dd></div>
+    </dl>
+  </section>
+
+  <section class="branchen" aria-labelledby="branchen-titel">
+    <h2 id="branchen-titel">Auch für Garage, Praxis und Handwerk</h2>
+    <table class="branchen-tabelle">
+      <thead>
+        <tr><th scope="col">Betrieb</th><th scope="col">Gebucht wird</th><th scope="col">Bei wem oder wo</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Coiffeursalon <button type="button" class="mkr-link" data-betrieb="coiffeur">Oben ansehen</button></th><td data-titel="Gebucht wird">Schneiden, Färben, Föhnen: 15 Minuten bis 3 Stunden</td><td data-titel="Bei wem oder wo">Coiffeuse oder Coiffeur nach Wahl</td></tr>
+        <tr><th scope="row">Garage <button type="button" class="mkr-link" data-betrieb="garage">Oben ansehen</button></th><td data-titel="Gebucht wird">Räder wechseln, 30 Minuten, mit Kontrollschild</td><td data-titel="Bei wem oder wo">Wer gerade frei ist</td></tr>
+        <tr><th scope="row">Handwerk <button type="button" class="mkr-link" data-betrieb="maler">Oben ansehen</button></th><td data-titel="Gebucht wird">Besichtigung vor Ort, 45 Minuten, mit Adresse</td><td data-titel="Bei wem oder wo">Chefin oder Projektleiter, Fahrzeit bleibt frei</td></tr>
+        <tr><th scope="row">Kosmetik und Massage</th><td data-titel="Gebucht wird">Behandlung mit fester Dauer</td><td data-titel="Bei wem oder wo">Kabine oder Person</td></tr>
+        <tr><th scope="row">Physio und andere Praxen</th><td data-titel="Gebucht wird">Erster Termin 45 Minuten, Folgetermin 30 Minuten</td><td data-titel="Bei wem oder wo">Therapeutin oder Therapeut</td></tr>
+        <tr><th scope="row">Fahrschule</th><td data-titel="Gebucht wird">Fahrstunde zu 45 oder 90 Minuten</td><td data-titel="Bei wem oder wo">Fahrlehrerin oder Fahrlehrer, mit Treffpunkt</td></tr>
+      </tbody>
+    </table>
+    <p class="branchen-notiz">Die Demo rechnet mit Personen und fester Fahrzeit. Hebebühne, Kabine oder Treffpunkt sind im echten Auftrag eine Regel mehr.</p>
+  </section>
+
+  <section class="mkr-schluss" aria-labelledby="mkr-schluss-t">
+    <h2 id="mkr-schluss-t">So etwas für deinen Betrieb?</h2>
+    <p>Ich baue dir die Buchung für deinen Betrieb: mit deinen Leistungen, deinen Öffnungszeiten und deinem Team, eingebaut in deine Website oder als eigene kleine Web-App. Von dir brauche ich die Liste der Leistungen mit Dauer und Preis, eure Arbeitszeiten und wer was anbietet. Den Kalender bedienst du im Browser, am Handy wie am PC im Geschäft.</p>
+    <div class="mkr-acts"><a class="mkr-go" href="mailto:contact@marius-koenig.ch?subject=Anfrage%20%C3%BCber%20marius-koenig.ch%3A%20so%20etwas%20wie%20%C2%ABTermine%20online%20buchen%C2%BB&amp;body=Hallo%20Marius%0D%0A%0D%0AIch%20habe%20auf%20deiner%20Angebotsinsel%20die%20Demo%20%C2%ABTermine%20online%20buchen%C2%BB%20gesehen%20und%20m%C3%B6chte%20etwas%20%C3%84hnliches%20f%C3%BCr%20meinen%20Betrieb.%0D%0A%0D%0AMein%20Betrieb%3A%0D%0A%0D%0AWas%20ich%20brauche%3A%0D%0A%0D%0ABis%20wann%3A%0D%0A%0D%0ABudget%2C%20falls%20schon%20klar%3A%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A" data-mk-anfrage>Projekt anfragen</a><span>oder per E-Mail: <a href="mailto:contact@marius-koenig.ch">contact@marius-koenig.ch</a></span></div>
+  </section>
+</main>
+
+<footer class="mkr-fuss">
+  <p>Demo von Marius König · Inhalte erfunden · mit KI-Assistenten gebaut, Konzept und Prüfung von mir</p>
+  <!-- Vorschlag, erst einblenden, wenn Impressum und Datenschutz auf marius-koenig.ch online sind (Marius entscheidet):
+  <nav class="mkr-recht" aria-label="Rechtliches"><a href="https://marius-koenig.ch/#impressum">Impressum</a><a href="https://marius-koenig.ch/#datenschutz">Datenschutz</a></nav>
+  -->
+</footer>
+
+<div id="druck"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

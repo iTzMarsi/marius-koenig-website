@@ -1,0 +1,507 @@
+/* Schreinerei Tannbühler · neue Seite
+   Schwarz auf Weiss, eine Schrift (Archivo, OFL, lokal), zwölf Spalten, Haarlinien statt Kästen.
+   Eine Akzentfarbe: Rot für «jetzt offen», für das Möbel in der Offertzeichnung und für Fehlermeldungen. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --weiss: #FFFFFF;
+  --schwarz: #000000;
+  --grau: #666666;      /* kleine Angaben */
+  --linie: #D0D0D0;     /* Haarlinien in Listen und Tabellen */
+  --rot: #D4121C;       /* die eine Akzentfarbe */
+  --rand: 16px;         /* Seitenrand */
+  --spalt: 16px;        /* Abstand zwischen den Spalten */
+  --satz: 1360px;       /* grösste Satzbreite: kein Foto wird breiter gezeigt, als es Pixel hat */
+  --kopf-hoehe: 56px;
+  --abstand: 4.5rem;    /* zwischen den Abschnitten */
+  --klein: .9375rem;
+}
+@media (min-width: 700px) {
+  :root { --rand: 32px; --spalt: 20px; --abstand: 6.5rem; }
+}
+@media (min-width: 1100px) {
+  :root { --rand: 40px; --spalt: 24px; --kopf-hoehe: 64px; --abstand: 9rem; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--kopf-hoehe) + 20px);
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* Im Vergleich ohne Bildlaufleiste, sonst wäre die Seite schmaler als die alte. Beim Ausprobieren zeigt sie ihre eigene. */
+html.eingebettet:not(.ausprobieren) { scrollbar-width: none; }
+html.eingebettet:not(.ausprobieren)::-webkit-scrollbar { display: none; }
+html:has(dialog[open]) { overflow: hidden; }
+
+body {
+  margin: 0;
+  background: var(--weiss);
+  color: var(--schwarz);
+  font-family: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+@media (min-width: 1100px) { body { font-size: 1.125rem; } }
+
+h1, h2, h3, p, ul, dl, dt, dd, figure, fieldset, legend, table, address { margin: 0; padding: 0; }
+h1, h2, h3 { font-weight: 400; }
+ul { list-style: none; }
+address { font-style: normal; }
+fieldset { border: 0; min-width: 0; }
+img, svg { display: block; }
+a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+button, input, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+strong, b { font-weight: 600; }
+
+:focus-visible { outline: 2px solid var(--schwarz); outline-offset: 3px; }
+main:focus { outline: none; }
+
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Satzspiegel und Raster */
+.innen { max-width: calc(var(--satz) + 2 * var(--rand)); margin-inline: auto; padding-inline: var(--rand); }
+.raster { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--spalt); }
+
+/* Jeder Abschnitt beginnt mit einer schwarzen Linie über die ganze Satzbreite */
+.abschnitt { padding-top: 1.25rem; border-top: 1px solid var(--schwarz); }
+
+/* Grosse Überschrift der Abschnitte */
+.leistungen h2, .werkstatt-text h2, .offerte-kopf h2, .detail-text h2 {
+  font-size: clamp(1.75rem, 3.3vw, 2.75rem); line-height: 1.08; letter-spacing: -.02em; text-wrap: balance;
+}
+
+/* ---------- Demo-Hinweis und Sprunglink ---------- */
+.demo-hinweis {
+  padding: .4rem max(var(--rand), calc((100% - var(--satz)) / 2));
+  background: #F2F2F2; color: #444444;
+  font-size: .8125rem; line-height: 1.4;
+}
+@media (min-width: 1000px) { .demo-hinweis { display: flex; justify-content: space-between; gap: 1.5rem; } }
+.demo-hinweis a { white-space: nowrap; }
+.eingebettet .demo-hinweis { display: none; }
+.sprung { position: absolute; left: var(--rand); top: -5rem; z-index: 50; padding: .7rem 1rem; background: var(--schwarz); color: var(--weiss); }
+.sprung:focus { top: .5rem; outline-offset: 2px; }
+
+/* ---------- Kopf ---------- */
+.kopf { position: sticky; top: 0; z-index: 20; background: var(--weiss); border-bottom: 1px solid var(--schwarz); }
+.kopf-innen { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; min-height: var(--kopf-hoehe); }
+.marke-zeichen { flex: none; width: 24px; height: 24px; }
+.marke-name.eigen { white-space: normal; line-height: 1.12; text-wrap: balance; }   /* Vorschau mit eigenem Namen: darf umbrechen */
+/* Vorschau mit eigener Farbe (zeig.js setzt --eigen): Zeichen, Knopf und gewählte Felder. Die Zeichnung bleibt rot, so steht es in ihrer Legende. */
+html.farbig .marke-zeichen { fill: var(--eigen); }
+html.farbig .knopf:not(.knopf-linie) { background: var(--eigen); border-color: var(--eigen); }
+@media (hover: hover) { html.farbig .knopf:not(.knopf-linie):hover { background: var(--weiss); color: var(--eigen); } }
+html.farbig .wahl input:checked + span { background: var(--eigen); }
+.marke {
+  display: inline-flex; align-items: center; gap: .65rem; min-height: 44px; margin-right: auto;
+  font-weight: 600; letter-spacing: -.012em; white-space: nowrap; text-decoration: none;
+}
+.kopf-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.kopf-tel { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; white-space: nowrap; }
+.menue-knopf {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0;
+  background: none; border: 0; cursor: pointer; font-weight: 500;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em;
+}
+@media (max-width: 999px) {
+  /* Am Handy: Name, Telefon, Menü. Das Menü klappt als Liste unter dem Kopf auf. */
+  .kopf-tel { order: 2; }
+  .menue-knopf { order: 3; }
+  .kopf-nav { order: 4; display: flex; flex-wrap: wrap; gap: 0 1.25rem; width: 100%; } /* ohne Skript: offen unter dem Namen */
+  .mit-skript .kopf-nav { display: none; }
+  .mit-skript .kopf-nav.ist-offen {
+    display: flex; flex-direction: column; flex-wrap: nowrap; gap: 0;
+    position: absolute; left: 0; right: 0; top: 100%; width: auto;
+    padding: 0 var(--rand) .5rem;
+    background: var(--weiss); border-block: 1px solid var(--schwarz);
+  }
+  .mit-skript .kopf-nav.ist-offen a { min-height: 50px; border-top: 1px solid var(--linie); }
+  .mit-skript .kopf-nav.ist-offen a:first-child { border-top: 0; }
+}
+@media (max-width: 999px) {
+  /* Mit Skript bleibt der Kopf eine Zeile: Name, Telefon, Menü */
+  .mit-skript .kopf-innen { flex-wrap: nowrap; }
+}
+@media (max-width: 449px) {
+  .marke { gap: .5rem; }
+  .marke-zeichen { width: 20px; height: 20px; }
+  .marke, .kopf-tel, .menue-knopf { font-size: 1rem; }
+  .kopf-innen { column-gap: .75rem; }
+}
+@media (max-width: 389px) {
+  .marke-zeichen { display: none; }   /* Name, Telefon und Menü gehen vor */
+  .marke, .kopf-tel, .menue-knopf { font-size: .9375rem; }
+  .kopf-innen { column-gap: .7rem; }
+}
+@media (min-width: 1000px) {
+  .menue-knopf { display: none; }
+  .kopf-nav { display: flex; gap: 1.75rem; margin-right: 1.5rem; }
+  .kopf-nav, .kopf-tel { font-size: 1rem; }
+  .marke { font-size: 1.0625rem; }
+  .marke-zeichen { width: 26px; height: 26px; }
+}
+
+/* ---------- Knopf ---------- */
+.knopf {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: .25rem 1.5rem;
+  background: var(--schwarz); color: var(--weiss); border: 1px solid var(--schwarz); border-radius: 0;
+  font-weight: 500; line-height: 1.2; text-decoration: none; cursor: pointer;
+}
+.knopf-linie { background: var(--weiss); color: var(--schwarz); }
+
+/* ---------- Auftakt ---------- */
+.auftakt { padding-block: 1.5rem 1.75rem; }
+.auftakt h1 {
+  grid-column: 1 / -1;
+  font-size: clamp(2rem, 5vw, 4.5rem); line-height: 1.04; letter-spacing: -.028em;
+  text-wrap: balance;
+}
+.angaben { grid-column: 1 / -1; margin-top: 1.25rem; }
+.status { display: flex; align-items: flex-start; gap: .6rem; }
+.status strong { font-weight: 600; }
+#status-neben, .status-zeiten { display: inline-block; } /* brechen als Ganzes um, nicht mitten im Satz */
+#status-neben { text-wrap: balance; } /* kein einzelnes «Uhr» auf der letzten Zeile */
+.status-punkt {
+  position: relative; flex: none; overflow: hidden;
+  width: .6875rem; height: .6875rem; margin-top: calc((1.5em - .6875rem) / 2);
+  border: 1.5px solid var(--schwarz); border-radius: 50%;
+}
+/* Der Punkt sagt es mit der Form, nicht nur mit der Farbe: gefüllt = offen, halb = Mittagspause, leer = geschlossen */
+.status[data-zustand="unbekannt"] .status-punkt { display: none; }
+.status[data-zustand="offen"] .status-punkt { background: var(--rot); border-color: var(--rot); }
+.status[data-zustand="pause"] .status-punkt::before { content: ""; position: absolute; inset: 0 50% 0 0; background: var(--schwarz); }
+.angaben .knopf { width: 100%; margin-top: 1rem; }
+
+@media (min-width: 900px) {
+  /* Zwei Zeilen über neun Spalten, rechts in drei Spalten Status und Knopf: So bleibt der erste Schirm dem Foto */
+  .auftakt { padding-block: clamp(2.25rem, 3.9vw, 3.75rem) clamp(1.75rem, 2.8vw, 2.75rem); }
+  .auftakt h1 { grid-column: 1 / span 9; }
+  .zeile { display: block; }
+  .angaben { grid-column: 10 / -1; align-self: end; margin-top: 0; }
+  .status strong { display: block; }
+  .angaben .knopf { margin-top: .9rem; }
+}
+
+/* ---------- Arbeiten ---------- */
+.arbeiten-kopf {
+  display: grid; grid-template-columns: auto 1fr; grid-template-areas: "titel filter" "hinweis hinweis";
+  align-items: center; column-gap: 1.5rem;
+  border-top: 1px solid var(--schwarz);
+}
+.arbeiten-kopf h2 { grid-area: titel; font-size: inherit; font-weight: 600; }
+.arbeiten-hinweis { grid-area: hinweis; padding-bottom: .75rem; color: var(--grau); font-size: var(--klein); }
+.nur-schmal { display: none; }
+.filter { grid-area: filter; justify-self: end; display: flex; gap: 1.25rem; }
+@media (min-width: 1200px) {
+  .arbeiten-kopf { grid-template-columns: auto 1fr auto; grid-template-areas: "titel hinweis filter"; }
+  .arbeiten-hinweis { padding-bottom: 0; }
+}
+.filter-knopf {
+  min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer;
+  color: var(--grau);
+}
+.filter-knopf[aria-pressed="true"] {
+  color: var(--schwarz);
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em;
+}
+@media (max-width: 699px) {
+  /* Am Handy steht nur die Filterzeile über dem ersten Bild, darunter ein kurzer Hinweis */
+  .arbeiten-kopf { grid-template-columns: 1fr; grid-template-areas: "filter" "hinweis"; }
+  .arbeiten-kopf h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .filter { justify-self: start; }
+  .nur-breit { display: none; }
+  .nur-schmal { display: inline; }
+}
+
+.galerie {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--spalt);
+}
+.arbeiten-kopf + .galerie { margin-top: .25rem; }
+/* Jede Arbeit belegt zwei Zeilen des Rasters (Bild, Text). So stehen Bilder und Texte einer Reihe auf gleicher Höhe. */
+.projekt { grid-column: 1 / -1; grid-row: span 2; display: grid; grid-template-rows: subgrid; }
+.projekt-knopf {
+  grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; row-gap: 0;
+  width: 100%; padding: 0; background: none; border: 0; border-radius: 0;
+  text-align: left; cursor: pointer;
+}
+.projekt-bild { display: block; align-self: stretch; overflow: hidden; background: #EDEDED; aspect-ratio: 4 / 3; }
+.projekt-bild picture { display: contents; }
+.projekt-bild img { width: 100%; height: 100%; object-fit: cover; }
+.projekt-text { display: block; padding: .7rem 0 2.25rem; }
+.projekt-zeile { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-weight: 500; }
+.projekt-jahr { flex: none; }
+.projekt-meta { display: block; color: var(--grau); font-size: var(--klein); }
+@media (min-width: 700px) {
+  .projekt-text { padding-bottom: 3.5rem; }
+  .projekt:last-child .projekt-text, .projekt:nth-last-child(2) .projekt-text { padding-bottom: 0; }
+  .projekt-gross { grid-column: span 12; }
+  .projekt-gross .projekt-bild { aspect-ratio: 2 / 1; }
+  .projekt-breit { grid-column: span 7; }
+  .projekt-hoch { grid-column: span 5; }
+  .projekt-hoch .projekt-bild { aspect-ratio: 742 / 789; }
+}
+
+/* ---------- Leistungen ---------- */
+.leistungen { padding-top: var(--abstand); }
+.leistungen h2 { grid-column: 1 / -1; }
+.leistungen-liste { grid-column: 1 / -1; margin-top: 1.5rem; border-bottom: 1px solid var(--linie); }
+.leistungen-liste > div { padding-block: 1rem 1.25rem; border-top: 1px solid var(--linie); }
+.leistungen-liste dt { font-size: 1.375rem; line-height: 1.2; letter-spacing: -.012em; }
+.leistungen-liste dd { margin-top: .35rem; max-width: 38em; }
+@media (min-width: 900px) {
+  .leistungen h2 { grid-column: 1 / span 4; }
+  .leistungen-liste { grid-column: 5 / -1; margin-top: 0; display: grid; grid-template-columns: subgrid; }
+  .leistungen-liste > div { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding-block: 1.15rem 1.5rem; }
+  .leistungen-liste > div:first-child { padding-top: 0; border-top: 0; } /* die Linie des Abschnitts steht schon darüber */
+  .leistungen-liste dt { grid-column: span 3; font-size: 1.625rem; }
+  .leistungen-liste dd { grid-column: span 5; margin-top: .2rem; }
+}
+
+/* ---------- Werkstatt ---------- */
+.werkstatt { padding-top: var(--abstand); }
+.werkstatt-bild { grid-column: 1 / -1; }
+.werkstatt-bild img { width: 100%; height: auto; }
+.werkstatt-bild figcaption { margin-top: .7rem; color: var(--grau); font-size: var(--klein); }
+.werkstatt-text { grid-column: 1 / -1; margin-top: 2.25rem; }
+.werkstatt-text p { margin-top: 1rem; max-width: 36em; }
+.team { width: 100%; max-width: 30rem; margin-top: 1.75rem; border-collapse: collapse; border-bottom: 1px solid var(--linie); font-size: var(--klein); }
+.team th, .team td { padding: .55rem 0; border-top: 1px solid var(--linie); text-align: left; vertical-align: top; font-weight: 400; }
+.team tr:first-child th, .team tr:first-child td { border-top-color: var(--schwarz); }
+.team th { padding-right: 1rem; font-weight: 500; white-space: nowrap; }
+.team td { color: var(--grau); }
+@media (min-width: 900px) {
+  .werkstatt-bild { grid-column: 1 / span 7; }
+  .werkstatt-text { grid-column: 9 / -1; margin-top: 0; }
+}
+
+/* ---------- Offerte ---------- */
+.offerte-bereich { padding-top: var(--abstand); }
+.offerte { row-gap: 2rem; }
+.offerte > * { grid-column: 1 / -1; max-width: 36rem; } /* einspaltig: Formular nicht breiter als eine gute Zeile */
+.offerte-kopf p { margin-top: 1rem; max-width: 34em; }
+
+.gruppe legend { margin-bottom: .6rem; font-weight: 600; }
+.wahl { display: grid; grid-template-columns: 1fr 1fr; padding: 0 1px 1px 0; }
+.wahl label { position: relative; display: grid; margin: 0 -1px -1px 0; } /* grid: Das Feld füllt die Zeile, auch wenn der Nachbar zwei Zeilen Text hat */
+.wahl label:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.wahl input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.wahl span {
+  display: flex; align-items: center; gap: .6rem;
+  min-height: 50px; padding: .4rem .8rem;
+  background: var(--weiss); border: 1px solid var(--schwarz);
+  line-height: 1.2;
+}
+.wahl input:checked + span { background: var(--schwarz); color: var(--weiss); }
+.wahl input:focus-visible + span { position: relative; z-index: 1; outline: 2px solid var(--schwarz); outline-offset: 3px; }
+@media (min-width: 520px) {
+  .wahl { grid-template-columns: repeat(3, 1fr); }
+  .wahl label:last-child:nth-child(odd) { grid-column: span 2; }
+}
+
+/* Holzmuster: Ausschnitte aus den Fotos der Arbeiten */
+.muster { flex: none; width: 30px; height: 30px; border: 1px solid var(--schwarz); background: var(--weiss) center / cover no-repeat; }
+.muster-eiche { background-image: url("bilder/holz-eiche-96.webp"); }
+.muster-esche { background-image: url("bilder/holz-esche-96.webp"); }
+.muster-nussbaum { background-image: url("bilder/holz-nussbaum-96.webp"); }
+.muster-offen { /* ein Strich von Ecke zu Ecke: noch kein Holz gewählt */
+  background-image: linear-gradient(to top right, transparent calc(50% - .6px), var(--schwarz) calc(50% - .6px), var(--schwarz) calc(50% + .6px), transparent calc(50% + .6px));
+}
+.wahl input:checked + span .muster { border-color: var(--weiss); }
+
+.regler-zeile {
+  display: grid; grid-template-columns: 3.75rem 1fr 4.75rem; align-items: center; gap: .75rem;
+  min-height: 52px; border-top: 1px solid var(--linie);
+}
+.regler-zeile:first-of-type { border-top-color: var(--schwarz); }
+.regler-zeile:last-child { border-bottom: 1px solid var(--linie); }
+.regler-zeile output { text-align: right; font-weight: 600; }
+.regler-zeile input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer;
+}
+.regler-zeile input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: var(--schwarz); border-radius: 0; }
+.regler-zeile input[type="range"]::-moz-range-track { height: 2px; background: var(--schwarz); border-radius: 0; }
+.regler-zeile input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 14px; height: 28px; margin-top: -13px;
+  background: var(--schwarz); border: 0; border-radius: 0;
+}
+.regler-zeile input[type="range"]::-moz-range-thumb { width: 14px; height: 28px; background: var(--schwarz); border: 0; border-radius: 0; }
+.regler-zeile input[type="range"]:focus-visible { outline: 2px solid var(--schwarz); outline-offset: 0; }
+
+/* Zeichnung: Rot ist das neue Möbel, Schwarz sind Boden und Masse, Grau ist die Person als Massstab */
+.offerte-plan { border-top: 1px solid var(--schwarz); } /* einspaltig trennt die Linie Auswahl und Zeichnung */
+.zeichnung { width: 100%; height: auto; }
+.z-boden, .z-teil, .z-fach, .z-fuge, .z-griff, .z-mass { vector-effect: non-scaling-stroke; } /* Striche bleiben am Handy gleich dick */
+.z-boden { fill: none; stroke: var(--schwarz); stroke-width: 1; }
+.z-teil { fill: var(--weiss); stroke: var(--rot); stroke-width: 1.5; stroke-linejoin: miter; }
+.z-fach { fill: var(--weiss); stroke: var(--rot); stroke-width: 1; }
+.z-fuge { fill: none; stroke: var(--rot); stroke-width: 1; }
+.z-griff { fill: none; stroke: var(--rot); stroke-width: 2.5; }
+.z-mass { fill: none; stroke: var(--schwarz); stroke-width: 1; }
+/* Die Schriftgrösse setzt seite.js je nach Breite der Zeichnung (font-size am Element) */
+.z-mass-text { font-family: "Archivo", Arial, sans-serif; font-weight: 500; fill: var(--schwarz); font-variant-numeric: tabular-nums; }
+.z-person { fill: #E0E0E0; stroke: none; }
+.z-person-leib { stroke: #E0E0E0; stroke-linejoin: round; }
+.z-person-text { font-family: "Archivo", Arial, sans-serif; fill: var(--grau); }
+.plan-leer { padding-block: 1.25rem 2.5rem; max-width: 30em; color: var(--grau); }
+.schriftfeld {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .5rem 1rem;
+  padding-top: .7rem; border-top: 1px solid var(--schwarz);
+  font-size: var(--klein); line-height: 1.35;
+}
+.sf-was { display: flex; align-items: center; gap: .6rem; }
+.sf-was b { font-weight: 600; }
+.sf-masse { font-weight: 600; text-align: right; white-space: nowrap; }
+.sf-legende { grid-column: 1 / -1; color: var(--grau); }
+
+.feld + .feld { margin-top: 1rem; }
+.feld label { display: block; margin-bottom: .35rem; font-weight: 500; }
+.feld small { color: var(--grau); font-size: var(--klein); font-weight: 400; }
+.offerte input[type="text"], .offerte textarea {
+  display: block; width: 100%; min-height: 50px; padding: .65rem .75rem;
+  background: var(--weiss); border: 1px solid var(--schwarz); border-radius: 0;
+}
+.offerte textarea { resize: vertical; line-height: 1.45; }
+.offerte ::placeholder { color: #6B6B6B; opacity: 1; }
+.offerte [aria-invalid="true"] { border: 2px solid var(--rot); padding: calc(.65rem - 1px) calc(.75rem - 1px); }
+.fehler { margin-top: .4rem; color: var(--rot); font-size: var(--klein); font-weight: 500; }
+.offerte-senden { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.5rem; margin-top: 1.5rem; }
+.offerte-senden p { max-width: 19em; color: var(--grau); font-size: var(--klein); line-height: 1.4; }
+@media (max-width: 519px) { .offerte-senden .knopf { width: 100%; } }
+
+.am-stueck { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+.offerte.gesendet > :not(.offerte-kopf):not(.offerte-fertig), .offerte.gesendet .offerte-kopf p { display: none; }
+.offerte-fertig { outline: none; }
+.offerte-fertig h3 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.012em; }
+.offerte-fertig p { margin-top: .75rem; }
+.demo-zeile { padding-block: .7rem; border-block: 1px solid var(--linie); font-size: var(--klein); }
+.offerte-fertig .knopf { margin-top: 1.25rem; }
+
+/* So käme die Anfrage an: eine E-Mail, sachlich gesetzt */
+.mail { margin-top: 2rem; border: 1px solid var(--schwarz); }
+.mail dl { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+.mail dt { padding-right: 1.25rem; color: var(--grau); }
+.mail dd { overflow-wrap: anywhere; }
+.mail-kopf { padding: .75rem 1rem; background: #F2F2F2; font-size: .875rem; line-height: 1.55; }
+.mail-kopf dt { color: #5C5C5C; }
+.offerte-fertig .mail-betreff { margin: 0; padding: .75rem 1rem .8rem; border-block: 1px solid var(--schwarz); font-weight: 600; line-height: 1.35; }
+.mail .zeichnung { padding: .75rem .5rem 0; }
+.mail-inhalt { margin: .25rem 1rem 1rem; border-top: 1px solid var(--linie); font-size: var(--klein); }
+.mail-inhalt dt, .mail-inhalt dd { padding-block: .45rem; border-bottom: 1px solid var(--linie); }
+
+@media (min-width: 900px) {
+  .offerte { row-gap: 2.25rem; }
+  .offerte > * { grid-column: 1 / span 5; max-width: none; }
+  .offerte-plan { grid-column: 7 / -1; grid-row: 1 / span 5; align-self: start; position: sticky; top: calc(var(--kopf-hoehe) + 1.5rem); border-top: 0; }
+  /* Nach dem Absenden: links der Dank, rechts die E-Mail */
+  .offerte > .offerte-fertig { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: start; }
+  .fertig-text { grid-column: 1 / span 5; }
+  .offerte-fertig .mail { grid-column: 7 / -1; margin-top: 0; }
+  .offerte.gesendet .offerte-kopf { grid-column: 1 / -1; }
+}
+
+/* ---------- Kontakt ---------- */
+.kontakt { padding-top: var(--abstand); }
+.kontakt-wege, .kontakt-zeiten { grid-column: 1 / -1; }
+.kontakt h2, .zeiten-titel { font-size: inherit; font-weight: 600; }
+.kontakt-gross { margin-top: .5rem; font-size: clamp(1.875rem, 5vw, 4.25rem); line-height: 1.12; letter-spacing: -.028em; }
+.kontakt-gross a { display: block; width: fit-content; text-decoration: none; }
+.kontakt address { margin-top: 1.75rem; }
+.kontakt-notiz { margin-top: 1rem; max-width: 30em; color: var(--grau); }
+.kontakt-zeiten { margin-top: 2.5rem; }
+.zeiten { width: 100%; max-width: 30rem; margin-top: .6rem; border-collapse: collapse; border-bottom: 1px solid var(--linie); }
+.zeiten th, .zeiten td { padding: .55rem 0; border-top: 1px solid var(--linie); text-align: left; font-weight: 400; }
+.zeiten tr:first-child th, .zeiten tr:first-child td { border-top-color: var(--schwarz); }
+.zeiten td { padding-left: 1rem; text-align: right; white-space: nowrap; }
+.zeiten tr.ist-heute th, .zeiten tr.ist-heute td { font-weight: 600; }
+.zeiten tr.ist-heute th::after { content: ", heute"; }
+/* Feiertag oder Betriebsferien: Die Zeiten der Zeile gelten heute nicht */
+.zeiten tr.ist-zu th::after { content: ", heute geschlossen"; }
+.zeiten tr.ist-zu td { font-weight: 400; color: var(--grau); text-decoration: line-through; }
+.zeiten-zu { max-width: 30rem; margin-top: .9rem; color: var(--grau); font-size: var(--klein); }
+@media (min-width: 900px) {
+  .kontakt-wege { grid-column: 1 / span 6; }
+  .kontakt-zeiten { grid-column: 8 / -1; margin-top: 0; }
+  .zeiten { max-width: none; font-size: var(--klein); }
+  .team { max-width: none; }
+}
+@media (min-width: 1200px) {
+  .kontakt-wege { grid-column: 1 / span 7; }
+  .kontakt-zeiten { grid-column: 9 / -1; }
+}
+
+/* ---------- Fuss ---------- */
+.fuss { margin-top: var(--abstand); padding-block: 1.25rem 2.25rem; border-top: 1px solid var(--schwarz); font-size: var(--klein); }
+.fuss-innen { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 2rem; }
+.fuss-platzhalter { color: var(--grau); }
+
+/* ---------- Arbeit im Detail: füllt den ganzen Schirm ---------- */
+.detail {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: var(--weiss); color: var(--schwarz);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.detail::backdrop { background: var(--weiss); }
+.detail-leiste { position: sticky; top: 0; z-index: 2; background: var(--weiss); border-bottom: 1px solid var(--schwarz); }
+.detail-leiste-innen { display: flex; align-items: center; gap: 1.25rem; min-height: var(--kopf-hoehe); }
+.detail-zaehler { margin-right: auto; font-weight: 600; white-space: nowrap; }
+.detail-blaettern { display: flex; }
+.detail-leiste button {
+  min-width: 44px; min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em;
+}
+.pfeil { display: grid; place-items: center; }
+.pfeil svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.pfeil:disabled { color: var(--linie); cursor: default; }
+.detail-inhalt { row-gap: 1.5rem; padding-block: 1rem 3rem; }
+.detail-bild, .detail-text { grid-column: 1 / -1; }
+.detail-bild { background: var(--weiss); }
+.detail-bild img { width: 100%; max-width: var(--original, 100%); height: auto; } /* nie breiter als das Original */
+.detail-text p { margin-top: 1rem; max-width: 36em; }
+.detail-text dl { display: grid; grid-template-columns: auto 1fr; margin-top: 1.5rem; border-bottom: 1px solid var(--linie); font-size: var(--klein); }
+.detail-text dt, .detail-text dd { padding: .55rem 0; border-top: 1px solid var(--linie); }
+.detail-text dt:first-of-type, .detail-text dd:first-of-type { border-top-color: var(--schwarz); }
+.detail-text dt { padding-right: 1.5rem; color: var(--grau); }
+.detail-text .knopf { margin-top: 1.5rem; }
+.detail-text .detail-notiz { margin-top: .75rem; color: var(--grau); font-size: var(--klein); }
+@media (max-width: 479px) {
+  .detail-leiste-innen { gap: .5rem; }
+}
+@media (min-width: 900px) {
+  .detail-inhalt { padding-block: 1.5rem 4rem; }
+  .detail-bild { grid-column: 1 / span 8; }
+  .detail-bild img { width: auto; max-width: min(100%, var(--original, 100%)); max-height: calc(100vh - var(--kopf-hoehe) - 3rem); }
+  .detail-text { grid-column: 9 / -1; }
+}
+
+/* ---------- Zeiger über einem Ziel ----------
+   Nur für Geräte mit Maus: Am Handy bliebe der Zustand nach dem Antippen sonst kleben. */
+@media (hover: hover) {
+  a:hover { text-decoration-thickness: 2px; }
+  .kopf-nav a:hover { text-decoration: underline; }
+  .knopf:hover { background: var(--weiss); color: var(--schwarz); }
+  .knopf-linie:hover { background: var(--schwarz); color: var(--weiss); }
+  .filter-knopf:hover { color: var(--schwarz); }
+  .projekt-knopf:hover .projekt-titel { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .wahl input:hover + span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .kontakt-gross a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
+  .detail-leiste button:hover { text-decoration-thickness: 2px; }
+  .pfeil:hover svg { stroke-width: 2.25; }
+  .pfeil:disabled:hover svg { stroke-width: 1.5; }
+}

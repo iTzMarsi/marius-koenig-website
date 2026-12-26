@@ -1,0 +1,132 @@
+/* lokal.css
+   Der Bildschirm im Lokal über das ganze Fenster: im Vollbild oder im eigenen Fenster am Fernseher.
+   Drei Seiten lösen sich ab: das Menü (.tv-bild, steht in spule.css), ein Gericht über den ganzen Schirm
+   (.tv-gericht) und die Woche als fünf Bahnen (.tv-woche). Beim Wechsel fährt ein Schiffchen über den Schirm
+   und zieht die neue Seite nach, wie am Webstuhl. Ablauf und Bedienung: js/lokal.js.
+   Masse wie überall in --u, einem Hundertstel der Breite. Das Kleid der Bäckerei steht in schnuerli.css. */
+
+/* ---------- Gemeinsamer Kopf der grossen Seiten ---------- */
+
+.tv-seite {
+  --papier: #FFFDF8;
+  --marke-papier: var(--faden);
+  display: flex; flex-direction: column;
+  color: var(--papier);
+  overflow: hidden;
+}
+.ts-kopf { flex: none; display: flex; align-items: center; gap: calc(2.6 * var(--u)); }
+.ts-kopf .tv-haus { margin-right: auto; font-size: calc(1.75 * var(--u)); }
+.ts-kopf .tv-haus .marke { width: calc(3.8 * var(--u)); height: calc(3.8 * var(--u)); --faden: var(--marke-faden, var(--papier)); }
+.ts-kopf .tv-zeit { font-size: calc(1.75 * var(--u)); }
+.ts-kopf .tv-uhr { margin-left: 0; font-size: calc(4.2 * var(--u) * var(--gk)); }
+
+/* ---------- Ein Gericht ---------- */
+
+.tv-gericht { padding: calc(3 * var(--u)) calc(4.2 * var(--u)) calc(3 * var(--u)); background: var(--faden); }
+.tg-mitte { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.tg-art { font-style: italic; font-weight: 500; font-size: calc(2.5 * var(--u)); line-height: 1.2; }
+.tg-name {
+  margin: calc(1 * var(--u)) 0 0 calc(-.2 * var(--u));
+  font-family: var(--gross); font-weight: 400; line-height: .94;
+  text-wrap: balance;
+}
+.tg-zusatz { font-weight: 500; font-size: calc(3.2 * var(--u)); line-height: 1.2; text-wrap: balance; }
+.tg-fuss { flex: none; display: flex; align-items: flex-end; justify-content: space-between; gap: calc(4 * var(--u)); margin-bottom: calc(2.4 * var(--u)); }
+.tg-klein { margin-top: calc(.5 * var(--u)); font-style: italic; font-size: calc(1.95 * var(--u)); line-height: 1.5; }
+.tg-klein b { font-weight: 700; }
+.tg-preis { flex: none; font-family: var(--gross); font-size: calc(12.5 * var(--u) * var(--gp)); line-height: .78; white-space: nowrap; }
+.tg-preis span { margin-right: calc(1 * var(--u)); font: 800 calc(2 * var(--u))/1 var(--lese); letter-spacing: .08em; vertical-align: calc(.35 * var(--u)); }
+.tv-gericht .webkante { --faden: var(--papier); }
+
+/* ---------- Die Woche ---------- */
+
+.tv-woche { --marke-papier: #13152B; background: #13152B; }
+.tv-woche .ts-kopf { padding: calc(2.6 * var(--u)) calc(3.2 * var(--u)) calc(2.2 * var(--u)) calc(1.7 * var(--u)); }
+.tv-woche .ts-kopf .tv-haus .marke { --faden: var(--marke-faden, var(--papier)); }
+.tw-bahnen { flex: 1; min-height: 0; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.tw-bahn {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; min-width: 0;
+  padding: calc(2.1 * var(--u)) calc(1.7 * var(--u)) calc(2 * var(--u));
+  background: var(--faden); color: #FFFDF8;
+}
+.tw-bahn.ist-vorbei { background: color-mix(in srgb, var(--faden) 38%, #13152B); color: #C9CBDD; }
+.tw-bahn.ist-gewaehlt { background: var(--hell); color: #13152B; }
+.tw-bahn.ist-zu { background: #262941; color: #DADBE8; }
+.tw-wt { font-family: var(--gross); line-height: .95; white-space: nowrap; }
+.tw-datum { margin-top: calc(.7 * var(--u)); font-style: italic; font-weight: 500; font-size: calc(1.6 * var(--u)); line-height: 1.2; }
+.tw-gaenge { flex: none; margin: calc(4.6 * var(--u)) 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: calc(2.4 * var(--u)); }
+.tw-gang + .tw-gang { padding-top: calc(2.3 * var(--u)); border-top: calc(.12 * var(--u)) solid color-mix(in srgb, currentColor 42%, transparent); }
+.tw-art { font-style: italic; font-size: calc(1.35 * var(--u)); line-height: 1.2; }
+.tw-name { margin-top: calc(.5 * var(--u)); font-family: var(--gross); line-height: 1.04; }
+.tw-preis { margin-top: calc(.7 * var(--u)); font-family: var(--gross); font-size: calc(2.5 * var(--u) * var(--gp)); line-height: 1; }
+.tw-zu { margin-top: calc(4.6 * var(--u)); font-family: var(--gross); font-size: calc(3.6 * var(--u) * var(--gk)); line-height: 1; }
+.tw-grund, .tw-folgt { margin-top: calc(1 * var(--u)); font-style: italic; font-size: calc(1.7 * var(--u)); line-height: 1.3; }
+.tw-folgt { margin-top: calc(4.6 * var(--u)); }
+
+/* ---------- Der Schirm ---------- */
+
+.lokal {
+  --tinte: #F5ECDD; --auf-tinte: #1B1E42; --mk-sh: none;
+  position: fixed; inset: 0; z-index: 90;
+  display: grid; place-items: center;
+  background: #000; color: var(--tinte);
+  overflow: hidden;
+}
+.lokal.ist-still { cursor: none; }
+.lokal-schirm {
+  position: relative; flex: none;
+  width: min(100vw, 177.78vh); width: min(100vw, 177.78dvh);
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  background: #13152B;
+  overflow: hidden;
+}
+/* Handy hochkant: Der Schirm liegt quer, man dreht das Handy. */
+@media (orientation: portrait) and (max-width: 899.98px) {
+  .lokal-schirm { position: absolute; left: 50%; top: 50%; width: min(100vh, 177.78vw); width: min(100dvh, 177.78vw); transform: translate(-50%, -50%) rotate(90deg); }
+}
+.lokal-seite { position: absolute; inset: 0; display: grid; }
+.lokal-seite.kommt { z-index: 1; animation: webt .95s cubic-bezier(.72, 0, .18, 1) both; }
+@keyframes webt { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+/* Das Schiffchen: dünn, dick, dünn, wie die Webkante, nur stehend */
+.lokal-schiff {
+  position: absolute; z-index: 2; top: 0; bottom: 0; left: -3.4cqw; width: 3.4cqw;
+  background:
+    linear-gradient(#FFFDF8, #FFFDF8) left / .34cqw 100% no-repeat,
+    linear-gradient(#FFFDF8, #FFFDF8) center / 1.7cqw 100% no-repeat,
+    linear-gradient(#FFFDF8, #FFFDF8) right / .34cqw 100% no-repeat;
+  animation: schiff .95s cubic-bezier(.72, 0, .18, 1) both;
+}
+@keyframes schiff { from { transform: translateX(0); } to { transform: translateX(103.4cqw); } }
+
+/* Bedienung: kommt mit der Maus, dem Finger oder der Tabulatortaste und geht von selbst wieder */
+.lokal-leiste {
+  position: absolute; z-index: 3; left: 50%; bottom: max(18px, env(safe-area-inset-bottom, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 24px;
+  width: max-content; max-width: calc(100vw - 24px); padding: 7px 8px 7px 22px;
+  border-radius: 20px;
+  background: rgba(14, 16, 38, .95);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 18px 40px -12px rgba(0, 0, 0, .8);
+  transform: translateX(-50%);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.lokal.ist-still .lokal-leiste:not(:has(:focus-visible)) { opacity: 0; transform: translate(-50%, 14px); pointer-events: none; }
+.lokal-leiste :focus-visible { outline-color: #FF9A3D; }
+#lokal-halt { min-width: 5.2em; justify-content: center; }
+@media (max-width: 559.98px) { .lokal-leiste { gap: 0 18px; padding: 6px 7px 6px 16px; } }
+
+/* Eigenes Fenster: Von der Seite ist nur der Schirm da. Marken und Messstücke braucht er noch. */
+[data-nur="bildschirm"] body > :not(.lokal, .mass, svg, script) { display: none !important; }
+[data-nur="bildschirm"] body { overflow: hidden; background: #000; }
+.lokal-offen, .lokal-offen body { overflow: hidden; }
+
+/* ---------- Das fertige Bild zum Beitrag ---------- */
+
+.bildblatt { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px; overflow-y: auto; background: rgba(8, 9, 22, .88); }
+.bildblatt-kasten { display: grid; gap: 10px; justify-items: start; width: min(440px, 100%); padding: 20px; border-radius: 20px; background: var(--mk-card); color: var(--tinte); }
+.bildblatt-kasten h2 { font-size: 1.25rem; }
+.bildblatt-kasten p { font-size: .9375rem; line-height: 1.4; color: var(--gedaempft); }
+.bildblatt-kasten img { width: 100%; height: auto; -webkit-touch-callout: default; }
+
+@media print { .lokal, .bildblatt { display: none !important; } }

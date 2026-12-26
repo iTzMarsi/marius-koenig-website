@@ -1,0 +1,33 @@
+/* druck.css
+   Wer die Seite druckt oder als PDF sichert, bekommt die Offerte auf einem Blatt A4 und nicht die Website.
+   Das Blatt liegt dafür fertig in #druck (app.js hält es nach), alles andere bleibt weg. Eingebunden mit media="print". */
+
+@page { size: A4 portrait; margin: 0; }
+
+html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
+body > :not(#druck) { display: none !important; }
+
+#druck[hidden] { display: block !important; }
+#druck .blatt {
+  --papier: #fff;
+  position: relative; overflow: hidden;
+  width: 210mm; height: 296.8mm; /* einen Hauch unter A4, damit nie eine leere zweite Seite folgt */
+  font-size: 15px; border-radius: 0; box-shadow: none;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  break-inside: avoid; break-after: avoid;
+}
+/* Bürodrucker lassen rundum rund 5 mm frei: Vermerk, Fusszeile und Falzmarke liegen innerhalb davon. */
+#druck .bl-innen { min-height: 296.8mm; padding-top: 42px; padding-bottom: 23px; }
+#druck .bl-innen::before { left: 19px; width: 12px; }
+#druck .bl-unterschrift path { transition: none; }
+
+/* Auf Papier verlässt das Blatt die Demo. Darum steht dort, was es ist. */
+.druck-vermerk {
+  position: absolute; left: 0; right: 0; top: 19px; z-index: 1; margin: 0;
+  text-align: center; font: 600 10px/1.3 'Nunito', system-ui, sans-serif; color: #5F564B;
+}
+.druck-entwurf {
+  position: absolute; left: 0; right: 0; top: 39%; margin: 0;
+  text-align: center; font: 900 158px/1 'Nunito', system-ui, sans-serif; letter-spacing: .02em;
+  color: rgba(20, 80, 90, .075); transform: rotate(-32deg);
+}

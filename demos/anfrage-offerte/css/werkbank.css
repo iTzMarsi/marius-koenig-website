@@ -1,0 +1,689 @@
+/* werkbank.css
+   Die dunkle Werkbank: Anfrage wählen, Strecke mit sechs Stationen, die Stücke auf der Bühne
+   (E-Mail, Angaben-Karte, Preisliste, Kalkulation, Kalender, Prüfliste, Antwort) und die Steuerleiste.
+   Das Offert-Dokument hat eine eigene Datei: offerte.css. */
+
+/* Bei Nacht ist auch der Seitengrund indigoblau. Darum liegt die Werkbank dort eine Stufe heller, wie die
+   Karten der Hauptseite, und alles auf ihr noch eine Stufe höher. Auf Sand bleibt sie dunkelblau. */
+:root {
+  --nacht: #272B58;
+  --nacht-karte: #373C78;
+  --nacht-leiste: #31366D;
+  --nacht-tinte: #F5ECDD;
+  --nacht-gedaempft: #BDB6D0;
+}
+:root[data-mk="tag"] {
+  --nacht: #1E2148;
+  --nacht-karte: #2A2E5E;
+  --nacht-leiste: #171A3F;
+}
+
+.werkbank {
+  --fokus: #FFD9A8;
+  --wb-rand: clamp(10px, 2vw, 26px);
+  width: min(var(--breite), 100% - 2 * clamp(6px, 3vw, 32px));
+  margin: 0 auto;
+  padding: clamp(14px, 2vw, 24px) var(--wb-rand) 0;
+  border-radius: 20px;
+  background-color: var(--nacht);
+  color: var(--nacht-tinte);
+  font-weight: 400; /* die Vorlage des Rahmens setzt 500 */
+  box-shadow: var(--mk-sh2);
+  overflow: clip; /* Lampenring und Leiste bleiben auf der Werkbank; anders als «hidden» lässt «clip» das Haften in Ruhe */
+}
+@supports not (overflow: clip) { .steuer { border-radius: 0 0 20px 20px; } }
+
+/* Markierungsfarben: hell für die Stelle im Text, kräftig für das Farbmuster in der Karte */
+.m-objekt, .t-objekt   { --mf: #CFE3F6; --mk: #2C7BBE; }
+.m-arbeit, .t-arbeit   { --mf: #D5EBC0; --mk: #4F9A2A; }
+.m-flaeche, .t-flaeche { --mf: #FFE08F; --mk: #D99A00; }
+.m-termin, .t-termin   { --mf: #E5D8F8; --mk: #7C55CC; }
+.m-kontakt, .t-kontakt { --mf: #FFD2BC; --mk: #E06A2C; }
+
+/* Malerkrepp als Etikett */
+.band {
+  display: inline-block;
+  padding: 6px 13px 5px;
+  background: var(--band) linear-gradient(rgba(255, 255, 255, .28), rgba(255, 255, 255, 0) 45%, rgba(120, 90, 20, .1));
+  color: #3A2C12;
+  font: 800 .8125rem/1 'Nunito', sans-serif;
+  white-space: nowrap;
+  transform: rotate(-1.4deg);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 3px) 22%, 100% 46%, calc(100% - 2px) 72%, 100% 100%, 0 100%, 3px 76%, 0 52%, 2px 24%);
+}
+
+/* ---------- Kopf der Werkbank: Betrieb und Anfrage wählen ---------- */
+
+.wb-kopf { display: grid; gap: 14px 40px; align-items: end; }
+.wb-hinweis { font-size: .8125rem; line-height: 1.45; color: var(--nacht-gedaempft); max-width: 74ch; text-wrap: pretty; }
+.wb-betrieb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.marke { width: 38px; height: 38px; flex: none; }
+.wb-name { display: grid; line-height: 1.2; }
+.wb-name strong { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 1.25rem; letter-spacing: -.005em; }
+.wb-name span { font-size: .875rem; color: var(--nacht-gedaempft); }
+
+.wahl { border: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.wahl legend { padding: 0; margin-bottom: 8px; font-weight: 800; font-size: .875rem; color: var(--nacht-gedaempft); }
+.wahl-karte {
+  position: relative; isolation: isolate;
+  display: grid; align-content: center; gap: 1px 10px;
+  min-height: 60px; padding: 9px 10px;
+  border-radius: 14px; cursor: pointer;
+  line-height: 1.2;
+}
+.wahl-karte input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 2; }
+.wk-grund {
+  position: absolute; inset: 0; z-index: -1;
+  border-radius: 14px; background: var(--nacht-karte); border: 2px solid transparent;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.wahl-karte:hover .wk-grund { border-color: rgba(245, 236, 221, .35); }
+.wahl-karte input:checked ~ .wk-grund { background: #F5ECDD; border-color: var(--akzent); }
+.wahl-karte input:checked ~ * { color: var(--tinte); }
+.wahl-karte input:checked ~ .wk-art { color: var(--gedaempft); }
+.wahl-karte input:focus-visible ~ .wk-grund { outline: 3px solid var(--fokus); outline-offset: 3px; }
+.wk-brief { display: none; }
+.wk-brief svg { width: 22px; height: 18px; }
+.wk-titel { font-weight: 800; font-size: .9375rem; }
+.wk-lang { display: none; }
+.wk-art { font-size: .78125rem; color: var(--nacht-gedaempft); }
+
+@media (min-width: 700px) {
+  .wahl-karte { grid-template-columns: auto 1fr; padding: 10px 16px; }
+  .wk-titel { font-size: 1rem; }
+  .wk-art { font-size: .8125rem; }
+  .wk-brief { display: block; grid-row: span 2; align-self: center; }
+  .wk-kurz { display: none; }
+  .wk-lang { display: inline; }
+}
+@media (min-width: 1180px) {
+  .wb-kopf { grid-template: "betrieb wahl" auto "hinweis wahl" 1fr / minmax(0, 1fr) minmax(0, 712px); gap: 8px 40px; }
+  .wb-betrieb { grid-area: betrieb; }
+  .wb-hinweis { grid-area: hinweis; }
+  .wahl { grid-area: wahl; }
+}
+
+/* ---------- Strecke ---------- */
+
+.strecke { margin-top: 18px; }
+.ohne-js { padding: 20px 0; }
+/* Solange das Skript nicht gelaufen ist (oder wenn es fehlt), gibt es nichts zu steuern. */
+html:not(.bereit) .steuer, html:not(.bereit) .wahl { display: none; }
+
+.st-titel { font-size: 1rem; font-weight: 400; line-height: 1.25; }
+.st-kopf {
+  display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; align-items: center;
+  width: 100%; min-height: 52px; padding: 8px 0;
+  background: none; border: 0; text-align: left; cursor: pointer;
+  border-radius: 12px;
+}
+.lampe {
+  grid-row: 1 / span 2;
+  position: relative; z-index: 1;
+  width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--nacht);
+  border: 2px solid rgba(245, 236, 221, .48);
+  color: var(--nacht-gedaempft);
+  font-weight: 900; font-size: .9375rem; line-height: 1;
+  transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease, color .3s ease;
+}
+.lampe > * { grid-area: 1 / 1; }
+.lampe-haken { opacity: 0; }
+.lampe-haken svg { width: 16px; height: 16px; }
+.is-fertig .lampe { background: var(--akzent); border-color: var(--akzent); color: var(--tinte); }
+.is-fertig .lampe-nr { opacity: 0; }
+.is-fertig .lampe-haken { opacity: 1; }
+.is-aktiv .lampe {
+  background: var(--akzent); border-color: #FFD3A3; color: var(--tinte);
+  box-shadow: 0 0 0 5px rgba(255, 138, 31, .28);
+}
+.st-kopf:hover .lampe { border-color: #FFD3A3; }
+.st-name { font-weight: 800; font-size: 1.125rem; align-self: end; }
+.st-stand { grid-column: 2; font-size: .8125rem; color: var(--nacht-gedaempft); align-self: start; min-height: 1.25em; }
+.is-offen .st-name { color: var(--nacht-gedaempft); }
+.is-offen .st-stand, .is-laufend .st-stand { visibility: hidden; }
+
+/* Farbspur zwischen zwei Stationen: breit waagrecht (.st-spur im Kopf), am Handy senkrecht über die
+   ganze Höhe der Station (.st-linie). */
+.st-spur, .st-linie { position: absolute; border-radius: 99px; background: rgba(245, 236, 221, .14); pointer-events: none; }
+.st-spur i, .st-linie i { position: absolute; inset: 0; border-radius: 99px; transition: transform .5s cubic-bezier(.3, .7, .2, 1); }
+.hat-spur .st-spur i, .hat-spur .st-linie i { transform: none; }
+
+.st-inhalt { display: none; padding: 4px 0 26px; }
+.st-inhalt.is-aktiv { display: block; }
+.st-satz { font-size: 1.0625rem; line-height: 1.45; max-width: 66ch; margin-bottom: 16px; text-wrap: pretty; }
+.buehne { display: grid; gap: 20px; }
+.seite { min-width: 0; }
+.seite-titel { font-size: .875rem; font-weight: 800; color: var(--nacht-gedaempft); margin-bottom: 8px; }
+/* Hier sagt das Stück selbst, was es ist. */
+.buehne--4 .seite-titel, .seite--blatt .seite-titel {
+  position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Handy und Tablet: Stationen untereinander als Zeitstrahl. Offen ist nur die aktive. */
+@media (max-width: 959.98px) {
+  .st { position: relative; }
+  .st-spur { display: none; }
+  .st-linie { left: 13px; top: 46px; bottom: -6px; width: 6px; }
+  .st-linie i { background: linear-gradient(90deg, #FFA44D, var(--akzent) 60%, #EE7A12); transform: scaleY(0); transform-origin: 50% 0; }
+  .st-inhalt { padding-left: 30px; }
+  .is-aktiv .lampe { box-shadow: 0 0 0 4px rgba(255, 138, 31, .28); }
+  /* Der Kopf der offenen Station bleibt unter der Kopfzeile haften: So weiss man beim Scrollen, wo man ist.
+     Links bleibt er durchsichtig, damit die Farbspur hinter der Lampe durchläuft. */
+  .st.is-aktiv .st-titel {
+    position: sticky; top: var(--mkr-h); z-index: 6;
+    margin-right: calc(-1 * var(--wb-rand)); padding-right: var(--wb-rand);
+    background: linear-gradient(90deg, transparent 27px, var(--nacht) 27px);
+  }
+}
+/* Breiter Bildschirm: Strecke waagrecht, darunter eine Bühne für die aktive Station */
+@media (min-width: 960px) {
+  .strecke { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 24px; }
+  .st { display: contents; }
+  .st-linie { display: none; }
+  .st-titel { grid-row: 1; position: relative; }
+  .st-kopf { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 0; padding: 6px 6px 10px; }
+  .lampe { grid-row: auto; width: 38px; height: 38px; font-size: 1.0625rem; margin-bottom: 8px; }
+  .st-stand { grid-column: 1; }
+  .st-spur { left: 50%; width: 100%; top: 21px; height: 8px; }
+  .st-spur i { transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(180deg, #FFA44D, var(--akzent) 60%, #EE7A12); }
+  .st-inhalt { grid-row: 2; grid-column: 1 / -1; padding: 22px 0 26px; }
+  .st-satz { font-size: 1.1875rem; margin-bottom: 20px; }
+  .buehne { gap: 32px; align-items: start; }
+  .buehne--1 { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .buehne--2 { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .buehne--3 { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .buehne--5 { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+}
+
+/* Sehr breit steht der Satz auf einer Zeile, die Bühne rückt nach oben. */
+@media (min-width: 1240px) { :is(.st-inhalt--1, .st-inhalt--2, .st-inhalt--3, .st-inhalt--5) .st-satz { max-width: none; } }
+
+/* Auftritt der Stücke während einer Station */
+.st-inhalt [data-a] { transition: opacity .38s ease, transform .38s cubic-bezier(.2, .7, .2, 1); }
+.st-inhalt .vor { opacity: 0; transform: translateY(10px); }
+.ohne-uebergang, .ohne-uebergang * { transition: none !important; }
+
+/* Geänderter Wert leuchtet kurz auf */
+.blink { animation: blink 1.1s ease-out; border-radius: 4px; }
+@keyframes blink {
+  0%, 25% { background-color: #FFC37F; box-shadow: 0 0 0 3px #FFC37F; }
+  100% { background-color: transparent; box-shadow: 0 0 0 3px transparent; }
+}
+
+/* Helle Stücke auf der dunklen Bühne: dunkler Fokusring */
+.mail, .karte, .gl-flaeche, .preisliste, .zettel, .pruefen, .entwurf { --fokus: var(--tinte); color: var(--tinte); }
+
+/* ---------- Station 1: Posteingang und E-Mail ---------- */
+
+.postfach { background: var(--nacht-karte); border-radius: 16px; padding: 12px; }
+.pf-kopf { display: flex; align-items: center; gap: 8px; padding: 2px 4px 10px; font-weight: 800; font-size: .9375rem; }
+.pf-icon svg { width: 20px; height: 16px; }
+.pf-adr { margin-left: auto; font-weight: 600; font-size: .8125rem; color: var(--nacht-gedaempft); }
+.pf-liste { display: grid; gap: 4px; }
+.pf-zeile { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 10px; padding: 10px 12px; border-radius: 10px; line-height: 1.3; }
+.pf-neu { background: #fff; color: var(--tinte); }
+.pf-alt { color: var(--nacht-gedaempft); }
+.pf-von { display: flex; align-items: center; gap: 8px; font-weight: 800; min-width: 0; }
+.pf-punkt { width: 9px; height: 9px; border-radius: 50%; background: var(--akzent); flex: none; }
+.pf-zeit { font-size: .8125rem; white-space: nowrap; }
+.pf-betreff { grid-column: 1 / -1; font-size: .9375rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pf-urteil { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 6px; margin-top: 5px; font-size: .8125rem; font-weight: 800; }
+.pf-ja { color: var(--gruen); }
+.pf-ja svg { width: 14px; height: 14px; }
+.pf-nein { font-weight: 600; }
+.pf-notiz { text-wrap: pretty; padding: 10px 4px 0; font-size: .875rem; color: var(--nacht-gedaempft); }
+
+.mail {
+  background: #fff; border-radius: 14px;
+  padding: 16px 18px 12px;
+  box-shadow: 0 2px 0 rgba(8, 10, 40, .5), 0 24px 34px -20px rgba(4, 6, 30, .8);
+}
+.mail-kopf {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 12px; align-items: center;
+  padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--linie);
+}
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #E7DDF6; color: #4B2E83; font-weight: 800; font-size: .9375rem;
+}
+.mail-wer { display: grid; line-height: 1.25; min-width: 0; }
+.mail-wer span { font-size: .875rem; color: var(--gedaempft); overflow-wrap: anywhere; }
+.mail-zeit { font-size: .8125rem; color: var(--gedaempft); white-space: nowrap; align-self: start; padding-top: 3px; }
+.mail-betreff { grid-column: 1 / -1; margin-top: 10px; font-weight: 800; font-size: 1.0625rem; line-height: 1.3; }
+.mail-text { font-size: 1rem; line-height: 1.6; max-width: 62ch; }
+.mail-text p { margin-bottom: .75em; }
+
+/* Markierte Stellen: Die Farbe läuft wie ein Leuchtstift von links nach rechts ein. */
+.m {
+  color: inherit; background-color: transparent;
+  background-image: linear-gradient(var(--mf), var(--mf));
+  background-repeat: no-repeat; background-size: 0% 100%;
+  padding: 1px 2px; margin: 0 -2px; border-radius: 4px;
+  mix-blend-mode: multiply; /* Nachbarzeichen wie eine Klammer bleiben unter der Farbe lesbar */
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  transition: background-size .42s cubic-bezier(.3, .6, .3, 1), box-shadow .3s ease;
+}
+.m.an { background-size: 100% 100%; box-shadow: inset 0 -2px 0 var(--mk); }
+
+/* Wert im Flug von der Textstelle zur Karte */
+.flug {
+  position: fixed; z-index: 12; pointer-events: none; /* über der Bühne, unter Kopfzeile und Steuerleiste */
+  max-width: 250px; padding: 4px 10px; border-radius: 8px;
+  background: var(--mf); color: var(--tinte);
+  box-shadow: inset 0 0 0 2px var(--mk), 0 8px 16px -6px rgba(0, 0, 0, .5);
+  font: 800 .9375rem/1.25 'Nunito', sans-serif;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  will-change: transform, opacity;
+}
+
+/* ---------- Station 2: Angaben als Karteikarte ---------- */
+
+.karte {
+  background: #FFFCF2; border-radius: 8px; padding: 6px 0 6px;
+  box-shadow: 0 2px 0 rgba(8, 10, 40, .5), 0 24px 34px -20px rgba(4, 6, 30, .8);
+}
+.ka-zeile { display: grid; grid-template-columns: 9.4em minmax(0, 1fr); border-bottom: 1px solid #C6D8E8; min-height: 48px; }
+.ka-zeile dt { display: flex; align-items: center; gap: 8px; padding: 8px 6px 8px 14px; font-weight: 800; font-size: .875rem; color: var(--gedaempft); }
+.ka-zeile dd { display: flex; align-items: center; padding: 8px 14px 8px 12px; border-left: 2px solid #E8A9A2; font-weight: 700; line-height: 1.35; }
+.tupfer {
+  width: 14px; height: 14px; border-radius: 4px; flex: none;
+  background: #DAD0BC; box-shadow: inset 0 0 0 1px rgba(43, 29, 18, .12);
+  transition: background-color .3s ease;
+}
+.ka-zeile.an .tupfer { background: var(--mk); }
+.ka-wert { opacity: 0; transform: translateY(3px); transition: opacity .3s ease, transform .3s ease; }
+.ka-zeile.an .ka-wert { opacity: 1; transform: none; }
+.ka-fehlt .ka-wert { color: #A2301F; }
+.ka-zeile.ka-fehlt.an .tupfer { background: #fff; box-shadow: inset 0 0 0 2px #C4412F; }
+
+.rueckfrage, .ka-hinweis { opacity: 0; transform: translateY(6px); transition: opacity .35s ease, transform .35s ease; }
+.rueckfrage.an, .ka-hinweis.an { opacity: 1; transform: none; }
+.rueckfrage { margin: 12px 12px 6px; padding: 12px 14px; border-radius: 10px; background: #FDEDE9; border: 2px dashed #C4412F; }
+.rf-titel { display: flex; align-items: center; gap: 8px; font-weight: 800; color: #9A2A1B; }
+.rf-titel svg { width: 17px; height: 17px; }
+.rf-fragen { margin-top: 4px; display: grid; gap: 6px; font-weight: 700; line-height: 1.4; }
+.rf-annahme { margin-top: 6px; font-size: .875rem; color: var(--gedaempft); line-height: 1.4; }
+.ka-hinweis { display: flex; gap: 10px; align-items: flex-start; margin: 12px 12px 6px; padding: 10px 12px; border-radius: 10px; background: #FFF0CF; font-weight: 700; font-size: .9375rem; line-height: 1.4; }
+.ka-hinweis svg { width: 17px; height: 17px; flex: none; margin-top: 2px; }
+
+.ka-ehrlich { margin-top: 12px; font-size: .875rem; line-height: 1.45; color: var(--nacht-gedaempft); max-width: 46ch; }
+
+/* ---------- Station 3: Grundlagen und Kalkulation ---------- */
+
+.grundlagen { display: grid; gap: 12px; }
+.gl-flaeche, .preisliste { background: #FFFCF2; border-radius: 12px; padding: 14px 16px; }
+.gl-flaeche { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; }
+.gl-name { font-weight: 800; font-size: 1.0625rem; white-space: nowrap; }
+.gl-quelle { grid-column: 1 / -1; font-size: .875rem; color: var(--gedaempft); }
+.pl-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 10px; font-weight: 800; font-size: 1.0625rem; margin-bottom: 6px; }
+.pl-zeile { display: flex; align-items: baseline; gap: 8px; padding: 7px 0; font-size: .9375rem; line-height: 1.3; }
+.pl-punkte { flex: 1; min-width: 14px; border-bottom: 2px dotted rgba(43, 29, 18, .32); transform: translateY(-4px); }
+.pl-preis { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pl-haupt { display: grid; align-items: center; gap: 8px 12px; padding: 6px 0 12px; margin-bottom: 4px; border-bottom: 1px solid var(--linie); }
+.pl-haupt .pl-name { font-weight: 800; }
+.pl-haupt .zahl { justify-self: start; }
+@media (min-width: 480px) {
+  .pl-haupt { grid-template-columns: minmax(0, 1fr) auto; }
+  .pl-haupt .zahl { justify-self: end; }
+}
+.gl-tipp { font-size: .9375rem; line-height: 1.45; }
+.grundlagen .textknopf { color: var(--nacht-tinte); }
+
+.zahl { display: inline-flex; align-items: center; gap: 6px; }
+.zahl-knopf {
+  width: 44px; height: 44px; flex: none; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #fff; border: 2px solid var(--tinte); color: var(--tinte);
+  font-weight: 900; font-size: 1.375rem; line-height: 1; cursor: pointer;
+  transition: background-color .15s ease, transform .1s ease;
+}
+.zahl-knopf:hover { background: var(--akzent); }
+.zahl-knopf:active { transform: scale(.94); }
+.zahl-feld {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 44px; padding: 0 10px;
+  background: #fff; border: 2px solid var(--tinte); border-radius: 12px;
+}
+.zahl-feld:focus-within { outline: 3px solid var(--tinte); outline-offset: 2px; }
+.zahl-feld input {
+  width: 3.6em; height: 40px; padding: 0; border: 0; background: none; outline: none;
+  font-weight: 800; font-size: 1.125rem; text-align: right; font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield; appearance: textfield;
+}
+.zahl-feld input::-webkit-outer-spin-button, .zahl-feld input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.zahl-feld:has([aria-invalid="true"]) { border-color: #C4412F; box-shadow: 0 0 0 1px #C4412F; }
+.zahl-grenze { grid-column: 1 / -1; flex: 0 0 100%; font-size: .875rem; font-weight: 700; line-height: 1.4; color: #9A2A1B; text-wrap: pretty; }
+.zahl-einheit { font-size: .8125rem; font-weight: 700; color: var(--gedaempft); white-space: nowrap; }
+
+.textknopf {
+  justify-self: start;
+  min-height: 44px; margin-block: -4px; padding: 4px 0; /* 44 px zum Tippen, 36 px im Satzbild */
+  background: none; border: 0; cursor: pointer;
+  font-weight: 800; text-align: left; text-decoration: underline; text-underline-offset: 4px;
+}
+.textknopf:hover { text-decoration-thickness: 2px; }
+.textknopf--lupe { display: inline-flex; align-items: center; gap: 8px; }
+.textknopf svg { width: 16px; height: 16px; flex: none; }
+
+/* Kalkulation als Rechenstreifen mit gezacktem Abriss */
+[data-platz="kalkulation"] { position: relative; filter: drop-shadow(0 16px 16px rgba(4, 6, 30, .55)); }
+.band--zettel { position: absolute; right: 0; top: -34px; } /* nur am Handy: Dort steht die Preisliste mit ihrem Band weiter unten */
+@media (min-width: 960px) { .band--zettel { display: none; } }
+.zettel {
+  background: #fff; padding: 16px 18px 30px; border-radius: 6px 6px 0 0;
+  font-variant-numeric: tabular-nums;
+  --zacken: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+  -webkit-mask: var(--zacken); mask: var(--zacken);
+}
+.zt-kopf { display: flex; justify-content: space-between; padding-bottom: 6px; border-bottom: 2px solid var(--tinte); font-size: .8125rem; font-weight: 800; color: var(--gedaempft); }
+.zt-pos { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; padding: 9px 0; border-bottom: 1px dashed rgba(43, 29, 18, .22); line-height: 1.3; }
+.zt-text { font-weight: 800; }
+.zt-formel { grid-column: 1; font-size: .875rem; color: var(--gedaempft); }
+.zt-betrag { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-weight: 800; font-size: 1.0625rem; }
+.zt-summe { padding-top: 6px; }
+.zt-summe div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+.zt-summe dd { font-weight: 700; }
+.zt-summe .zt-total { margin-top: 6px; padding-top: 8px; border-top: 4px double var(--tinte); font-weight: 900; font-size: 1.3125rem; line-height: 1.2; }
+.zt-total dd { font-weight: 900; }
+.zt-dauer { margin-top: 12px; font-size: .9375rem; color: var(--gedaempft); line-height: 1.4; }
+.zt-dauer strong { color: var(--tinte); }
+
+/* ---------- Station 4: das ganze Blatt mit Randnotizen (das Dokument selbst: offerte.css) ---------- */
+
+.seite--dokument { padding-top: 12px; } /* Platz für das Klebeband */
+.seite--notizen { display: none; }
+.ergebnis { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 4px 16px; margin-top: 12px; }
+.eg-zahl { display: grid; line-height: 1.15; }
+.eg-was { font-size: .8125rem; color: var(--nacht-gedaempft); }
+.eg-betrag { font-weight: 900; font-size: 1.375rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.eg-chf { font-size: .72em; font-weight: 800; }
+
+@media (max-width: 959.98px) { .ergebnis .lang { display: none; } .ergebnis .kurz { display: inline; } }
+@media (min-width: 600px) and (max-width: 959.98px) {
+  .st-inhalt--4.is-aktiv { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 24px; }
+  .st-inhalt--4 .st-satz { grid-column: 1 / -1; }
+  .st-inhalt--4 [data-platz="ergebnis"] { align-self: end; }
+  .ergebnis { display: grid; justify-content: start; gap: 8px; }
+}
+@media (min-width: 960px) {
+  .st-inhalt--4 { position: relative; padding-top: 14px; }
+  .st-inhalt--4 .st-satz { position: absolute; left: 0; top: 24px; max-width: clamp(180px, 100% - 794px * var(--s) - 288px, 258px); }
+  .buehne--4 { grid-template-columns: minmax(0, 1fr) auto; gap: 0; align-items: stretch; }
+  .seite--notizen { display: block; padding-top: 12px; }
+  [data-platz="notizen"] { position: relative; height: 100%; }
+  .nz { position: absolute; right: 68px; display: grid; justify-items: end; text-align: right; line-height: 1.3; max-width: clamp(200px, 100% - 346px, 320px); }
+  .nz-was { font-weight: 800; transition: color .25s ease; }
+  .nz-woher { font-size: .875rem; color: var(--nacht-gedaempft); }
+  .nz:not(.an) .nz-was { color: var(--nacht-gedaempft); }
+  .nz-linien { position: absolute; right: 0; top: 0; width: 56px; height: 100%; overflow: visible; color: var(--akzent); }
+  .nz-linie path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 1; transition: stroke-dashoffset .38s ease; }
+  .nz-linie:not(.an) path { stroke-dashoffset: 1; }
+  .nz-linie circle { fill: currentColor; transition: opacity .15s ease .28s; }
+  .nz-linie:not(.an) circle { opacity: 0; }
+  /* Zuerst die Linie, dann erscheint der Teil auf dem Blatt. */
+  .seite--dokument [data-a] { transition-delay: .2s; }
+  .seite--dokument .vor { transition-delay: 0s; }
+  /* Links unten das Total in lesbarer Grösse und der Knopf zur grossen Ansicht */
+  .st-inhalt--4 [data-platz="ergebnis"] { position: absolute; left: 0; bottom: 26px; width: 240px; }
+  .ergebnis { display: grid; justify-content: start; gap: 10px; margin: 0; }
+  .eg-was { font-size: .9375rem; }
+  .eg-betrag { font-size: 1.75rem; }
+}
+@media (min-width: 1240px) {
+  .st-inhalt--4 [data-platz="ergebnis"] { width: 290px; }
+  .eg-betrag { font-size: 2.375rem; letter-spacing: -.015em; }
+}
+
+/* ---------- Station 5: Kalender und Vorschläge ---------- */
+
+.plan { position: relative; }
+.band--plan { position: absolute; right: 0; top: -30px; }
+.plan-gitter { display: grid; gap: 4px; }
+.pw { display: grid; grid-template-columns: 3.9em repeat(5, minmax(0, 1fr)); gap: 4px; border-radius: 9px; transition: background-color .25s ease, box-shadow .25s ease; }
+.pw-kopf span { text-align: center; font-size: .8125rem; font-weight: 800; color: var(--nacht-gedaempft); }
+.plan-wochen { display: grid; gap: 4px; }
+.pw-kw { display: grid; align-content: center; padding-left: 2px; font-size: .75rem; line-height: 1.25; color: var(--nacht-gedaempft); }
+.pw-kw b { font-size: .8125rem; color: var(--nacht-tinte); }
+/* Die gewünschte Woche trägt die Farbe, mit der «Wunschtermin» in Station 2 markiert ist. */
+.pw-wunsch { box-shadow: 0 0 0 2px #B9A0EE; }
+.pw.sucht { background-color: rgba(255, 138, 31, .2); box-shadow: 0 0 0 2px rgba(255, 138, 31, .65); }
+.pt {
+  position: relative; min-height: 42px; min-width: 0; padding: 4px 6px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  border-radius: 7px; font-size: .75rem; line-height: 1.2; overflow: hidden;
+}
+.pt-nr { font-weight: 700; opacity: .8; }
+.pt-frei .pt-nr { opacity: .95; } /* auf der helleren Werkbank bei Nacht sonst unter 4.5 : 1 */
+.pt-feier .pt-nr { opacity: 1; }
+.pt-text { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pt-frei { background: rgba(245, 236, 221, .09); color: var(--nacht-gedaempft); }
+.pt-belegt { background: #474C8C; color: #F5ECDD; }
+.pt-feier { background: repeating-linear-gradient(135deg, rgba(245, 236, 221, .13) 0 5px, transparent 5px 10px); color: var(--nacht-gedaempft); }
+.pt-fenster { transition: background-color .35s ease, color .35s ease; }
+.pt-fenster.an { background: var(--akzent); color: var(--tinte); }
+.pt-fenster.an .pt-nr { opacity: 1; }
+.pt-marke { position: absolute; right: 7px; bottom: 3px; font-weight: 900; font-size: 1rem; opacity: 0; transition: opacity .3s ease; }
+.pt-fenster.an .pt-marke { opacity: 1; }
+.plan-legende { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: .8125rem; color: var(--nacht-gedaempft); }
+.lg::before { content: ''; display: inline-block; width: 14px; height: 14px; margin-right: 6px; border-radius: 4px; vertical-align: -2px; }
+.lg-belegt::before { background: #474C8C; }
+.lg-frei::before { background: rgba(245, 236, 221, .14); }
+.lg-fenster::before { background: var(--akzent); }
+.lg-wunsch::before { box-shadow: inset 0 0 0 2px #B9A0EE; }
+.lg-feier::before { background: repeating-linear-gradient(135deg, rgba(245, 236, 221, .3) 0 3px, transparent 3px 6px); }
+
+.vs-regel { font-size: 1rem; line-height: 1.45; margin-bottom: 12px; }
+.vs-liste { display: grid; gap: 10px; }
+.vs {
+  display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 14px; align-items: center;
+  padding: 12px 14px; border-radius: 14px;
+  background: var(--nacht-karte); border: 2px solid transparent;
+  opacity: .32; transition: opacity .35s ease, border-color .35s ease;
+}
+.vs.an { opacity: 1; border-color: var(--akzent); }
+.vs-marke { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; background: var(--akzent); color: var(--tinte); font-weight: 900; font-size: 1.3125rem; }
+.vs p { display: grid; gap: 1px; line-height: 1.3; }
+.vs strong { font-size: 1.0625rem; }
+.vs p span { font-size: .875rem; color: var(--nacht-gedaempft); }
+.vs-leer { padding: 12px 14px; border-radius: 12px; background: var(--nacht-karte); font-size: .9375rem; line-height: 1.45; }
+.vs-hinweis { display: grid; gap: 10px; transition: opacity .35s ease; }
+.vs-hinweis:not(.an) { opacity: 0; }
+.vs-liste + .vs-hinweis { margin-top: 10px; }
+.vs-wunsch { background: #FFE9BF; color: #3A2C12; }
+.vs-notiz { margin-top: 12px; font-size: .875rem; color: var(--nacht-gedaempft); }
+
+/* ---------- Station 6: Prüfen, Freigeben, Antwort ---------- */
+
+.pruefen { background: #FFFCF2; border-radius: 16px; padding: 8px 18px 18px; box-shadow: 0 2px 0 rgba(8, 10, 40, .5), 0 24px 34px -20px rgba(4, 6, 30, .8); }
+.pr { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--linie); }
+.pr-haken { width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; display: grid; place-items: center; background: var(--gruen); color: #fff; }
+.pr-haken svg { width: 13px; height: 13px; }
+.pr-offen .pr-haken { background: #FFE08F; color: #4A3200; }
+.pr-offen .pr-haken svg { width: 15px; height: 15px; }
+.pr > p { display: grid; gap: 1px; line-height: 1.35; } /* nur direkte Kinder: In der Zeile liegt auch das Blatt als Miniatur */
+.pr > p > span { font-size: .9375rem; color: var(--gedaempft); }
+/* Zuoberst das Blatt als Miniatur. Breit liegt es gross daneben, dort bleiben nur die Angaben. */
+.pr--blatt { grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; }
+.pr--blatt > p { gap: 2px; }
+.mini.mini--klein { --s: .136; box-shadow: 0 0 0 1px rgba(43, 29, 18, .18), 0 3px 0 rgba(43, 29, 18, .1); }
+.pruefen .textknopf { justify-self: start; }
+.aendern { margin-top: 16px; padding: 14px 0 2px; border-top: 1px solid var(--linie); }
+.aendern-titel { font-weight: 800; margin-bottom: 8px; }
+.aendern-felder { display: grid; gap: 10px; }
+.aendern-feld { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; }
+.aendern-feld label { font-weight: 700; font-size: .9375rem; }
+.freigabe { padding-top: 16px; display: grid; gap: 8px; justify-items: start; }
+.pruefliste .pr:last-child { border-bottom: 2px solid var(--tinte); }
+.knopf--gross { width: 100%; min-height: 58px; font-size: 1.1875rem; }
+.freigabe-text { font-size: .9375rem; color: var(--gedaempft); line-height: 1.4; }
+
+.entwurf {
+  position: relative; margin-top: 12px;
+  background: #fff; border-radius: 14px; padding: 24px 20px 16px;
+  box-shadow: 0 2px 0 rgba(8, 10, 40, .5), 0 24px 34px -20px rgba(4, 6, 30, .8);
+}
+.band--entwurf { position: absolute; top: -12px; left: 16px; }
+.ew-kopf div { display: grid; grid-template-columns: 4.4em minmax(0, 1fr); gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--linie); font-size: .9375rem; line-height: 1.35; }
+.ew-kopf dt { color: var(--gedaempft); font-weight: 700; }
+.ew-kopf dd { font-weight: 700; overflow-wrap: break-word; text-wrap: pretty; }
+.ew-text { padding: 14px 0 4px; line-height: 1.55; max-width: 78ch; text-wrap: pretty; }
+.ew-text p { margin-bottom: .7em; }
+.ew-text ul { margin: 0 0 .7em; padding-left: 1.25em; list-style: disc; }
+.ew-termine li { font-weight: 800; }
+.ew-fragen li + li { margin-top: .35em; }
+.ew-anhang {
+  display: inline-flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; max-width: 100%;
+  background: #fff; border: 2px solid rgba(43, 29, 18, .3); border-radius: 10px;
+  text-align: left; line-height: 1.3; cursor: zoom-in;
+  transition: border-color .15s ease;
+}
+.ew-anhang:hover { border-color: var(--tinte); }
+.ew-unten { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 4px 24px; }
+.ew-unten .ew-gruss { padding-bottom: 6px; line-height: 1.55; }
+.mini.mini--anhang { --s: .068; box-shadow: 0 0 0 1px rgba(43, 29, 18, .22); cursor: inherit; }
+.ew-datei { display: grid; min-width: 0; }
+.ew-name { font-weight: 800; font-size: .9375rem; }
+.nr { white-space: nowrap; } /* Offertnummern nicht am Bindestrich trennen */
+.ew-seite { font-size: .875rem; color: var(--gedaempft); white-space: nowrap; }
+.ew-fuss { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--linie); font-size: .875rem; color: var(--gedaempft); line-height: 1.4; }
+.ew-link { display: inline; padding: 0; background: none; border: 0; font-weight: 800; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ew-link:hover { text-decoration-thickness: 2px; }
+.entwurf.kommt { animation: kommt .55s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes kommt { from { opacity: 0; transform: translateY(16px) scale(.985); } }
+
+/* Vor der Freigabe liegt die Prüfliste auf der Bühne, danach die Antwort. */
+.st-inhalt--6:not(.ist-frei) .seite--antwort,
+.st-inhalt--6.ist-frei :is(.seite--pruefen, .st-satz) { display: none; }
+.seite--blatt { display: none; }
+.seite-zeile { display: flex; align-items: baseline; justify-content: space-between; gap: 0 16px; margin-bottom: 14px; }
+.seite-zeile .seite-titel { margin: 0; }
+#antwort-titel:focus:not(:focus-visible) { outline: none; }
+.seite-zeile .textknopf { font-size: .875rem; }
+
+/* Nächster Schritt nach der Freigabe */
+.naechste { margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(245, 236, 221, .2); }
+.nx-titel { font-weight: 800; font-size: 1.0625rem; margin-bottom: 4px; }
+.nx-liste li + li { border-top: 1px solid rgba(245, 236, 221, .14); }
+.nx-knopf {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: center;
+  width: 100%; min-height: 56px; padding: 8px 4px 8px 0;
+  background: none; border: 0; text-align: left; cursor: pointer; line-height: 1.3;
+}
+.nx-name { font-weight: 700; }
+.nx-art { grid-column: 1; font-size: .875rem; color: var(--nacht-gedaempft); }
+.nx-pfeil { grid-column: 2; grid-row: 1 / span 2; width: 18px; height: 18px; color: var(--akzent); }
+.nx-knopf:hover .nx-name { text-decoration: underline; text-underline-offset: 4px; }
+.nx-eigene { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 10px; padding-top: 16px; border-top: 1px solid rgba(245, 236, 221, .14); }
+
+@media (min-width: 960px) {
+  /* Links das ganze Blatt, rechts prüfen und freigeben, danach die Antwort. */
+  .st-inhalt--6.is-aktiv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 clamp(32px, 4vw, 56px); padding-top: 14px; align-items: start; }
+  .st-inhalt--6 .st-satz { grid-column: 2; grid-row: 1; margin: 10px 0 16px; }
+  .buehne--6 { display: contents; }
+  .seite--blatt { display: block; grid-column: 1; grid-row: 1 / span 3; padding-top: 12px; }
+  .seite--pruefen, .seite--antwort { grid-column: 2; }
+  .seite--antwort { grid-row: 1 / span 3; padding-top: 10px; }
+  .pr--blatt { grid-template-columns: minmax(0, 1fr); }
+  .pr--blatt .mini { display: none; }
+  .naechste { display: none; } /* steht breit in der Steuerleiste */
+}
+@media (min-width: 1180px) {
+  .freigabe { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: center; }
+  .aendern-felder { grid-template-columns: auto auto; justify-content: space-between; }
+  .aendern-feld { display: grid; gap: 4px; }
+}
+
+/* ---------- Steuerleiste ---------- */
+
+.steuer {
+  position: sticky; bottom: 0; z-index: 20;
+  display: flex; align-items: center; gap: 8px 10px;
+  margin: 8px calc(-1 * var(--wb-rand)) 0;
+  padding: 10px var(--wb-rand) calc(10px + env(safe-area-inset-bottom, 0px));
+  background: var(--nacht-leiste);
+  border-top: 1px solid rgba(245, 236, 221, .18);
+}
+.steuer-spielen { flex: 1 1 auto; min-width: 0; padding: 0 16px; }
+.steuer-spielen svg { width: 16px; height: 16px; flex: none; }
+/* An Station 6 ist «Freigeben» der Hauptknopf, «Nochmals» tritt zurück. */
+.ist-schluss .steuer-spielen { background: transparent; color: var(--nacht-tinte); box-shadow: inset 0 0 0 2px rgba(245, 236, 221, .5); }
+@media (hover: hover) { .ist-schluss .steuer-spielen:hover { background: rgba(245, 236, 221, .14); box-shadow: inset 0 0 0 2px var(--nacht-tinte); } }
+.i-pause { display: none; }
+.spielt .i-start { display: none; }
+.spielt .i-pause { display: block; }
+.steuer-schritte { display: inline-flex; align-items: center; gap: 6px; }
+.rundknopf {
+  width: 44px; height: 44px; flex: none; border-radius: 50%;
+  display: grid; place-items: center;
+  background: transparent; border: 2px solid rgba(245, 236, 221, .5); color: var(--nacht-tinte); cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.rundknopf svg { width: 16px; height: 16px; }
+.rundknopf:hover { background: rgba(245, 236, 221, .14); border-color: var(--nacht-tinte); }
+.rundknopf[aria-disabled="true"] { opacity: .35; cursor: default; }
+.steuer-stand { display: none; font-weight: 800; font-size: .9375rem; min-width: 8.6em; text-align: center; font-variant-numeric: tabular-nums; }
+.steuer-text {
+  min-height: 44px; padding: 0 4px; flex: none;
+  background: none; border: 0; color: var(--nacht-tinte); cursor: pointer;
+  font-weight: 800; font-size: .875rem; text-decoration: underline; text-underline-offset: 4px;
+}
+.steuer-text:hover { text-decoration-thickness: 2px; }
+.steuer-naechste { display: none; margin-left: auto; align-items: center; gap: 4px 14px; color: var(--nacht-gedaempft); }
+@media (min-width: 960px) { .steuer-naechste { display: flex; } }
+.kurz { display: inline; }
+.lang { display: none; }
+
+@media (min-width: 700px) {
+  .steuer { gap: 10px 16px; }
+  .steuer-spielen { flex: none; min-width: 220px; padding: 0 24px; }
+  .steuer-stand { display: inline-block; }
+  .steuer-text { font-size: 1rem; padding: 0 6px; }
+  #zumschluss, #ueberspringen { margin-left: auto; }
+  .kurz { display: none; }
+  .lang { display: inline; }
+}
+
+/* ---------- Feinheiten für schmale Bildschirme ----------
+   Stehen am Schluss der Datei, damit sie die Grundregeln der Stücke oben überschreiben. */
+
+@media (max-width: 959.98px) {
+  .pf-alt { padding-block: 6px; }
+  .pf-alt .pf-betreff { display: none; }
+  .pf-alt .pf-urteil { margin-top: 0; }
+  /* Station 2: Die gelesene E-Mail steht kompakt, damit Text und Karte zusammen ins Bild passen. */
+  .mail--markiert .mail-kopf { display: none; }
+  .mail.mail--markiert { padding: 12px 14px 4px; }
+  .mail--markiert .mail-text { font-size: .90625rem; line-height: 1.48; }
+  .mail--markiert .mail-text p { margin-bottom: .5em; }
+  /* Station 3: zuerst das Ergebnis, darunter die Stellschrauben. */
+  .buehne--3 .seite--grundlagen { order: 2; }
+  /* Station 5: Wochen nach dem zweiten Fund bleiben weg, so passen Plan und Vorschläge zusammen ins Bild. */
+  .pw-spaeter { display: none; }
+}
+/* Ein einzelner Tag ist zu schmal für einen Namen. Farbe, Schraffur und Legende sagen genug. */
+@media (max-width: 1099.98px) { .pt-feier .pt-text { display: none; } }
+@media (max-width: 599.98px) { .pt-kurz .pt-text { display: none; } }
+/* In der Angaben-Karte steht die Bezeichnung über dem Wert, so bleibt der Wert auf einer Zeile. */
+@media (max-width: 599.98px) {
+  .mail-kopf { grid-template-columns: auto minmax(0, 1fr); }
+  .mail-zeit { grid-column: 2; padding-top: 0; }
+  .ka-zeile { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .ka-zeile dt { padding: 7px 14px 0; font-size: .8125rem; }
+  .ka-zeile dd { border-left: 0; padding: 0 14px 8px 36px; }
+  .zt-summe .zt-total { font-size: 1.125rem; }
+}
+@media (max-width: 380px) {
+  .zahl-feld input { width: 3.1em; }
+  .wahl-karte { padding: 9px 7px; }
+  .wk-titel { font-size: .875rem; }
+  .gl-flaeche, .preisliste { padding: 12px; }
+  .zahl { gap: 4px; }
+  .zahl-feld { padding: 0 8px; }
+  .steuer:not(.ist-schluss) #zurueck, .ist-schluss #weiter { display: none; }
+  .seite-zeile { gap: 0 10px; }
+  .seite-zeile .seite-titel, .seite-zeile .textknopf { font-size: .8125rem; }
+}
+@media (max-width: 345px) { .gl-flaeche { grid-template-columns: minmax(0, 1fr); } }

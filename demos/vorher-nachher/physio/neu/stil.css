@@ -1,0 +1,415 @@
+/* Physiotherapie Weidenhof · neue Seite
+   Der erste Bildschirm ist der Wochenplan der Praxis: weisse Felder auf Salbei, angekreuzt in Petrol (Farbe des Übungsbands
+   auf dem Foto). Darunter ein ruhiges Informationsblatt auf Weiss. Eine Schrift: Source Sans 3.
+   Reihenfolge: Grundlagen · Kopf · Auftakt mit Wochenplan · Bestätigung · Angebot · Training · Fragen · Team · Anfahrt · Fuss */
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --grund: #ffffff;
+  --salbei: #dbe7e4;         /* einziger Ton neben Weiss: Kopf und Auftakt */
+  --salbei-tief: #c3d5d1;    /* Linien und geschlossene Zeiten auf Salbei */
+  --tinte: #1b262b;
+  --tinte-leise: #4c5c61;
+  --linie: #d5dcdb;
+  --linie-feld: #76858a;     /* Ränder von Eingabefeldern, mindestens 3 zu 1 */
+  --petrol: #1d5c68;         /* Farbe des Übungsbands auf dem Foto */
+  --petrol-tief: #154650;
+  --fehler: #a3311f;
+  --schrift: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --rand: clamp(1.25rem, 5vw, 4.5rem);
+  --spalt: clamp(1rem, 2.4vw, 2rem);
+  --abstand: clamp(4.25rem, 9vw, 8.5rem);
+}
+
+/* ---------- Grundlagen ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; color-scheme: light; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* Im Vergleich ohne Bildlaufleiste, sonst wäre die Seite schmaler als die alte. Beim Ausprobieren zeigt sie ihre eigene. */
+html.eingebettet:not(.ausprobieren) { scrollbar-width: none; }
+html.eingebettet:not(.ausprobieren)::-webkit-scrollbar { display: none; }
+
+body {
+  margin: 0;
+  background: var(--grund);
+  color: var(--tinte);
+  font-family: var(--schrift);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-variant-numeric: lining-nums tabular-nums;
+  overflow-wrap: break-word;
+}
+@media (min-width: 40rem) { body { font-size: 1.125rem; } }
+
+h1, h2, h3, p, ul, dl, dd, figure, address, table { margin: 0; padding: 0; }
+ul { list-style: none; }
+address { font-style: normal; }
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: var(--petrol); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { color: var(--petrol-tief); text-decoration-thickness: 2px; }
+a[href^="tel:"] { white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--petrol); outline-offset: 3px; }
+main:focus { outline: none; }
+
+h1, h2 { font-weight: 560; letter-spacing: -.018em; text-wrap: balance; }
+h1 { font-size: clamp(1.625rem, 1rem + 2.9vw, 3.125rem); line-height: 1.06; }
+h2 { font-size: clamp(1.75rem, 1.3rem + 1.7vw, 2.5rem); line-height: 1.1; }
+h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+p { text-wrap: pretty; }
+
+.innen { width: min(100% - 2 * var(--rand), 80rem); margin-inline: auto; }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.einleitung { margin-top: 1rem; max-width: 34rem; }
+
+.demo-hinweis {
+  padding: .45rem max(var(--rand), (100% - 80rem) / 2);
+  background: #f1f3f3;
+  border-bottom: 1px solid var(--linie);
+  color: #46535a;
+  font-size: .8125rem;
+  line-height: 1.4;
+}
+.demo-hinweis a { color: inherit; white-space: nowrap; }
+@media (min-width: 62.5rem) { .demo-hinweis { display: flex; justify-content: space-between; gap: 2rem; } }
+.eingebettet .demo-hinweis { display: none; }
+
+.sprung { position: absolute; left: var(--rand); top: -5rem; z-index: 20; padding: .6rem .9rem; background: var(--tinte); color: #fff; }
+.sprung:focus { top: .5rem; color: #fff; }
+
+.knopf {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3.125rem; padding: .7rem 1.6rem;
+  border: 1px solid var(--petrol); border-radius: 3px;
+  background: var(--petrol); color: #fff;
+  font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.knopf:hover { background: var(--petrol-tief); border-color: var(--petrol-tief); color: #fff; }
+.knopf-leise { background: transparent; border-color: var(--tinte); color: var(--tinte); }
+.knopf-leise:hover { background: var(--tinte); border-color: var(--tinte); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .knopf { transition: none; } }
+
+.bild img { width: 100%; background: #e6eaea; }
+.bild figcaption { margin-top: .7rem; max-width: 34rem; color: var(--tinte-leise); font-size: .9375rem; line-height: 1.45; }
+
+.abschnitt { margin-top: var(--abstand); }
+
+/* ---------- Kopf ---------- */
+.kopf { position: sticky; top: 0; z-index: 10; background: var(--salbei); }
+.kopf-innen { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; }
+.marke { display: inline-flex; align-items: center; gap: .6rem; color: var(--tinte); font-weight: 620; text-decoration: none; white-space: nowrap; padding-block: .6rem; }
+.marke-zeichen { flex: none; width: 2.1rem; height: 1.4rem; fill: none; stroke: var(--petrol); stroke-width: 5; stroke-linecap: round; }
+.marke:hover { color: var(--tinte); text-decoration: none; }
+.marke-name.eigen { white-space: normal; line-height: 1.12; text-wrap: balance; }   /* Vorschau mit eigenem Namen: darf umbrechen */
+/* Vorschau mit eigener Farbe (zeig.js setzt --eigen): Der helle Grund bekommt denselben Ton */
+html.farbig {
+  --petrol: var(--eigen); --petrol-tief: color-mix(in srgb, var(--eigen) 78%, #000);
+  --salbei: color-mix(in srgb, var(--eigen) 13%, #f6f7f5); --salbei-tief: color-mix(in srgb, var(--eigen) 24%, #f6f7f5);
+}
+.kopf-nav { display: none; }
+.kopf-nav a { color: var(--tinte); font-size: 1.0625rem; text-decoration: none; white-space: nowrap; }
+.kopf-nav a:hover { color: var(--petrol-tief); text-decoration: underline; text-decoration-thickness: 1px; }
+.kopf-tel { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--tinte); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.kopf-tel:hover { color: var(--petrol-tief); text-decoration: underline; }
+.kopf-tel-wort { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.menue-knopf {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0;
+  border: 0; background: none; color: var(--tinte);
+  font: inherit; font-weight: 600; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em;
+}
+.menue-knopf:hover { color: var(--petrol-tief); text-decoration-thickness: 2px; }
+@media (max-width: 62.4375rem) {
+  /* Am Handy: Name, Telefon, Menü. Das Menü klappt als Liste unter dem Kopf auf. */
+  .marke { margin-right: auto; }
+  .kopf-tel { order: 2; }
+  .menue-knopf { order: 3; }
+  .kopf-nav.ist-offen {
+    display: block; position: absolute; left: 0; right: 0; top: 100%;
+    padding: 0 var(--rand) .5rem;
+    background: var(--salbei); border-bottom: 1px solid var(--tinte);
+  }
+  .kopf-nav.ist-offen a { display: flex; align-items: center; min-height: 3.125rem; border-top: 1px solid var(--salbei-tief); }
+}
+@media (max-width: 26.5rem) {
+  .marke { gap: .45rem; }
+  .marke-zeichen { width: 1.5rem; height: 1rem; }
+  .kopf-innen { gap: .75rem; }
+  .marke, .kopf-tel, .menue-knopf { font-size: 1rem; }
+}
+@media (max-width: 24.9375rem) {
+  .marke-zeichen { display: none; }   /* Name, Telefon und Menü gehen vor */
+  .kopf-innen { gap: .625rem; }
+  .marke, .kopf-tel, .menue-knopf { font-size: .9375rem; }
+}
+@media (min-width: 62.5rem) {
+  .kopf-innen { min-height: 4.5rem; }
+  .menue-knopf { display: none; }
+  .kopf-nav { display: flex; gap: clamp(1.1rem, 2.2vw, 2.25rem); margin-left: auto; margin-right: clamp(.5rem, 2.5vw, 3rem); }
+  .kopf-nav a { padding-block: .6rem; }
+}
+@media (min-width: 75rem) {
+  .kopf-tel-wort { position: static; width: auto; height: auto; margin-right: .3em; clip-path: none; font-weight: 400; color: var(--tinte-leise); }
+}
+
+/* ---------- Auftakt: der Wochenplan ---------- */
+.auftakt { background: var(--salbei); }
+.auftakt-bild img { width: 100%; aspect-ratio: 390 / 160; object-fit: cover; object-position: 50% 38%; }
+@media (max-width: 39.9375rem) and (max-height: 40rem) { .auftakt-bild img { aspect-ratio: 390 / 124; } }   /* niedrige Rahmen der Vergleichsseite: Platz für den Plan */
+.auftakt-text { width: min(100% - 2 * var(--rand), 44rem); margin-inline: auto; padding-block: 1.1rem 2.25rem; }
+
+.status { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: .55em; margin-top: .4rem; }
+.status strong { font-weight: 600; }
+.status-mehr { display: inline-block; margin: -.5rem 0 -.5rem .35em; padding-block: .5rem; white-space: nowrap; }
+.status-punkt { flex: none; width: .625rem; height: .625rem; border: 1.5px solid var(--tinte-leise); border-radius: 50%; }
+.status[data-zustand="offen"] .status-punkt { background: var(--petrol); border-color: var(--petrol); }
+.status[data-zustand="pause"] .status-punkt { border-color: var(--petrol); }
+.status[data-zustand="zu"] strong::after, .status[data-zustand="pause"] strong::after, .status[data-zustand="unbekannt"] strong::after { content: ","; }
+
+.termin { margin-top: 1.15rem; }
+.gruppe { min-width: 0; margin: 0; padding: 0; border: 0; }
+.gruppe legend { padding: 0; font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.gruppe-hilfe { min-height: 3em; margin-top: .1rem; line-height: 1.45; }
+.fehler { margin-top: .35rem; color: var(--fehler); font-weight: 600; }
+
+/* Tage stehen oben, Tageszeiten links. Jedes Feld ist ein Ankreuzfeld, ein Strich heisst geschlossen. */
+.wochenplan { margin-top: .5rem; }
+.wochenplan table { width: calc(100% + 8px); margin-inline: -4px; border-collapse: separate; border-spacing: 4px; table-layout: fixed; }
+.wochenplan th, .wochenplan td { padding: 0; text-align: center; font-weight: 400; }
+.wochenplan thead td { width: 4.75rem; }
+.wochenplan thead th { padding-bottom: .1rem; font-weight: 600; line-height: 1.2; }
+.wochenplan thead .heute { color: var(--petrol); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .22em; }
+.wochenplan tbody th { text-align: left; font-size: .875rem; font-weight: 600; line-height: 1.25; overflow-wrap: normal; }
+.wochenplan tbody small { display: block; color: var(--tinte-leise); font-size: .875rem; font-weight: 400; }
+.rf-zelle { position: relative; display: block; height: 2.875rem; }
+.rf-zelle input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.rf-kachel {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  height: 100%; border-radius: 3px;
+  background: #fff; color: var(--petrol);
+  font-size: .8125rem; line-height: 1.1;
+}
+.rf-kachel::before { /* Häkchen, erst angekreuzt sichtbar */
+  content: ""; display: none; width: 1.25rem; height: 1rem;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath d='M2.5 8.5l5 5L17.5 2.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E");
+}
+.rf-zelle input:hover + .rf-kachel { box-shadow: inset 0 0 0 2px var(--petrol); }
+.rf-zelle input:checked + .rf-kachel { background: var(--petrol); color: #fff; }
+.rf-zelle input:checked + .rf-kachel::before { display: block; }
+.rf-zelle input:checked + .rf-kachel .bis { display: none; }
+.rf-zelle input:focus-visible + .rf-kachel { outline: 2px solid var(--tinte); outline-offset: 2px; }
+.rf-kachel.ist-jetzt::after { content: ""; position: absolute; right: 5px; top: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--petrol); }
+.rf-zelle input:checked + .rf-kachel.ist-jetzt::after { background: #fff; }
+.rf-leer { color: var(--tinte-leise); }
+.wochenplan .bis { display: block; }
+
+.angaben { display: grid; gap: .9rem var(--spalt); margin-top: 1rem; }
+.feld { display: grid; gap: .3rem; align-content: start; }
+.feld label { font-weight: 600; line-height: 1.4; }
+.feld input {
+  width: 100%; min-height: 3rem; padding: .6rem .8rem;
+  border: 1px solid transparent; border-radius: 3px;
+  background: #fff; color: var(--tinte); font: inherit;
+}
+.feld input:hover { border-color: var(--petrol); }
+.feld input:focus-visible { outline-offset: 2px; }
+.feld [aria-invalid="true"] { border-color: var(--fehler); box-shadow: inset 0 0 0 1px var(--fehler); }
+.feld .fehler { margin-top: 0; }
+.erstes-mal { display: flex; align-items: center; gap: .65rem; min-height: 2.75rem; cursor: pointer; }
+.erstes-mal input {
+  -webkit-appearance: none; appearance: none; flex: none;
+  width: 1.5rem; height: 1.5rem; margin: 0; border-radius: 3px; background: #fff center / 1.1rem no-repeat; cursor: pointer;
+}
+.erstes-mal input:hover { box-shadow: inset 0 0 0 2px var(--petrol); }
+.erstes-mal input:checked { background-color: var(--petrol); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath d='M2.5 8.5l5 5L17.5 2.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E"); }
+.demo-vorab { color: var(--tinte-leise); font-size: .9375rem; line-height: 1.45; }
+html:not(.js) .angaben { display: none; }
+@media (forced-colors: active) {
+  .rf-kachel, .feld input { border: 1px solid; }
+  .rf-zelle input:checked + .rf-kachel { outline: 4px solid; outline-offset: -4px; }
+  .erstes-mal input { -webkit-appearance: auto; appearance: auto; }
+}
+
+@media (max-width: 61.9375rem) {
+  .angaben-fuss { display: contents; }
+  .angaben .erstes-mal { order: 1; margin-block: -.25rem; }
+  .angaben .knopf { order: 2; }
+  .angaben .demo-vorab { order: 3; }
+}
+@media (min-width: 40rem) and (max-width: 61.9375rem) {
+  .auftakt-bild img { aspect-ratio: 5 / 2; }
+  .angaben { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .angaben .erstes-mal, .angaben .demo-vorab { grid-column: 1 / -1; }
+}
+@media (min-width: 40rem) {
+  .gruppe-hilfe { min-height: 0; }
+  .wochenplan thead td { width: 9.25rem; }
+  .wochenplan tbody th { font-size: 1.0625rem; white-space: nowrap; }
+  .wochenplan tbody small { display: inline; margin-left: .35em; font-size: 1rem; }
+  .rf-kachel { font-size: .9375rem; }
+  .wochenplan .bis { display: inline; }
+}
+@media (min-width: 62.5rem) {
+  /* links Rand und Plan, rechts das Bild bis an den Fensterrand */
+  .auftakt {
+    display: grid;
+    grid-template-columns: max(var(--rand), (100% - 80rem) / 2) minmax(0, min(44rem, 56vw)) clamp(2rem, 3.6vw, 3.5rem) minmax(0, 1fr);
+  }
+  .auftakt-bild { grid-column: 4; grid-row: 1; position: relative; }
+  .auftakt-bild img { position: absolute; inset: 0; height: 100%; max-height: 54rem; aspect-ratio: auto; object-position: 46% 50%; }
+  .auftakt-text { grid-column: 2; grid-row: 1; width: auto; margin: 0; padding-block: clamp(1.25rem, 3.6vh, 3rem) 2.5rem; }
+  .termin { margin-top: clamp(1rem, 2.6vh, 2rem); }
+  .gruppe legend { font-size: 1.375rem; }
+  .angaben { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto; column-gap: 1rem; margin-top: 1rem; }
+  .angaben .knopf { margin-top: calc(1.4 * 1.125rem + .3rem); min-height: 3rem; }
+  .angaben-fuss { grid-column: 1 / -1; display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; margin-top: -.2rem; }
+  .erstes-mal { flex: none; }
+  .demo-vorab { padding-top: .35rem; }
+}
+
+/* ---------- Bestätigung und die E-Mail, die am Empfang ankäme ---------- */
+.termin.gesendet > :not(.termin-fertig) { display: none; }
+.termin-fertig { padding-top: .5rem; }
+.termin-fertig:focus { outline: none; }
+.termin-fertig p { margin-top: .6rem; max-width: 36rem; }
+.termin-fertig .knopf { margin-top: 1.25rem; }
+.am-stueck { white-space: nowrap; }
+.mail { margin-top: 1rem; border-radius: 3px; background: #fff; overflow: hidden; }
+.mail dl { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+.mail dt { padding-right: 1.25rem; color: var(--tinte-leise); }
+.mail dd { overflow-wrap: anywhere; }
+.mail-kopf { padding: .7rem 1rem; border-bottom: 1px solid var(--linie); font-size: .9375rem; line-height: 1.5; }
+.termin-fertig .mail-betreff { max-width: none; margin: 0; padding: .7rem 1rem .75rem; border-bottom: 1px solid var(--linie); font-weight: 600; line-height: 1.35; }
+.mail-inhalt { display: grid; gap: .5rem 2rem; padding: .85rem 1rem 1rem; font-size: 1rem; }
+.mail-inhalt dt, .mail-inhalt dd { padding-block: .25rem; }
+.mail-plan { width: 100%; max-width: 17.5rem; border-collapse: separate; border-spacing: 3px; table-layout: fixed; font-size: .875rem; line-height: 1.2; }
+.mail-plan th { padding: 0; font-weight: 400; color: var(--tinte-leise); text-align: center; }
+.mail-plan tbody th { text-align: left; }
+.mail-plan thead td { width: 5rem; }
+.mail-plan td { height: 1.25rem; border-radius: 2px; background: #e6eeec; }
+.mail-plan thead td, .mail-plan .leer { background: none; }
+.mail-plan .an { background: var(--petrol); }
+@media (min-width: 40rem) { .mail-inhalt { grid-template-columns: auto minmax(0, 1fr); align-items: start; } .mail-plan { width: 17.5rem; } }
+
+/* ---------- Angebot ---------- */
+.angebot-bild { margin-top: 1.75rem; }
+.liste { margin-top: 1.75rem; border-bottom: 1px solid var(--linie); }
+.liste li { padding: .85rem 0 .95rem; border-top: 1px solid var(--linie); }
+.liste li:first-child { border-top-color: var(--tinte); }
+.liste h3 { font-size: inherit; line-height: inherit; }
+
+@media (min-width: 40rem) {
+  .liste li { display: grid; grid-template-columns: minmax(0, 14.5rem) minmax(0, 1fr); column-gap: 1.5rem; }
+}
+@media (min-width: 62.5rem) {
+  .angebot-text { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; column-gap: var(--spalt); }
+  .angebot-text > h2, .angebot-text > .einleitung, .angebot-bild { grid-column: 1 / span 4; }
+  .angebot-bild { grid-row: 3; align-self: start; margin-top: 2.5rem; }
+  .angebot-text > .liste { grid-column: 6 / -1; grid-row: 1 / span 3; align-self: start; margin-top: .5rem; }
+}
+
+/* ---------- Training ---------- */
+.training-seite { margin-top: 2rem; }
+.training-seite p { margin-top: 1rem; max-width: 34rem; }
+.training-klein { width: 72%; margin: 2rem 0 0 auto; }
+
+@media (min-width: 62.5rem) {
+  .training-raster { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--spalt); align-items: start; }
+  .training-gross { grid-column: 1 / span 8; }
+  .training-seite { grid-column: 9 / -1; margin-top: 0; }
+  .training-klein { width: auto; margin: clamp(4rem, 9vw, 8rem) 0 0; }
+}
+
+/* ---------- Fragen vor dem ersten Termin ---------- */
+/* Überschrift oben, darunter zwei breite Spalten: Die Antworten laufen auf rund 65 Zeichen je Zeile. */
+.fragen { margin-top: clamp(1.75rem, 3.5vw, 2.75rem); }
+.frage { padding: 1rem 0 1.6rem; border-top: 1px solid var(--linie); }
+.frage:first-child { border-top-color: var(--tinte); }
+.frage p { margin-top: .4rem; max-width: 34rem; }
+
+@media (min-width: 46rem) {
+  .fragen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--spalt); }
+  .frage:nth-child(2) { border-top-color: var(--tinte); }
+  .frage { padding-bottom: 2.25rem; }
+}
+
+/* ---------- Team ---------- */
+.team { margin-top: 1.75rem; border-bottom: 1px solid var(--linie); }
+.team li { display: grid; gap: .1rem; padding: .85rem 0 .95rem; border-top: 1px solid var(--linie); }
+.team li:first-child { border-top-color: var(--tinte); }
+.team b { font-weight: 600; }
+.team-notiz { margin-top: 1.25rem; max-width: 31rem; }
+.team-bild { margin-top: 2.25rem; }
+
+@media (min-width: 62.5rem) {
+  .team-raster { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--spalt); align-items: start; }
+  .team-text { grid-column: 1 / span 5; }
+  .team-bild { grid-column: 7 / -1; margin-top: .4rem; }
+  .team { margin-top: 2.5rem; }
+}
+
+/* ---------- So finden Sie uns ---------- */
+.haus-bild { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.praxis-raster { display: grid; gap: 2.5rem var(--spalt); margin-top: clamp(2.25rem, 4vw, 3.5rem); }
+.praxis-adresse address, .praxis-kontakt { margin-top: .4rem; }
+.praxis-kontakt { margin-top: .7rem; }
+.praxis-kontakt a, .fuss a { display: inline-block; padding-block: .3rem; }
+.praxis-wege p { margin-top: .35rem; max-width: 30rem; }
+.praxis-wege p + h3 { margin-top: 1.5rem; }
+
+.zeiten { width: 100%; margin-top: .65rem; border-collapse: collapse; }
+.zeiten th, .zeiten td { padding: .5rem 0; border-top: 1px solid var(--linie); font-weight: 400; text-align: left; white-space: nowrap; }
+.zeiten td { padding-left: .75rem; text-align: right; }
+.zeiten tr:first-child th, .zeiten tr:first-child td { border-top-color: var(--tinte); }
+.zeiten tr:last-child th, .zeiten tr:last-child td { border-bottom: 1px solid var(--linie); }
+.zeiten .ist-heute th, .zeiten .ist-heute td { font-weight: 600; }
+.zeiten .ist-heute th::after { content: "heute"; margin-left: .6em; color: var(--petrol); font-size: .875rem; font-weight: 400; }
+/* Feiertag oder Praxisferien: Die Zeiten der Zeile gelten heute nicht */
+.zeiten .ist-zu th::after { content: "heute geschlossen"; display: block; margin-left: 0; }
+.zeiten .ist-zu td { font-weight: 400; color: var(--tinte-leise); text-decoration: line-through; }
+.zeiten-notiz { margin-top: .8rem; max-width: 30rem; color: var(--tinte-leise); font-size: .9375rem; line-height: 1.45; }
+.zeiten-notiz + .zeiten-notiz { margin-top: .5rem; }
+
+@media (min-width: 46rem) {
+  .praxis-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .praxis-zeiten { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (min-width: 75rem) {
+  .praxis-raster { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .praxis-adresse { grid-column: 1 / span 3; }
+  .praxis-wege { grid-column: 5 / span 4; }
+  .praxis-zeiten { grid-column: 9 / -1; grid-row: auto; }
+}
+
+/* ---------- Fuss ---------- */
+.fuss { margin-top: var(--abstand); padding-block: 2.25rem 3rem; border-top: 1px solid var(--linie); font-size: 1rem; }
+.fuss-innen { display: grid; gap: 1.25rem var(--spalt); }
+.fuss b { font-weight: 600; }
+.fuss a { color: var(--tinte); }
+.fuss-platzhalter { max-width: 24rem; color: var(--tinte-leise); font-size: .9375rem; }
+@media (min-width: 46rem) {
+  .fuss-innen { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .fuss-innen > p:nth-child(1) { grid-column: 1 / span 4; }
+  .fuss-innen > p:nth-child(2) { grid-column: 5 / span 4; }
+  .fuss-platzhalter { grid-column: 9 / -1; }
+}
+
+/* ---------- Sehr schmale Schirme (unter 360 px): nichts läuft über ---------- */
+@media (max-width: 22.4375rem) {
+  :root { --rand: 1rem; }
+  .kopf-innen { gap: .5rem; }
+  .marke { white-space: normal; line-height: 1.1; padding-block: .3rem; }
+  .wochenplan thead td { width: 4.25rem; }
+  .zeiten .ist-heute:not(.ist-zu) th::after { content: none; }
+}

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="de" data-name="Gasthaus zum Hochstamm" data-ort="Musterwil">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gasthaus zum Hochstamm, Musterwil · Mittagsmenü, Tischreservation, Saal</title>
+<meta name="claude:search" content="Neue Website des erfundenen Gasthauses zum Hochstamm in Musterwil (Demo von Marius König). Zuoberst steht das Riegelhaus als grosses Foto, daneben «jetzt geöffnet», Telefon, «Tisch reservieren» und das nächste Mittagsmenü. Darunter folgen Wochenmenü, Gaststube und Garten, Reservation in drei Schritten, Saal mit Plan, Öffnungszeiten und Anfahrt. Weisser Grund, schwarze Schrift, Überschriften in einer Serifenschrift, Ochsenblut als einzige Akzentfarbe, sechs Fotos (mit KI erzeugt).">
+<meta name="description" content="Gasthaus zum Hochstamm in Musterwil: Mittagsmenü von Mittwoch bis Sonntag, Tisch in drei Schritten reservieren, Saal für Feste bis 80 Personen. Demo, erfundener Betrieb.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23792423'/%3E%3Cg fill='none' stroke='%23fff'%3E%3Cpath stroke-width='4' d='M11 7v26M29 7v26M11 19h18'/%3E%3Cpath stroke-width='2.4' d='M20 20l-7.6 13M20 20l7.6 13'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/castoro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+<script>
+/* Nur im Vergleichsrahmen (iframe mit name="vn-…"): Der Demo-Hinweis steht dort aussen, zeig.js ist das Gegenstück der Bühne. */
+if (/^vn-/.test(window.name) && window.parent !== window) {
+  document.documentElement.classList.add('eingebettet');
+  document.addEventListener('DOMContentLoaded', function () { var s = document.createElement('script'); s.src = '../../zeig.js'; document.body.appendChild(s); });
+}
+</script>
+</head>
+<body>
+
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<p class="demo-hinweis"><span>Demo · erfundener Betrieb. Namen, Angaben und Preise sind Beispiele, Fotos mit KI erzeugt.</span> <a href="../../index.html#gasthaus">Zurück zum Vergleich</a></p>
+
+<header class="kopf" id="kopf">
+  <div class="kopf-innen">
+    <a class="marke" href="#inhalt" aria-label="Gasthaus zum Hochstamm, zum Seitenanfang">
+      <!-- Zeichen: ein H aus zwei Ständern, einem Riegel und zwei Streben, wie am Haus -->
+      <svg class="marke-zeichen" viewBox="6 2 28 36" aria-hidden="true"><path d="M9 3v34M31 3v34M9 19h22"/><path class="strebe" d="M20 20 11 36M20 20l9 16"/></svg>
+      <span class="marke-name" data-statt="{name}"><span>Gasthaus</span> <span>zum Hochstamm</span></span>
+    </a>
+    <button type="button" class="menue-knopf" id="menue-knopf" aria-expanded="false" aria-controls="kopf-nav" hidden>Menü</button>
+    <nav class="kopf-nav" id="kopf-nav" aria-label="Seitenbereiche">
+      <a href="#wochenmenu">Mittagsmenü</a>
+      <a class="nur-menue" href="#haus">Gaststube und Garten</a>
+      <a href="#reservation">Reservation</a>
+      <a href="#saal">Saal</a>
+      <a href="#besuch">Öffnungszeiten und Anfahrt</a>
+    </nav>
+    <a class="kopf-tel" href="tel:+41710000000" data-zeig="telefon"><span class="kopf-tel-wort">Telefon </span>071 000 00 00</a>
+  </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+
+  <!-- ===== Auftakt: das Haus, darunter links der Satz zum Haus, rechts das Nötige ===== -->
+  <section class="auftakt" aria-labelledby="auftakt-titel">
+    <div class="auftakt-innen">
+      <figure class="auftakt-bild">
+        <picture>
+          <source media="(max-width: 699px)" srcset="bilder/haus-hoch-640.webp 640w, bilder/haus-hoch-1052.webp 1052w" sizes="100vw" width="1052" height="789">
+          <img src="bilder/haus-1399.webp" srcset="bilder/haus-800.webp 800w, bilder/haus-1399.webp 1399w" sizes="(min-width: 1440px) 1360px, (min-width: 1000px) calc(100vw - 80px), calc(100vw - 64px)" width="1399" height="789" fetchpriority="high" alt="Das Gasthaus zum Hochstamm: Riegelhaus mit rotem Fachwerk und grünen Fensterläden, davor Holztische auf dem Kiesplatz, daneben Apfelbäume auf der Wiese.">
+        </picture>
+        <figcaption>Das Riegelhaus, vom Obstgarten her gesehen.</figcaption>
+      </figure>
+
+      <div class="auftakt-raster">
+        <div class="noetig">
+          <p class="status" id="status" data-zustand="unbekannt" data-zeig="zeiten">
+            <span class="status-punkt" aria-hidden="true"></span>
+            <span class="status-text">
+              <strong id="status-haupt">Mittwoch bis Samstag 9.00 bis 23.00 Uhr, Sonntag bis 21.00 Uhr</strong>
+              <span id="status-neben">Montag und Dienstag Ruhetag</span>
+              <a class="status-zeiten" href="#besuch">Alle Zeiten</a>
+            </span>
+          </p>
+
+          <div class="auftakt-knoepfe">
+            <a class="knopf knopf-haupt" href="#reservation">Tisch reservieren</a>
+            <a class="knopf knopf-rand" href="tel:+41710000000"><span class="nur-schmal">Anrufen</span><span class="nur-breit"><span class="tel-vor">oder </span>071 000 00 00</span></a>
+          </div>
+
+          <div class="tageskarte" role="group" aria-labelledby="tk-wann" data-zeig="menue">
+            <p class="tk-kopf"><strong id="tk-wann">Mittagsmenü</strong> <span id="tk-datum">Mittwoch bis Sonntag</span></p>
+            <div id="tk-inhalt">
+              <p class="tk-dazu">Jeden Tag ein Menü mit Fleisch oder Fisch und ein vegetarisches, dazu Tagessuppe oder Salat.</p>
+            </div>
+            <p class="tk-fuss">Serviert von 11.30 bis 13.30 Uhr. <a href="#wochenmenu">Ganze Woche ansehen</a></p>
+          </div>
+        </div>
+
+        <div class="auftakt-text">
+          <h1 id="auftakt-titel" data-statt="{name} in {ort}.">Im Riegelhaus an der Dorfstrasse wird seit 1894 gewirtet.</h1>
+          <p class="auftakt-lead">Familie Stieger-Buob kocht von Mittwoch bis Sonntag: mittags zwei Menüs, abends von der Karte. Im Sommer sitzen Sie im Garten unter den Apfelbäumen, im Winter in der Gaststube am Kachelofen. Für Feste gibt es den Saal mit 80 Plätzen.</p>
+          <p class="auftakt-ort">Dorfstrasse 12, 9999 Musterwil. <a href="#besuch">Anfahrt und Parkplätze</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Mittagsmenü der Woche ===== -->
+  <section class="bereich" id="wochenmenu" aria-labelledby="wm-titel">
+    <div class="innen">
+      <div class="menue-kopf">
+        <h2 id="wm-titel">Mittagsmenü <span id="wm-wann">dieser Woche</span></h2>
+        <p><span id="wm-woche">Mittwoch bis Sonntag</span>, 11.30 bis 13.30 Uhr. Zu jedem Menü gehört die Tagessuppe oder ein grüner Salat.</p>
+      </div>
+
+      <div class="menue-raster">
+        <div class="menue-links">
+          <figure class="menue-bild-1">
+            <img src="bilder/felchenfilet-1049.webp" srcset="bilder/felchenfilet-640.webp 640w, bilder/felchenfilet-1049.webp 1049w" sizes="(min-width: 1440px) 664px, (min-width: 1000px) 46vw, (min-width: 700px) calc(100vw - 64px), calc(100vw - 40px)" width="1049" height="789" loading="lazy" alt="Felchenfilet im Bierteig mit Salzkartoffeln, Tartarsauce und Zitrone auf einem weissen Teller.">
+            <figcaption>Freitags gibt es Fisch, hier Felchenfilet im Bierteig mit Salzkartoffeln und Tartarsauce.</figcaption>
+          </figure>
+
+          <figure class="menue-bild-2">
+            <img src="bilder/spinatknoepfli-1049.webp" srcset="bilder/spinatknoepfli-640.webp 640w, bilder/spinatknoepfli-1049.webp 1049w" sizes="(min-width: 1440px) 548px, (min-width: 1000px) 39vw, (min-width: 700px) calc(100vw - 64px), calc(100vw - 40px)" width="1049" height="789" loading="lazy" alt="Spinatknöpfli in der Gusseisenpfanne, mit Käse überbacken, Röstzwiebeln obenauf.">
+            <figcaption>Spinatknöpfli mit Bergkäse, im Pfännli überbacken.</figcaption>
+          </figure>
+        </div>
+
+        <div class="menue-rechts">
+          <ol class="woche" id="woche">
+            <li class="tag" data-tag="3">
+              <h3 class="tag-name"><span class="tag-wort">Mittwoch</span> <span class="tag-datum" data-datum></span></h3>
+              <p class="tag-vorweg">Tagessuppe: <span class="tag-suppe">Gerstensuppe</span></p>
+              <ul class="gerichte">
+                <li><span class="g-name">Ghackets mit Hörnli und Apfelmus</span><span class="g-preis">19.50</span></li>
+                <li class="vegi"><span class="g-name">Gemüsewähe mit Blattsalat <i>vegetarisch</i></span><span class="g-preis">18.50</span></li>
+              </ul>
+            </li>
+            <li class="tag" data-tag="4">
+              <h3 class="tag-name"><span class="tag-wort">Donnerstag</span> <span class="tag-datum" data-datum></span></h3>
+              <p class="tag-vorweg">Tagessuppe: <span class="tag-suppe">Flädlisuppe</span></p>
+              <ul class="gerichte">
+                <li><span class="g-name">Kalbsbratwurst mit Zwiebelsauce und Rösti</span><span class="g-preis">21.50</span></li>
+                <li class="vegi"><span class="g-name">Älplermagronen mit Apfelmus <i>vegetarisch</i></span><span class="g-preis">19.50</span></li>
+              </ul>
+            </li>
+            <li class="tag" data-tag="5">
+              <h3 class="tag-name"><span class="tag-wort">Freitag</span> <span class="tag-datum" data-datum></span></h3>
+              <p class="tag-vorweg">Tagessuppe: <span class="tag-suppe">Kürbissuppe</span></p>
+              <ul class="gerichte">
+                <li><span class="g-name">Felchenfilet im Bierteig mit Salzkartoffeln</span><span class="g-preis">24.50</span></li>
+                <li class="vegi"><span class="g-name">Spinatknöpfli mit Bergkäse <i>vegetarisch</i></span><span class="g-preis">19.50</span></li>
+              </ul>
+            </li>
+            <li class="tag" data-tag="6">
+              <h3 class="tag-name"><span class="tag-wort">Samstag</span> <span class="tag-datum" data-datum></span></h3>
+              <p class="tag-vorweg">Tagessuppe: <span class="tag-suppe">Rüeblisuppe</span></p>
+              <ul class="gerichte">
+                <li><span class="g-name">Paniertes Schweinsschnitzel mit Pommes frites</span><span class="g-preis">22.50</span></li>
+                <li class="vegi"><span class="g-name">Rösti mit Spiegelei und Gemüse <i>vegetarisch</i></span><span class="g-preis">19.50</span></li>
+              </ul>
+            </li>
+            <li class="tag" data-tag="0">
+              <h3 class="tag-name"><span class="tag-wort">Sonntag</span> <span class="tag-datum" data-datum></span></h3>
+              <p class="tag-vorweg">Tagessuppe: <span class="tag-suppe">Bouillon mit Gemüsestreifen</span></p>
+              <ul class="gerichte">
+                <li><span class="g-name">Sonntagsbraten vom Kalb mit Kartoffelstock und Rüebli</span><span class="g-preis">32.00</span></li>
+                <li class="vegi"><span class="g-name">Pilzragout mit Knöpfli <i>vegetarisch</i></span><span class="g-preis">24.50</span></li>
+              </ul>
+            </li>
+          </ol>
+
+          <div class="immer">
+            <h3>Immer auf der Karte</h3>
+            <ul class="gerichte">
+              <li><span class="g-name">Cordon bleu vom Schwein mit Pommes frites</span><span class="g-preis">32.50</span></li>
+              <li><span class="g-name">Geschnetzeltes vom Kalb mit Rösti</span><span class="g-preis">38.00</span></li>
+              <li><span class="g-name">Mostbröckli-Teller mit Bauernbrot</span><span class="g-preis">21.00</span></li>
+              <li><span class="g-name">Wurst-Käse-Salat, garniert</span><span class="g-preis">18.50</span></li>
+              <li><span class="g-name">Öpfelchüechli mit Vanillesauce</span><span class="g-preis">9.50</span></li>
+              <li><span class="g-name">Süssmostcrème</span><span class="g-preis">8.50</span></li>
+            </ul>
+            <p class="immer-fuss">Preise in Franken, inklusive Mehrwertsteuer. Fleisch und Fisch stammen aus der Schweiz.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Gaststube und Garten ===== -->
+  <section class="bereich" id="haus" aria-labelledby="haus-titel">
+    <div class="innen raeume">
+      <figure class="raeume-gross">
+        <img src="bilder/gaststube-1399.webp" srcset="bilder/gaststube-800.webp 800w, bilder/gaststube-1399.webp 1399w" sizes="(min-width: 1440px) 896px, (min-width: 1000px) 62vw, (min-width: 700px) calc(100vw - 64px), calc(134vw - 54px)" width="1399" height="789" loading="lazy" alt="Gaststube mit Holztäfer, gedeckten Holztischen und grünem Kachelofen.">
+        <figcaption>Die Gaststube: neun Tische, 45 Plätze. Der Kachelofen wird von Oktober bis April eingeheizt.</figcaption>
+      </figure>
+
+      <div class="raeume-text">
+        <h2 id="haus-titel">Gaststube und Garten</h2>
+        <p>Bei schönem Wetter decken wir draussen unter den Apfelbäumen, sonst sitzen Sie in der Gaststube. Sagen Sie bei der Reservation, wo Sie lieber sitzen.</p>
+        <p>Kinderstühle und Malstifte sind da. Hunde dürfen mit in die Gaststube und in den Garten.</p>
+      </div>
+
+      <figure class="raeume-klein">
+        <img src="bilder/garten-1049.webp" srcset="bilder/garten-640.webp 640w, bilder/garten-1049.webp 1049w" sizes="(min-width: 1440px) 690px, (min-width: 1000px) 48vw, (min-width: 700px) calc(100vw - 64px), calc(100vw - 40px)" width="1049" height="789" loading="lazy" alt="Gartenwirtschaft: Holztische mit rot-weiss karierten Tischtüchern auf dem Kiesplatz unter Apfelbäumen.">
+        <figcaption>Die Gartenwirtschaft: 60 Plätze, offen von Mai bis September bei trockenem Wetter.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== Reservation ===== -->
+  <section class="bereich bereich-linie" id="reservation" aria-labelledby="res-titel">
+    <div class="innen res-raster">
+      <div class="res-text">
+        <h2 id="res-titel">Tisch reservieren</h2>
+        <p>Drei Schritte, ohne Konto. Wir halten Ihren Tisch 15 Minuten frei.</p>
+        <p>Für mehr als zwölf Personen oder für den Saal rufen Sie uns bitte an: <a href="tel:+41710000000">071 000 00 00</a>.</p>
+      </div>
+
+      <form class="res" id="res" method="dialog" novalidate data-zeig="reservation">
+        <noscript><p class="fehler">Die Reservation hier braucht JavaScript. Rufen Sie uns bitte an: 071 000 00 00.</p></noscript>
+        <ol class="res-fortschritt" id="res-fortschritt" aria-label="Fortschritt">
+          <li data-f="1" aria-current="step"><span>1</span> Wann</li>
+          <li data-f="2"><span>2</span> Wer</li>
+          <li data-f="3"><span>3</span> Prüfen</li>
+        </ol>
+
+        <fieldset class="res-schritt" data-schritt="1">
+          <legend tabindex="-1">Wann kommen Sie, und zu wievielt?</legend>
+
+          <div class="feld">
+            <span class="feld-name" id="res-l-tag">Tag</span>
+            <div class="chips" id="res-tage" role="radiogroup" aria-labelledby="res-l-tag"></div>
+            <div class="res-spaeter" id="res-spaeter" hidden>
+              <label class="feld-name" for="res-datum">Datum</label>
+              <input type="date" id="res-datum" aria-describedby="res-f-datum">
+              <p class="fehler" id="res-f-datum" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <div class="feld">
+            <span class="feld-name" id="res-l-zeit">Zeit</span>
+            <div class="chips chips-zeit" id="res-zeiten" role="radiogroup" aria-labelledby="res-l-zeit" aria-describedby="res-f-zeit res-zeit-hinweis">
+              <span class="chips-gruppe">Mittag</span>
+              <label class="chip"><input type="radio" name="zeit" value="11.30"><span>11.30</span></label>
+              <label class="chip"><input type="radio" name="zeit" value="12.00"><span>12.00</span></label>
+              <label class="chip"><input type="radio" name="zeit" value="12.30"><span>12.30</span></label>
+              <label class="chip"><input type="radio" name="zeit" value="13.00"><span>13.00</span></label>
+              <span class="chips-gruppe">Abend</span>
+              <label class="chip"><input type="radio" name="zeit" value="18.00"><span>18.00</span></label>
+              <label class="chip"><input type="radio" name="zeit" value="18.30"><span>18.30</span></label>
+              <label class="chip"><input type="radio" name="zeit" value="19.00"><span>19.00</span></label>
+              <label class="chip"><input type="radio" name="zeit" value="19.30"><span>19.30</span></label>
+              <label class="chip"><input type="radio" name="zeit" value="20.00"><span>20.00</span></label>
+              <label class="chip"><input type="radio" name="zeit" value="20.30"><span>20.30</span></label>
+            </div>
+            <p class="feld-hinweis" id="res-zeit-hinweis"></p>
+            <p class="fehler" id="res-f-zeit" hidden>Bitte wählen Sie eine Zeit.</p>
+          </div>
+
+          <div class="feld">
+            <span class="feld-name" id="res-l-pers">Personen</span>
+            <div class="zaehler" role="group" aria-labelledby="res-l-pers">
+              <button type="button" id="res-minus" aria-label="Eine Person weniger">−</button>
+              <output id="res-personen" aria-live="polite">2</output>
+              <button type="button" id="res-plus" aria-label="Eine Person mehr">+</button>
+            </div>
+            <p class="feld-hinweis" id="res-pers-hinweis"></p>
+          </div>
+
+          <div class="res-knoepfe">
+            <button type="button" class="knopf knopf-haupt" data-weiter>Weiter</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="res-schritt" data-schritt="2" hidden>
+          <legend tabindex="-1">Auf welchen Namen?</legend>
+          <div class="feld">
+            <label class="feld-name" for="res-name">Name</label>
+            <input type="text" id="res-name" name="name" autocomplete="name" aria-describedby="res-f-name">
+            <p class="fehler" id="res-f-name" hidden>Bitte geben Sie Ihren Namen an.</p>
+          </div>
+          <div class="feld">
+            <label class="feld-name" for="res-tel">Telefon <small>für Rückfragen</small></label>
+            <input type="tel" id="res-tel" name="telefon" autocomplete="tel" inputmode="tel" aria-describedby="res-f-tel">
+            <p class="fehler" id="res-f-tel" hidden>Bitte geben Sie eine Telefonnummer an, unter der wir Sie erreichen.</p>
+          </div>
+          <div class="feld">
+            <label class="feld-name" for="res-bem">Bemerkung <small>freiwillig</small></label>
+            <textarea id="res-bem" name="bemerkung" rows="2" placeholder="Kinderstuhl, Allergie, Tisch im Garten"></textarea>
+          </div>
+          <div class="res-knoepfe">
+            <button type="button" class="knopf knopf-haupt" data-weiter>Weiter</button>
+            <button type="button" class="knopf knopf-text" data-zurueck>Zurück</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="res-schritt" data-schritt="3" hidden>
+          <legend tabindex="-1">Stimmt alles?</legend>
+          <dl class="res-zusammen" id="res-zusammen"></dl>
+          <div class="res-knoepfe">
+            <button type="submit" class="knopf knopf-haupt">Reservation anfragen</button>
+            <button type="button" class="knopf knopf-text" data-zurueck>Zurück</button>
+          </div>
+          <p class="demo-vorab">Demo: Beim Absenden wird nichts übermittelt.</p>
+        </fieldset>
+
+        <div class="res-fertig" id="res-fertig" hidden tabindex="-1">
+          <h3>Danke, <span id="res-fertig-name"></span>.</h3>
+          <p id="res-fertig-text"></p>
+          <p class="demo-zeile"><strong>Demo: nichts wurde gesendet.</strong> Im echten Betrieb käme jetzt diese E-Mail bei der Wirtin an:</p>
+          <div class="mail" id="res-mail" role="group" aria-label="So käme die Anfrage im Gasthaus an"></div>
+          <button type="button" class="knopf knopf-rand" id="res-neu">Noch eine Reservation</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== Saal ===== -->
+  <section class="bereich" id="saal" aria-labelledby="saal-titel">
+    <div class="innen saal-raster">
+      <h2 id="saal-titel">Der Saal</h2>
+
+      <figure class="saal-bild">
+        <img src="bilder/saal-1399.webp" srcset="bilder/saal-800.webp 800w, bilder/saal-1399.webp 1399w" sizes="(min-width: 1440px) 1012px, (min-width: 1000px) 70vw, (min-width: 700px) calc(100vw - 64px), calc(134vw - 54px)" width="1399" height="789" loading="lazy" alt="Saal mit offenem Dachgebälk und Holzboden, lange weiss gedeckte Tafeln mit Kerzen und Tannengrün.">
+        <figcaption>Der Saal im ersten Stock, gedeckt für ein Fest an langen Tafeln.</figcaption>
+      </figure>
+
+      <dl class="saal-zahlen">
+        <div><dt>Bankett</dt><dd>bis 80 Plätze</dd></div>
+        <div><dt>Versammlung</dt><dd>bis 120 Stühle</dd></div>
+        <div><dt>Apéro</dt><dd>bis 150 Gäste</dd></div>
+        <div><dt>Fläche</dt><dd>160 m²</dd></div>
+        <div><dt>Saalmiete</dt><dd>CHF&nbsp;250</dd></div>
+      </dl>
+
+      <div class="saal-text">
+        <p>Geburtstag, Vereinsabend, Leidmahl oder Firmenessen: Wir stellen den Saal so, wie Sie ihn brauchen. Er hat eine eigene Bar, eine Bühne, Leinwand und Beamer. Der Lift fährt bis vor die Saaltür. Ab 40 Essen verrechnen wir keine Saalmiete.</p>
+        <p class="saal-anfrage">Für eine Anfrage brauchen wir das Datum, den Anlass und die ungefähre Zahl der Gäste: <a href="tel:+41710000000">071 000 00 00</a> oder hallo@beispiel.ch</p>
+      </div>
+
+      <div class="saal-plan-block">
+        <div class="saal-wahl" role="group" aria-label="Bestuhlung im Plan zeigen">
+          <button type="button" class="wahl" data-saal="bankett" aria-pressed="true">Bankett</button>
+          <button type="button" class="wahl" data-saal="versammlung" aria-pressed="false">Versammlung</button>
+          <button type="button" class="wahl" data-saal="apero" aria-pressed="false">Apéro</button>
+        </div>
+        <figure class="saal-plan">
+          <svg id="saal-svg" viewBox="0 0 520 352" role="img" aria-labelledby="saal-plan-titel">
+            <title id="saal-plan-titel">Plan des Saals, Bestuhlung Bankett mit 80 Plätzen</title>
+            <rect class="sp-wand" x="10" y="10" width="500" height="310"/>
+            <path class="sp-luecke" d="M110 10h60M210 10h60M510 110v50M510 190v50M430 320h46"/>
+            <path class="sp-fenster" d="M110 10h60M210 10h60M510 110v50M510 190v50"/>
+            <path class="sp-tuerbogen" d="M430 320v-46a46 46 0 0 1 46 46"/>
+            <rect class="sp-flaeche" x="22" y="100" width="54" height="130"/>
+            <text class="sp-text" x="49" y="171" text-anchor="middle" transform="rotate(-90 49 165)">Bühne</text>
+            <rect class="sp-flaeche" x="376" y="22" width="122" height="26"/>
+            <text class="sp-text" x="437" y="41" text-anchor="middle">Bar</text>
+            <text class="sp-text" x="453" y="344" text-anchor="middle">Eingang, Lift</text>
+            <g id="saal-moebel"></g>
+          </svg>
+          <figcaption id="saal-legende" aria-live="polite">Bankett: vier Tafeln mit je 20 Plätzen.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Öffnungszeiten, Adresse, Anfahrt ===== -->
+  <section class="bereich bereich-linie" id="besuch" aria-labelledby="besuch-titel">
+    <div class="innen besuch-raster">
+      <div class="besuch-zeiten">
+        <h2 id="besuch-titel">Öffnungszeiten</h2>
+        <!-- data-offen und data-kueche je Wochentag, data-zu für geschlossene Tage: Daraus rechnet seite.js «jetzt geöffnet»,
+             das nächste Mittagsmenü und die buchbaren Tage.
+             data-zu: «12-25» gilt jedes Jahr, «2027-03-26» nur an diesem Datum, «02-01/02-16» ist ein Zeitraum (Betriebsferien, auch mit Jahr
+             möglich). karfreitag, ostermontag, auffahrt und pfingstmontag rechnet seite.js für jedes Jahr aus.
+             Der Satz unter der Tabelle sagt dasselbe in Worten und muss dazu passen. -->
+        <table class="zeiten" id="zeiten" data-zu="12-25,12-26,01-01,karfreitag,02-01/02-16">
+          <caption class="nur-vorlesen">Öffnungszeiten und Küchenzeiten nach Wochentag</caption>
+          <thead><tr><th scope="col">Tag</th><th scope="col">Geöffnet</th><th scope="col">Warme Küche</th></tr></thead>
+          <tbody>
+            <tr data-tag="1"><th scope="row">Montag</th><td colspan="2" class="ruhetag">Ruhetag</td></tr>
+            <tr data-tag="2"><th scope="row">Dienstag</th><td colspan="2" class="ruhetag">Ruhetag</td></tr>
+            <tr data-tag="3" data-offen="09:00-23:00" data-kueche="11:30-13:30,18:00-21:30"><th scope="row">Mittwoch</th><td>9.00–23.00</td><td>11.30–13.30 <span class="und">und</span> 18.00–21.30</td></tr>
+            <tr data-tag="4" data-offen="09:00-23:00" data-kueche="11:30-13:30,18:00-21:30"><th scope="row">Donnerstag</th><td>9.00–23.00</td><td>11.30–13.30 <span class="und">und</span> 18.00–21.30</td></tr>
+            <tr data-tag="5" data-offen="09:00-23:00" data-kueche="11:30-13:30,18:00-21:30"><th scope="row">Freitag</th><td>9.00–23.00</td><td>11.30–13.30 <span class="und">und</span> 18.00–21.30</td></tr>
+            <tr data-tag="6" data-offen="09:00-23:00" data-kueche="11:30-13:30,18:00-21:30"><th scope="row">Samstag</th><td>9.00–23.00</td><td>11.30–13.30 <span class="und">und</span> 18.00–21.30</td></tr>
+            <tr data-tag="0" data-offen="09:00-21:00" data-kueche="11:30-19:30"><th scope="row">Sonntag</th><td>9.00–21.00</td><td>11.30–19.30 <span class="und">durchgehend</span></td></tr>
+          </tbody>
+        </table>
+        <p class="zeiten-fuss">Geschlossen am 25. und 26.&nbsp;Dezember, am 1.&nbsp;Januar und an Karfreitag. An den anderen Feiertagen gelten die Zeiten des Wochentags. Betriebsferien: 1. bis 16.&nbsp;Februar.</p>
+      </div>
+
+      <div class="ort">
+        <h2>Adresse und Anfahrt</h2>
+        <address>
+          Gasthaus zum Hochstamm<br>
+          Dorfstrasse 12<br>
+          9999 Musterwil
+        </address>
+        <p class="ort-kontakt">
+          <a href="tel:+41710000000">071 000 00 00</a><br>
+          hallo@beispiel.ch
+        </p>
+        <dl class="anfahrt">
+          <div><dt>Mit dem Auto</dt><dd>40 Parkplätze vor dem Haus, zwei davon für Rollstuhlfahrende.</dd></div>
+          <div><dt>Mit dem Bus</dt><dd>Haltestelle «Musterwil, Dorf», von dort 2 Minuten zu Fuss.</dd></div>
+          <div><dt>Ohne Stufen</dt><dd>Gaststube und Garten sind ebenerdig, in den Saal fährt der Lift.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="fuss">
+  <div class="innen fuss-innen">
+    <p class="fuss-name">Gasthaus zum Hochstamm</p>
+    <p>Familie Stieger-Buob<br>Dorfstrasse 12, 9999 Musterwil</p>
+    <p>Mittwoch bis Sonntag geöffnet<br>Montag und Dienstag Ruhetag</p>
+    <p class="fuss-platzhalter">Demo: Impressum und Datenschutzerklärung kommen auf der echten Seite dazu.</p>
+  </div>
+</footer>
+
+<script src="seite.js"></script>
+</body>
+</html>

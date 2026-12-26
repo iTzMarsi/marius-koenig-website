@@ -1,0 +1,234 @@
+/* app.css
+   Die Eingabe: eine kleine App, wie sie der Wirt am Handy bedient. Sie trägt dieselbe Handschrift
+   wie seine Stücke: Wochentage und Preise in der grossen Schrift des Hauses, Gerichte in der
+   Leseschrift auf einer Linie, «ausverkauft» und «geschlossen» als Stempel. Bedienwörter stehen
+   in Nunito. Die Farbe des gewählten Wochentags kommt als --faden vom Element .app.
+   Die Bäckerei ändert Schrift und Grade in schnuerli.css. */
+
+.app {
+  --gross: 'League Gothic', 'Arial Narrow', sans-serif;
+  --text: 'Besley', Georgia, 'Times New Roman', serif;
+  --warn: #A3360F;
+  --haar: rgba(43, 29, 18, .18);
+  --faden: #2B1D12;
+  display: flex; flex-direction: column;
+  background: #fff;
+  color: var(--tinte);
+}
+@media (min-width: 900px) {
+  .app { height: 100%; border-radius: 30px; overflow: hidden; }
+}
+
+/* ---------- Leiste oben ---------- */
+
+.app-leiste {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 16px; padding: 10px 0 6px;
+  border-bottom: 1.5px solid var(--tinte);
+}
+@media (min-width: 900px) { .app-leiste { padding-top: 14px; } }
+.app-leiste .marke { width: 34px; height: 34px; flex: none; }
+.app-titel { flex: 1; min-width: 0; }
+.app-titel strong { display: block; font: 400 1.75rem/.95 var(--gross); letter-spacing: .01em; }
+.app-titel > span { display: block; margin-top: 1px; font-size: .8125rem; font-weight: 700; line-height: 1.2; color: var(--gedaempft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app .umschalter button::after { background: var(--faden); }
+
+/* ---------- Inhalt ---------- */
+
+.app-inhalt { flex: 1; min-height: 0; padding: 0 16px 4px; }
+@media (min-width: 900px) {
+  .app-inhalt { overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain; }
+}
+
+/* Wochenleiste: fünf Spalten zwischen zwei Linien, Lücken schraffiert */
+.wochenleiste {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  border-bottom: 1.5px solid var(--tinte);
+}
+.wtag {
+  display: grid; justify-items: center; align-content: center;
+  min-height: 66px; padding: 7px 0 5px;
+  border: 0; border-left: 1px solid var(--haar);
+  background: none;
+  line-height: 1.2;
+}
+.wtag:first-child { border-left: 0; }
+.wtag-kurz { font: 400 1.625rem/.95 var(--gross); color: var(--faden); }
+.wtag-datum { font-weight: 700; font-size: .8125rem; color: var(--gedaempft); }
+.wtag-stand { min-height: 16px; font-weight: 800; font-size: .78125rem; display: grid; place-items: center; }
+.wtag-strich { width: 16px; height: 3px; background: var(--faden); }
+.wtag.ist-leer { background: repeating-linear-gradient(-45deg, transparent 0 5px, rgba(163, 54, 15, .14) 5px 6px); }
+.wtag.ist-leer .wtag-stand { color: var(--warn); }
+.wtag.ist-zu .wtag-kurz { color: var(--gedaempft); text-decoration: line-through; text-decoration-thickness: 2px; }
+.wtag.ist-zu .wtag-stand { color: var(--gedaempft); }
+.wtag[aria-pressed="true"] { background: var(--faden); }
+.wtag[aria-pressed="true"] > [class] { color: #fff; }
+.wtag[aria-pressed="true"] .wtag-strich { background: #fff; }
+.wtag:focus-visible { outline-offset: -4px; border-radius: 0; }
+.wtag[aria-pressed="true"]:focus-visible { outline-color: #fff; }
+@media (hover: hover) {
+  .wtag:hover:not([aria-pressed="true"]) { background-color: color-mix(in srgb, var(--faden) 10%, #fff); }
+}
+
+/* Kopf des Tages: Wochentag gross wie auf dem Aushang, rechts der Stempel «geschlossen» */
+.tagkopf { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; min-height: 52px; padding-top: 6px; }
+.tagkopf h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-width: 0; font-weight: 400; }
+.tagkopf-wt { font: 400 2rem/1 var(--gross); color: var(--faden); }
+.tagkopf-datum { font: italic 500 .9375rem/1.2 var(--text); }
+.tagkopf-leer { color: var(--warn); }
+
+/* Vorlagen: unterstrichene Wörter in einer Zeile, die sich zur Seite schieben lässt */
+.vorlagen {
+  display: flex; align-items: center; gap: 16px;
+  margin: 0 -16px; padding: 0 34px 0 16px;
+  overflow-x: auto; scrollbar-width: none;
+  /* Rechts ausgeblendet: Da kommt noch mehr. */
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+}
+.vorlagen::-webkit-scrollbar { display: none; }
+.vorlagen > * { flex: none; }
+.vorlagen .strich-knopf:focus-visible { outline-offset: -3px; }     /* Die Zeile rollt seitwärts und schneidet sonst ab. */
+.vorlagen-wort { margin-right: -4px; font-size: .875rem; font-weight: 700; color: var(--gedaempft); }
+.vorlagen-meldung { font-size: .875rem; font-weight: 700; }
+
+/* ---------- Ein Gericht ---------- */
+
+.gericht { padding-top: 6px; }
+.gericht-zeile { display: grid; grid-template-columns: minmax(0, 1fr) 90px; gap: 12px; }
+
+/* Ein Feld ist eine Linie mit einem kleinen Wort darüber, wie auf einem Formular aus der Druckerei. */
+.feld {
+  display: flex; flex-direction: column; justify-content: space-between;
+  border-bottom: 1.5px solid var(--tinte);
+  cursor: text;
+}
+.feld:focus-within { border-bottom-color: var(--faden); box-shadow: 0 1.5px 0 var(--faden); background: linear-gradient(transparent 30%, color-mix(in srgb, var(--faden) 9%, transparent)); }
+.feld-wort { font: italic 500 .875rem/1.3 var(--text); color: var(--faden); }
+.feld input, .feld textarea {
+  display: block; width: 100%;
+  margin: 0; padding: 1px 0 6px;
+  border: 0; border-radius: 0; background: transparent;
+  font: 700 1.125rem/1.2 var(--text);
+  outline: 0;
+}
+.feld textarea { min-height: 30px; resize: none; overflow: hidden; }
+.feld input::placeholder, .feld textarea::placeholder { color: #75644F; font-weight: 400; opacity: 1; }
+.feld--preis .feld-wort { text-align: right; }
+.feld--preis input { height: 32px; padding: 0 0 2px; text-align: right; font: 400 1.75rem/1 var(--gross); }
+.feld--preis input::placeholder { font: italic 400 .9375rem/30px var(--text); }
+.gericht.ist-aus .feld--name textarea { text-decoration: line-through; text-decoration-thickness: 1.5px; color: var(--gedaempft); }
+
+.gericht-unten { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.mehr {
+  flex: 0 1 auto; min-width: 0;
+  display: flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 0;
+  border: 0; background: none; text-align: left;
+  font: italic 400 .9375rem/1.2 var(--text); color: var(--gedaempft);
+}
+.mehr-text { min-width: 0; padding-block: .25em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }     /* Polster: sonst fehlt dem g der Bogen */
+.mehr-text em { font-weight: 700; color: var(--warn); }
+.mehr svg { width: 12px; height: 12px; flex: none; transition: transform .15s ease; }
+.mehr[aria-expanded="true"] svg { transform: rotate(180deg); }
+@media (hover: hover) { .mehr:hover { color: var(--tinte); } }
+
+/* Stempel: derselbe wie auf den Stücken. Aus: blasser Rahmen, an: Tagesfarbe und schief aufgedrückt. */
+.stempel { position: relative; flex: none; display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; }
+.stempel input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.stempel span {
+  padding: 5px 8px 2px;
+  border: 1.5px solid #93836C;
+  font: 400 1rem/1 var(--gross); letter-spacing: .07em; text-transform: uppercase; color: var(--gedaempft);
+  transition: transform .14s cubic-bezier(.3, 1.6, .5, 1);
+}
+.stempel input:checked + span { border-color: var(--faden); border-width: 2px; color: var(--faden); transform: rotate(-4deg); }
+.stempel input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; }
+@media (hover: hover) { .stempel:hover input:not(:checked) + span { border-color: var(--tinte); color: var(--tinte); } }
+.gericht.ist-leer .stempel--aus { visibility: hidden; }     /* Was nicht da ist, kann nicht ausverkauft sein. */
+
+/* Vorschläge aus dem Küchenbuch: liegen über der Zeile unter dem Feld, verschieben nichts */
+.vorschlaege {
+  position: absolute; z-index: 2; inset: 1px -16px 0;
+  display: flex; align-items: stretch;
+  padding: 0 34px 0 6px;
+  background: linear-gradient(90deg, transparent calc(100% - 40px), #fff 100%) , #fff;
+  overflow-x: auto; scrollbar-width: none;
+}
+.vorschlaege::-webkit-scrollbar { display: none; }
+.vorschlag {
+  flex: none;
+  padding: 0 10px; border: 0; background: none;
+  font: 600 .9375rem/1.2 var(--text); color: var(--faden); white-space: nowrap;
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px;
+}
+.vorschlag:focus-visible { outline-offset: -5px; }
+@media (hover: hover) { .vorschlag:hover { text-decoration-thickness: 3px; } }
+
+/* Aufgeklappt: Beilage, Herkunft, Kennzeichen, Reihenfolge */
+.gericht-mehr { display: grid; gap: 10px; padding: 2px 0 8px 14px; margin-bottom: 4px; }
+.gericht-mehr .feld input { padding-bottom: 5px; font-size: 1rem; font-weight: 500; }
+.kennz { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.kreuz { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 500 .9375rem/1.25 var(--text); cursor: pointer; }
+.kreuz input {
+  appearance: none; -webkit-appearance: none;
+  flex: none; width: 20px; height: 20px; margin: 0;
+  border: 1.5px solid var(--tinte); border-radius: 0; background: #fff; cursor: pointer;
+}
+/* Angekreuzt wie auf Papier */
+.kreuz input:checked {
+  background:
+    linear-gradient(45deg, transparent 45%, var(--tinte) 45% 55%, transparent 55%),
+    linear-gradient(-45deg, transparent 45%, var(--tinte) 45% 55%, transparent 55%);
+}
+.reihenfolge { display: flex; flex-wrap: wrap; gap: 0 20px; }
+
+/* ---------- Geschlossen ---------- */
+
+.zu { padding: 8px 0 14px; }
+.zu .feld input { font-size: 1.125rem; }
+.zu-wahl { display: flex; flex-wrap: wrap; gap: 0 18px; padding-top: 4px; }
+.zu-hinweis { font-size: .875rem; line-height: 1.4; color: var(--gedaempft); }
+.zu-hinweis + .zu-hinweis { margin-top: 6px; }
+.zu-hinweis .strich-knopf { color: var(--tinte); }
+
+/* ---------- Wochenansicht: eine Liste wie auf dem Wochenblatt ---------- */
+
+.wzeile {
+  display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; align-items: start;
+  width: 100%; min-height: 64px; padding: 11px 0 11px;
+  border: 0; border-bottom: 1px solid var(--haar);
+  background: none; text-align: left;
+}
+.wzeile-tag { display: grid; justify-items: start; line-height: 1.2; }
+.wzeile-tag strong { font: 400 2rem/.95 var(--gross); color: var(--faden); }
+.wzeile-tag span { font-size: .8125rem; font-weight: 700; color: var(--gedaempft); }
+.wzeile-tag em { margin-top: 3px; padding: 1px 6px; background: var(--faden); color: #fff; font-style: normal; font-size: .75rem; font-weight: 800; }
+.wzeile-gerichte { display: grid; gap: 1px; font: 400 .9375rem/1.3 var(--text); }
+.wzeile-gerichte b { font-weight: 700; }
+.wzeile-gerichte s { color: var(--gedaempft); }
+.wzeile-fehlt { align-self: center; font-size: .9375rem; font-weight: 800; color: var(--warn); }
+.wzeile-fehlt u { margin-left: 4px; color: var(--tinte); text-underline-offset: 4px; }
+.wzeile-zu { align-self: center; display: grid; font: italic 400 .9375rem/1.3 var(--text); color: var(--gedaempft); }
+.wzeile-zu b { font: 400 1.375rem/1 var(--gross); color: var(--tinte); }
+.wzeile:focus-visible { outline-offset: -3px; }
+@media (hover: hover) { .wzeile:hover { background: color-mix(in srgb, var(--faden) 7%, #fff); } }
+.wliste-blatt { padding: 6px 0; }
+
+/* ---------- Fuss der App ---------- */
+
+.app-fuss { padding: 2px 16px 16px; border-top: 1px solid var(--haar); background: #fff; }
+.wochenstand, .meldung { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; min-height: 44px; font-size: .875rem; font-weight: 700; line-height: 1.4; }
+.wochenstand .strich-knopf, .meldung .strich-knopf { min-height: 44px; }
+.ohne-js { padding: 24px 0; font-weight: 600; line-height: 1.45; }
+.stand-luecke { color: var(--warn); }
+.stand-gut { color: var(--gedaempft); }
+.meldung { padding-top: 6px; }
+.meldung p { font-weight: 600; }
+.meldung b { font-weight: 900; }
+.app-knopf {
+  width: 100%; min-height: 50px;
+  border: 0; border-radius: 6px;
+  background: var(--tinte); color: #fff;
+  font-weight: 800; font-size: 1rem;
+}
+@media (hover: hover) { .app-knopf:hover { background: #45301f; } }

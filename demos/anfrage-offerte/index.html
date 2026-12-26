@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1E2148">
+<script>try{if(localStorage.getItem('mk.night')==='0'){document.documentElement.setAttribute('data-mk','tag');document.querySelector('meta[name="theme-color"]').content='#F1E1C5'}}catch(e){}</script>
+<title>Von der Anfrage zur Offerte · Demo von Marius König</title>
+<meta name="claude:search" content="Demo von Marius König: Eine Automation macht aus der E-Mail-Anfrage an einen erfundenen Malerbetrieb eine Offerte zum Freigeben, mit Terminvorschlag. Man wählt eine von drei Anfragen, lässt sechs Stationen ablaufen, ändert Fläche oder Preisansatz und gibt am Schluss selbst frei. Die Offerte ist ein Blatt A4, das man gross ansehen und auf der Website drucken kann. Oben verbinden farbige Fäden jede Stelle der E-Mail mit ihrer Stelle auf der Offerte, darunter liegt die nachtblaue Werkbank, am Zeit-Rechner ein Haus mit hellen Bürofenstern.">
+<meta name="description" content="Demo: So macht eine Automation aus einer E-Mail-Anfrage eine Offerte zum Freigeben, mit Terminvorschlag. Sechs Stationen zum Mitverfolgen, am Schluss gibt ein Mensch frei.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF8A1F'/%3E%3Cpath d='M9 6.5h9.5L23 11v14.5H9z' fill='%23fff'/%3E%3Cpath d='M12 14.5h8M12 18h8M12 21.5h5' stroke='%232B1D12' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/rahmen.css">
+<link rel="stylesheet" href="css/werkbank.css">
+<link rel="stylesheet" href="css/offerte.css">
+<link rel="stylesheet" href="css/auftakt.css">
+<link rel="stylesheet" href="css/rahmen-mk.css">
+<link rel="stylesheet" href="css/druck.css" media="print">
+<noscript><style>.auftakt-bild, .auftakt-tun, .auftakt-tipp, .rechner, .laedt { display: none; }</style></noscript>
+</head>
+<body class="mkr-seite">
+
+<a class="sprung" href="#werkbank">Direkt zur Demo</a>
+
+<header class="mkr-top">
+  <a class="mkr-brand" href="https://marius-koenig.ch/" aria-label="Marius König, zur Website"><span class="mkr-mark" aria-hidden="true">MK</span><span class="mkr-name">Marius König</span></a>
+  <span class="mkr-demo">Anfrage und Offerte</span>
+  <a class="mkr-go" href="mailto:contact@marius-koenig.ch?subject=Anfrage%20%C3%BCber%20marius-koenig.ch%3A%20so%20etwas%20wie%20%C2%ABVon%20der%20Anfrage%20zur%20Offerte%C2%BB&amp;body=Hallo%20Marius%0D%0A%0D%0AIch%20habe%20auf%20deiner%20Angebotsinsel%20die%20Demo%20%C2%ABVon%20der%20Anfrage%20zur%20Offerte%C2%BB%20gesehen%20und%20m%C3%B6chte%20etwas%20%C3%84hnliches%20f%C3%BCr%20meinen%20Betrieb.%0D%0A%0D%0AMein%20Betrieb%3A%0D%0A%0D%0AWas%20ich%20brauche%3A%0D%0A%0D%0ABis%20wann%3A%0D%0A%0D%0ABudget%2C%20falls%20schon%20klar%3A%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A" data-mk-anfrage>Projekt anfragen</a>
+</header>
+
+<main>
+  <section class="auftakt">
+    <div class="auftakt-text">
+      <h1>Aus einer <span class="fest">E-Mail</span> wird eine Offerte.</h1>
+      <p class="mkr-satz">Eine Automation macht aus der Anfrage eine Offerte zum Freigeben, mit Terminvorschlag. Für Betriebe, die ihre Offerten abends im Büro tippen. Am Schluss gibt immer ein Mensch frei.</p>
+      <div class="auftakt-tun">
+        <button type="button" class="knopf" id="auftakt-start"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8L13.5 8z" fill="currentColor"/></svg>Schritt für Schritt ansehen</button>
+      </div>
+      <p class="auftakt-tipp">Zeig auf eine Farbe: Der Faden führt von der Stelle in der E-Mail zur Stelle auf der Offerte.</p>
+    </div>
+    <!-- E-Mail und Richtofferte der zweiten Anfrage mit den Fäden dazwischen, von app.js eingesetzt -->
+    <div class="auftakt-bild" id="auftakt-bild" role="group" aria-label="Beispiel: links die E-Mail eines Kunden, rechts die Richtofferte, die daraus entsteht"></div>
+  </section>
+
+  <section class="werkbank" id="werkbank" aria-label="Demo: von der Anfrage zur Offerte">
+    <div class="wb-kopf">
+      <div class="wb-betrieb">
+        <svg class="marke" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="9" width="24" height="31" rx="3.5" fill="#3d8f9c"/><rect x="16" y="4" width="24" height="31" rx="3.5" fill="#f6f1e4" stroke="#3d8f9c" stroke-width="2"/><rect x="20.5" y="26.5" width="15" height="2.6" rx="1.3" fill="#14505a" opacity=".55"/></svg>
+        <p class="wb-name"><strong>Kalk &amp; Kreide Malerei</strong><span>Musterwil</span></p>
+        <span class="band">Demo · erfundener Betrieb</span>
+      </div>
+      <fieldset class="wahl" id="wahl">
+        <legend>Wähle eine von drei erfundenen Anfragen</legend>
+        <!-- Die drei Anfragen setzt app.js aus daten.js ein. -->
+      </fieldset>
+      <p class="wb-hinweis">In der Demo sind die Beispiele fest hinterlegt. Im echten Einsatz liest ein Sprachmodell (KI) die Anfrage, die Regeln und Preise kommen vom Betrieb.</p>
+    </div>
+
+    <div class="strecke" id="strecke">
+      <noscript><p class="ohne-js">Diese Demo braucht JavaScript. Ohne JavaScript siehst du nur den Rahmen.</p></noscript>
+      <p class="ohne-js laedt">Die Demo wird geladen. Passiert nichts, ist der Browser zu alt dafür.</p>
+    </div>
+
+    <div class="steuer" id="steuer" role="group" aria-label="Ablauf steuern">
+      <button type="button" class="knopf steuer-spielen" id="spielen">
+        <svg class="i-start" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8L13.5 8z" fill="currentColor"/></svg>
+        <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.8h3v10.4H4zM9 2.8h3v10.4H9z" fill="currentColor"/></svg>
+        <span class="lang" id="spielen-lang">Ablauf starten</span><span class="kurz" id="spielen-kurz">Start</span>
+      </button>
+      <div class="steuer-schritte">
+        <button type="button" class="rundknopf" id="zurueck" aria-label="Eine Station zurück">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.8 3L4.8 8l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="steuer-stand" id="stand">Station 1 von 6</span>
+        <button type="button" class="rundknopf" id="weiter" aria-label="Eine Station weiter">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.2 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <button type="button" class="steuer-text" id="ueberspringen" hidden>Überspringen</button>
+      <button type="button" class="steuer-text" id="zumschluss"><span class="lang">Direkt zum Ergebnis</span><span class="kurz">Zum Ergebnis</span></button>
+      <p class="steuer-naechste" id="steuer-naechste" hidden></p>
+    </div>
+    <p class="sr" id="ansage" aria-live="polite"></p>
+  </section>
+
+  <section class="rechner" aria-labelledby="rechner-titel">
+    <div class="rechner-text">
+      <h2 id="rechner-titel">Wie lange schreibst du heute an Offerten?</h2>
+      <p>Setz deine eigenen Zahlen ein. Am Anfang stehen Startwerte, keine Messwerte.</p>
+    </div>
+    <p class="rechner-felder" id="rechner-felder">
+      <span class="rz-teil">Ich schreibe <span class="rz"><button type="button" class="rz-knopf" data-um="-1" aria-label="eine Offerte weniger"><span aria-hidden="true">−</span></button><input type="text" id="r-anzahl" inputmode="numeric" autocomplete="off" value="5" data-min="1" data-max="30" data-schritt="1" aria-label="Offerten pro Woche"><button type="button" class="rz-knopf" data-um="1" aria-label="eine Offerte mehr"><span aria-hidden="true">+</span></button></span> Offerten pro Woche.</span>
+      <span class="rz-teil">Für jede brauche ich <span class="rz"><button type="button" class="rz-knopf" data-um="-1" aria-label="5 Minuten weniger"><span aria-hidden="true">−</span></button><input type="text" id="r-dauer" inputmode="numeric" autocomplete="off" value="30" data-min="5" data-max="120" data-schritt="5" aria-label="Minuten pro Offerte, selbst geschrieben"><button type="button" class="rz-knopf" data-um="1" aria-label="5 Minuten mehr"><span aria-hidden="true">+</span></button></span> Minuten.</span>
+      <span class="rz-teil">Eine vorbereitete zu prüfen dauert <span class="rz"><button type="button" class="rz-knopf" data-um="-1" aria-label="eine Minute weniger"><span aria-hidden="true">−</span></button><input type="text" id="r-pruefen" inputmode="numeric" autocomplete="off" value="5" data-min="1" data-max="30" data-schritt="1" aria-label="Minuten, um eine vorbereitete Offerte zu prüfen"><button type="button" class="rz-knopf" data-um="1" aria-label="eine Minute mehr"><span aria-hidden="true">+</span></button></span> Minuten.</span>
+    </p>
+    <p class="rechner-grenze" id="rechner-grenze" aria-live="polite" hidden></p>
+    <div class="rechner-ergebnis" id="rechner-ergebnis">
+      <div class="balken-zeile">
+        <span class="balken-name">Heute</span>
+        <span class="balken-bahn"><span class="balken balken--heute" id="b-heute"></span></span>
+        <span class="balken-wert" id="w-heute"></span>
+      </div>
+      <div class="balken-zeile">
+        <span class="balken-name">Vorbereitet</span>
+        <span class="balken-bahn"><span class="balken balken--neu" id="b-neu"></span></span>
+        <span class="balken-wert" id="w-neu"></span>
+      </div>
+      <p class="rechner-satz" id="rechner-satz" aria-live="polite"></p>
+    </div>
+    <figure class="haus" id="haus">
+      <div class="haus-dach" aria-hidden="true"><i class="haus-kamin"></i></div>
+      <div class="haus-wand" id="haus-fenster" aria-hidden="true"></div>
+      <div class="haus-boden" aria-hidden="true"></div>
+      <figcaption id="haus-text"></figcaption>
+    </figure>
+    <p class="rechner-klein">Gerechnet aus deinen Angaben, mit 46 Arbeitswochen im Jahr. Was bei dir wirklich herauskommt, zeigt erst ein Versuch mit deinen echten Anfragen.</p>
+  </section>
+
+  <section class="mehr" aria-labelledby="mehr-titel">
+    <h2 id="mehr-titel">Was sich sonst so automatisieren lässt</h2>
+    <p class="mehr-vorspann">Überall, wo du heute etwas abtippst, nachträgst oder immer gleich beantwortest. Vier Beispiele, wie sie in kleinen Betrieben vorkommen:</p>
+    <ul class="mehr-liste">
+      <li>
+        <svg class="sz" viewBox="0 0 340 132" aria-hidden="true"><g transform="rotate(-4 70 66)"><rect class="sz-papier" x="24" y="14" width="86" height="108" rx="4"/><path class="sz-stift" d="M36 32c8-6 10 5 18-1s9 4 16 0M36 50c6-4 9 4 15 0s10 3 14 0M36 64c9-5 12 4 20-1M36 78c6-4 9 4 15 0s8 3 12 0M36 92c8-5 10 4 17 0"/><path class="sz-stift" d="M84 50l5-3v11M84 64c2-5 9-3 6 2l-6 6h8M84 80c8-5 10 4 3 4M84 98l6-8v13"/></g>
+<path class="sz-faden" pathLength="1" d="M118 58C152 34 176 98 218 68"/><circle class="sz-punkt" cx="218" cy="68" r="4.5"/>
+<rect class="sz-papier" x="226" y="10" width="90" height="114" rx="3"/><rect class="sz-petrol" x="236" y="20" width="26" height="6" rx="2"/><path class="sz-zeile" d="M236 38h44M236 47h66M236 56h66M236 65h40"/><rect class="sz-petrol" x="282" y="62" width="22" height="7" rx="2"/><path class="sz-trenn" d="M226 80h90"/><path class="sz-qr" d="M236 88h9v9h-9zM252 88h9v9h-9zM236 104h9v9h-9zM248 100h5v5h-5zM256 100h5v5h-5zM250 108h4v5h-4zM257 108h4v5h-4zM247 88h3v6h-3z"/><path class="sz-zeile" d="M272 91h32M272 100h24M272 109h30"/></svg>
+        <p class="mehr-weg"><span>Rapport von der Baustelle</span><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h24M20 1.5L25.5 6 20 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rechnung als Entwurf</span></p>
+        <p>Aus Stunden und Material im Rapport entsteht die Rechnung mit QR-Einzahlungsschein. Du prüfst und sendest.</p>
+      </li>
+      <li>
+        <svg class="sz" viewBox="0 0 340 132" aria-hidden="true"><rect class="sz-papier" x="20" y="14" width="102" height="104" rx="7"/><path class="sz-rot" d="M20 21a7 7 0 0 1 7-7h88a7 7 0 0 1 7 7v13H20z"/><path class="sz-ring" d="M44 8v12M98 8v12"/><rect class="sz-tag" x="30" y="44" width="13" height="13" rx="3"/><rect class="sz-tag" x="47" y="44" width="13" height="13" rx="3"/><rect class="sz-tag" x="64" y="44" width="13" height="13" rx="3"/><rect class="sz-tag" x="81" y="44" width="13" height="13" rx="3"/><rect class="sz-tag" x="98" y="44" width="13" height="13" rx="3"/><rect class="sz-tag" x="30" y="61" width="13" height="13" rx="3"/><rect class="sz-tag" x="47" y="61" width="13" height="13" rx="3"/><rect class="sz-tag" x="64" y="61" width="13" height="13" rx="3"/><rect class="sz-wahl" x="81" y="61" width="13" height="13" rx="3"/><rect class="sz-tag" x="98" y="61" width="13" height="13" rx="3"/><rect class="sz-tag" x="30" y="78" width="13" height="13" rx="3"/><rect class="sz-tag" x="47" y="78" width="13" height="13" rx="3"/><rect class="sz-tag" x="64" y="78" width="13" height="13" rx="3"/><rect class="sz-tag" x="81" y="78" width="13" height="13" rx="3"/><rect class="sz-tag" x="98" y="78" width="13" height="13" rx="3"/><rect class="sz-tag" x="30" y="95" width="13" height="13" rx="3"/><rect class="sz-tag" x="47" y="95" width="13" height="13" rx="3"/><rect class="sz-tag" x="64" y="95" width="13" height="13" rx="3"/><rect class="sz-tag" x="81" y="95" width="13" height="13" rx="3"/><rect class="sz-tag" x="98" y="95" width="13" height="13" rx="3"/>
+<path class="sz-faden" pathLength="1" d="M97 67C140 72 158 30 214 52"/><circle class="sz-punkt" cx="214" cy="52" r="4.5"/>
+<rect class="sz-geraet" x="238" y="6" width="66" height="122" rx="13"/><rect class="sz-schirm" x="243" y="12" width="56" height="110" rx="8"/><path class="sz-blase" d="M224 40h62a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8h-50l-9 9v-9h-3a8 8 0 0 1-8-8V48a8 8 0 0 1 8-8z"/><path class="sz-zeile" d="M226 52h54M226 60h48M226 68h30"/><rect class="sz-antwort" x="258" y="94" width="34" height="14" rx="7"/><path class="sz-ja" d="M269 101l4 4 7-8"/></svg>
+        <p class="mehr-weg"><span>Termin im Kalender</span><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h24M20 1.5L25.5 6 20 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Erinnerung an die Kundschaft</span></p>
+        <p>Zwei Tage vorher geht eine SMS oder E-Mail raus. Wer absagt, steht bei dir auf einer Liste.</p>
+      </li>
+      <li>
+        <svg class="sz" viewBox="0 0 340 132" aria-hidden="true"><path class="sz-regal" d="M14 100h124M22 100v22M130 100v22"/><path class="sz-topf" d="M24 64h26v30a4 4 0 0 1-4 4h-18a4 4 0 0 1-4-4z"/><path d="M27 71h20v22a2 2 0 0 1-2 2h-16a2 2 0 0 1-2-2z" fill="#7FB7E8"/><ellipse class="sz-rand" cx="37" cy="64" rx="13" ry="3.4"/><path class="sz-topf" d="M62 64h26v30a4 4 0 0 1-4 4h-18a4 4 0 0 1-4-4z"/><path d="M65 88h20v5a2 2 0 0 1-2 2h-16a2 2 0 0 1-2-2z" fill="#FF9A3D"/><ellipse class="sz-rand" cx="75" cy="64" rx="13" ry="3.4"/><path class="sz-topf" d="M100 64h26v30a4 4 0 0 1-4 4h-18a4 4 0 0 1-4-4z"/><path d="M103 75h20v18a2 2 0 0 1-2 2h-16a2 2 0 0 1-2-2z" fill="#9CCB7A"/><ellipse class="sz-rand" cx="113" cy="64" rx="13" ry="3.4"/><path class="sz-min" d="M56 84h38"/>
+<path class="sz-faden" pathLength="1" d="M75 54C104 6 168 104 218 66"/><circle class="sz-punkt" cx="218" cy="66" r="4.5"/>
+<rect class="sz-papier" x="226" y="12" width="90" height="108" rx="3"/><rect class="sz-petrol" x="236" y="22" width="40" height="7" rx="2"/><path class="sz-zeile" d="M236 40h30M236 49h50"/><rect class="sz-orange" x="236" y="62" width="10" height="10" rx="3"/><path class="sz-zeile" d="M252 67h34M296 67h10"/><path class="sz-trenn" d="M236 80h70"/><rect class="sz-knopf" x="264" y="94" width="42" height="16" rx="6"/></svg>
+        <p class="mehr-weg"><span>Lagerliste</span><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h24M20 1.5L25.5 6 20 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bestellung als Entwurf</span></p>
+        <p>Fällt ein Artikel unter den Mindestbestand, liegt die Bestellung an den Lieferanten bereit. Du schickst sie ab.</p>
+      </li>
+      <li>
+        <svg class="sz" viewBox="0 0 340 132" aria-hidden="true"><path class="sz-papier" d="M28 20h96a9 9 0 0 1 9 9v50a9 9 0 0 1-9 9H60l-15 15V88H28a9 9 0 0 1-9-9V29a9 9 0 0 1 9-9z"/><path class="sz-stern" d="M36 32l2.1 4.6 5 .6-3.7 3.4 1 5-4.4-2.5-4.4 2.5 1-5-3.7-3.4 5-.6z"/><path class="sz-stern" d="M53 32l2.1 4.6 5 .6-3.7 3.4 1 5-4.4-2.5-4.4 2.5 1-5-3.7-3.4 5-.6z"/><path class="sz-stern" d="M70 32l2.1 4.6 5 .6-3.7 3.4 1 5-4.4-2.5-4.4 2.5 1-5-3.7-3.4 5-.6z"/><path class="sz-stern" d="M87 32l2.1 4.6 5 .6-3.7 3.4 1 5-4.4-2.5-4.4 2.5 1-5-3.7-3.4 5-.6z"/><path class="sz-stern" d="M104 32l2.1 4.6 5 .6-3.7 3.4 1 5-4.4-2.5-4.4 2.5 1-5-3.7-3.4 5-.6z"/><path class="sz-zeile" d="M30 57h90M30 66h78M30 75h50"/>
+<path class="sz-faden" pathLength="1" d="M133 58C164 80 176 40 204 60"/><circle class="sz-punkt" cx="204" cy="60" r="4.5"/>
+<path class="sz-antw" d="M221 34h92a9 9 0 0 1 9 9v42a9 9 0 0 1-9 9h-12v15l-15-15h-65a9 9 0 0 1-9-9V43a9 9 0 0 1 9-9z"/><path class="sz-zeile2" pathLength="1" d="M225 50h82"/><path class="sz-zeile2" pathLength="1" d="M225 61h70"/><path class="sz-zeile2" pathLength="1" d="M225 72h44"/><path class="sz-feder" d="M274 78l22-24 6 6-22 23-8 2z"/></svg>
+        <p class="mehr-weg"><span>Neue Google-Bewertung</span><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h24M20 1.5L25.5 6 20 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Antwort als Entwurf</span></p>
+        <p>Zu jeder Bewertung entsteht ein Antwortvorschlag in deinem Ton. Veröffentlichen tust du selbst.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="mkr-schluss schluss" aria-labelledby="mkr-schluss-t">
+    <div class="schluss-text">
+      <h2 id="mkr-schluss-t">So etwas für deinen Betrieb?</h2>
+      <p>Ich baue dir diese Strecke für deine eigenen Anfragen: mit deiner Preisliste, deinem Briefkopf und deinem Kalender. Freigeben tust am Schluss immer du.</p>
+      <div class="mkr-acts"><a class="mkr-go" href="mailto:contact@marius-koenig.ch?subject=Anfrage%20%C3%BCber%20marius-koenig.ch%3A%20so%20etwas%20wie%20%C2%ABVon%20der%20Anfrage%20zur%20Offerte%C2%BB&amp;body=Hallo%20Marius%0D%0A%0D%0AIch%20habe%20auf%20deiner%20Angebotsinsel%20die%20Demo%20%C2%ABVon%20der%20Anfrage%20zur%20Offerte%C2%BB%20gesehen%20und%20m%C3%B6chte%20etwas%20%C3%84hnliches%20f%C3%BCr%20meinen%20Betrieb.%0D%0A%0D%0AMein%20Betrieb%3A%0D%0A%0D%0AWas%20ich%20brauche%3A%0D%0A%0D%0ABis%20wann%3A%0D%0A%0D%0ABudget%2C%20falls%20schon%20klar%3A%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A" data-mk-anfrage>Projekt anfragen</a><span>oder per E-Mail: <a href="mailto:contact@marius-koenig.ch">contact@marius-koenig.ch</a></span></div>
+    </div>
+    <div class="schluss-brauche">
+      <h3>Das brauche ich von dir</h3>
+      <dl>
+        <div><dt>Drei, vier echte Anfragen</dt><dd>so, wie sie bei dir ankommen</dd></div>
+        <div><dt>Eine Offerte</dt><dd>so, wie du sie heute schreibst</dd></div>
+        <div><dt>Deine Ansätze</dt><dd>pro m², pro Stunde oder pauschal</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="mkr-fuss">
+  <p>Demo von Marius König · Inhalte erfunden · mit KI-Assistenten gebaut, Konzept und Prüfung von mir</p>
+  <!-- Vorschlag, erst einblenden, wenn Impressum und Datenschutz auf marius-koenig.ch online sind (Marius entscheidet):
+  <nav class="mkr-recht" aria-label="Rechtliches"><a href="https://marius-koenig.ch/#impressum">Impressum</a><a href="https://marius-koenig.ch/#datenschutz">Datenschutz</a></nav>
+  -->
+</footer>
+
+<!-- Die Offerte (oder die E-Mail aus dem Auftakt) in voller Grösse. Den Inhalt setzt app.js beim Öffnen ein. -->
+<dialog class="gross" id="gross" aria-labelledby="gross-titel">
+  <div class="gross-kopf">
+    <p id="gross-titel" tabindex="-1" autofocus></p>
+    <div class="gross-wahl" id="gross-wahl" role="group" aria-label="Was gross zu sehen ist" hidden><button type="button" data-zeig="mail">E-Mail</button><button type="button" data-zeig="blatt">Offerte</button></div>
+    <button type="button" class="gross-druck" id="gross-druck"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 7V2.5h9V7M5.5 14.5H3.2A1.2 1.2 0 0 1 2 13.3V8.2A1.2 1.2 0 0 1 3.2 7h13.6A1.2 1.2 0 0 1 18 8.2v5.1a1.2 1.2 0 0 1-1.2 1.2h-2.3M5.5 11.8h9v5.7h-9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="lang">Drucken oder als PDF sichern</span><span class="kurz">Drucken</span></button>
+    <button type="button" class="gross-zu" id="gross-zu"><span class="gross-zu-text">Schliessen</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="gross-blatt" id="gross-blatt"></div>
+  <p class="gross-hinweis" id="gross-hinweis" aria-live="polite"></p>
+</dialog>
+
+<!-- Dasselbe Blatt für den Drucker (css/druck.css): Wer die Seite druckt, bekommt die Offerte und nicht die Website. -->
+<div class="druck" id="druck" hidden></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+/* schnuerli.css
+   Das Kleid der erfundenen «Bäckerei Schnürli». Gleiches HTML wie bei der Wirtschaft, nur Schrift,
+   Farbe und das Band ändern sich. Alles kommt von der Tortenschachtel: rosa Karton, Himbeerrot,
+   Schokolade, und das gestreifte Garn, mit dem sie zugebunden wird.
+   Schriften: Shrikhand (gross, wie von Hand aufs Schaufenster gemalt), Nunito für alles Kleine. */
+
+@font-face {
+  font-family: 'Shrikhand';
+  src: url('../fonts/shrikhand.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Shrikhand';
+  src: url('../fonts/shrikhand-ext.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0;
+}
+
+[data-haus="schnuerli"]:is(.a4-blatt, .tv-bild, .tv-seite, .post-bild, .web-fenster) {
+  --gross: 'Shrikhand', 'Cooper Black', serif;
+  --lese: 'Nunito', system-ui, sans-serif;
+  --gk: .56;
+  --gp: .76;
+  --tinte-s: #3A1710;
+  --leise: #77564C;
+}
+
+/* Garn statt Webkante: rot und weiss gedreht */
+[data-haus="schnuerli"] .webkante {
+  height: calc(1.9 * var(--u));
+  border-block: calc(.22 * var(--u)) solid var(--garn, var(--faden));
+  background: repeating-linear-gradient(-58deg, var(--garn, var(--faden)) 0 calc(1.15 * var(--u)), var(--garn-hell, #fff) calc(1.15 * var(--u)) calc(2.3 * var(--u)));
+}
+
+/* Namen in der grossen Schrift. Sie ist schon fett und schräg, mehr braucht sie nicht. */
+[data-haus="schnuerli"] :is(.gang-name, .post-name) { font-family: var(--gross); font-weight: 400 !important; letter-spacing: 0 !important; }
+[data-haus="schnuerli"] :is(.gang-stempel, .web-aus, .web-heute, .wb-aus) { text-transform: none; letter-spacing: 0; }
+[data-haus="schnuerli"] :is(.gang-art, .gang-kennz, .gang-dabei, .a4-haus-art, .a4-datum, .tv-zeit, .post-kopf, .post-art, .post-auch, .web-kennz, .wb-datum, .wb-text i, .a4-leer, .tv-leer, .web-folgt, .wb-folgt) { font-style: normal; }
+[data-haus="schnuerli"] :is(.gang-art, .post-art, .a4-datum) { font-weight: 800; }
+[data-haus="schnuerli"] :is(.a4-haus, .tv-haus, .post-haus, .web-haus) { font-weight: 900; }
+[data-haus="schnuerli"] :is(.a4-wochentag, .tv-wort, .post-tag) { line-height: 1; }
+[data-haus="schnuerli"] .a4-tag { margin-top: calc(4.4 * var(--u)); }
+[data-haus="schnuerli"] .a4-datum { margin-top: calc(1.4 * var(--u)); }
+[data-haus="schnuerli"] .a4-gruss, [data-haus="schnuerli"] .tv-gruss { line-height: 1.1; }
+[data-haus="schnuerli"] .a4-gruss { font-size: calc(3.3 * var(--u)); }
+[data-haus="schnuerli"] .a4-angaben b, [data-haus="schnuerli"] .web-stand b { font-weight: 800; }
+[data-haus="schnuerli"] :is(.web-titel, .a4-was) { line-height: 1; }
+[data-haus="schnuerli"] .marke { --faden: var(--marke-faden, #B3204D); }
+
+/* Bildschirm: Schokolade mit rosa Schrift */
+.tv-bild[data-haus="schnuerli"] { --papier: #FFF1EC; --garn: #FF9DB5; --garn-hell: #2B120C; --marke-faden: #FF9DB5; background: #2B120C; }
+
+/* Die grossen Bildschirmseiten: ein Gericht auf dem rosa Karton, die Woche gestreift wie das Garn */
+.tv-seite[data-haus="schnuerli"] :is(.tv-zeit, .tg-art, .tg-klein, .tg-zusatz, .tw-datum, .tw-art, .tw-grund, .tw-folgt) { font-style: normal; font-weight: 700; }
+.tv-gericht[data-haus="schnuerli"] { --papier: #3A1710; --garn: #B3204D; --garn-hell: #F9B6C4; --marke-faden: #B3204D; background: #F9B6C4; }
+.tv-gericht[data-haus="schnuerli"] .tg-preis { color: #B3204D; }
+.tv-woche[data-haus="schnuerli"] { --papier: #FFF1EC; --marke-faden: #FF9DB5; background: #2B120C; }
+.tv-woche[data-haus="schnuerli"] .tw-bahn { background: #F9B6C4; color: #3A1710; }
+.tv-woche[data-haus="schnuerli"] .tw-bahn:nth-child(even) { background: #FFDDE4; }
+.tv-woche[data-haus="schnuerli"] .tw-bahn.ist-gewaehlt { background: #B3204D; color: #fff; }
+.tv-woche[data-haus="schnuerli"] .tw-bahn.ist-vorbei { background: #6B3A35; color: #F6D9D6; }
+.tv-woche[data-haus="schnuerli"] .tw-bahn.ist-vorbei:nth-child(even) { background: #5A2F2A; }
+
+/* Beitrag: der rosa Karton selbst */
+.post-bild[data-haus="schnuerli"] { --papier: #3A1710; --garn: #B3204D; background: #F9B6C4; }
+.post-bild[data-haus="schnuerli"] .webkante { --faden: #B3204D; opacity: 1; height: calc(1.9 * var(--u)); background-size: auto; }
+.post-bild[data-haus="schnuerli"] .post-haus .marke { --faden: #B3204D; }
+.post-bild[data-haus="schnuerli"] .post-preis { background: #B3204D; color: #fff; }
+
+/* Website: rosa Balken unter der Navigation */
+.web-fenster[data-haus="schnuerli"] .web-kopf { background: #F9B6C4; }
+.web-fenster[data-haus="schnuerli"] .web-haus .marke { --faden: #B3204D; }
+
+/* ---------- Die Eingabe im selben Kleid ---------- */
+
+.app[data-haus="schnuerli"] {
+  --gross: 'Shrikhand', 'Cooper Black', serif;
+  --text: 'Nunito', system-ui, sans-serif;
+}
+.app[data-haus="schnuerli"] .app-titel strong { font-size: 1.1875rem; line-height: 1.2; }
+.app[data-haus="schnuerli"] .wtag-kurz { font-size: 1.0625rem; line-height: 1.3; }
+.app[data-haus="schnuerli"] .tagkopf-wt { font-size: 1.375rem; line-height: 1.3; }
+.app[data-haus="schnuerli"] .wzeile-tag strong { font-size: 1.25rem; line-height: 1.3; }
+.app[data-haus="schnuerli"] .wzeile-zu b { font-size: 1rem; }
+.app[data-haus="schnuerli"] :is(.feld-wort, .mehr, .tagkopf-datum) { font-style: normal; font-weight: 700; }
+.app[data-haus="schnuerli"] .feld-wort { font-weight: 800; }
+.app[data-haus="schnuerli"] .feld input::placeholder { font-style: normal; }
+.app[data-haus="schnuerli"] .feld--preis input { font-size: 1.1875rem; }
+.app[data-haus="schnuerli"] .stempel span { padding: 4px 8px 3px; font-size: .8125rem; line-height: 1.15; letter-spacing: 0; text-transform: none; }
