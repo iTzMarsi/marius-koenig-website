@@ -637,7 +637,7 @@ export function createScene(renderer, model, opts = {}) {
       uniform float uTime, uBis; varying vec2 vInfo;
       void main() {
         if (vInfo.x > uBis) discard;
-        float seite = abs(vInfo.y), pfeil = fract((vInfo.x - seite * 0.55) / 2.2 - uTime * 0.7), rand = smoothstep(1.0, 0.82, seite);
+        float seite = abs(vInfo.y), pfeil = fract((vInfo.x + seite * 0.55) / 2.2 - uTime * 0.7), rand = smoothstep(1.0, 0.82, seite); // Spitze in der Mitte voraus: vInfo.x wächst vom Tor zum Stand, die Ränder hängen zurück, der Pfeil zeigt zum Stand
         float a = smoothstep(0.0, 0.06, pfeil) * smoothstep(0.56, 0.5, pfeil), spitze = smoothstep(uBis - 1.6, uBis, vInfo.x) * step(uBis, 9e5);
         gl_FragColor = vec4(mix(vec3(1.0, 0.52, 0.12), vec3(1.0, 0.93, 0.78), max(a * 0.55, spitze)), max(max(a, 0.5), spitze) * rand);
       }` }));
