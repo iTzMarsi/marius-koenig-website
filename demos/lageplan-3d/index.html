@@ -10,6 +10,13 @@
 <meta name="claude:search" content="Interaktive 3D-Demo: Aus einem Hallenplan wächst eine 3D-Karte. Man sucht einen Stand nach Name oder Nummer, sieht den Weg vom Tor und läuft ihn ab, tippt auf Stände und liest, wer dort ist, was es gibt und was heute läuft, erkundet die Halle frei und schreibt den eigenen Namen an einen Stand. Ein eigener Block zeigt simulierte Besucher als möglichen Ausbau. Dunkle Bühne, heller Papierplan, orange Akzente. Messe und Aussteller sind erfunden.">
 <meta name="description" content="Demo: Aus einem Hallen- oder Lageplan wird eine 3D-Karte. Besucher suchen einen Stand, lesen seine Angaben und sehen den Weg dorthin.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E2148'/%3E%3Cpath d='M8 42 32 54 56 42 32 30Z' fill='%23F1E1C5'/%3E%3Cpath d='M32 45C24 34 20 29 20 23a12 12 0 0 1 24 0c0 6-4 11-12 22Z' fill='%23FF8A1F'/%3E%3Ccircle cx='32' cy='23' r='4.6' fill='%232B1D12'/%3E%3C/svg%3E">
+<link rel="modulepreload" href="./js/main.js">
+<link rel="modulepreload" href="./vendor/three.module.min.js">
+<link rel="modulepreload" href="./js/scene.js">
+<link rel="modulepreload" href="./js/camera.js">
+<link rel="modulepreload" href="./vendor/OrbitControls.js">
+<link rel="modulepreload" href="./data/hall.js">
+<link rel="modulepreload" href="./data/start-demo.js">
 <link rel="stylesheet" href="./css/style.css">
 <link rel="stylesheet" href="./css/rahmen-mk.css">
 <noscript><style>.platz-karte{height:auto;min-height:0}.stage{position:relative}.stage>:not(.ersatz),.platz-hol,.standbild,.ab-bedienung{display:none}.stage .ersatz,.ab-bild{display:block}.platz-ausbau{height:auto;min-height:0}</style></noscript>
@@ -20,7 +27,7 @@
 <header class="mkr-top">
   <a class="mkr-brand" href="https://marius-koenig.ch/" aria-label="Marius König, zur Website"><span class="mkr-mark" aria-hidden="true">MK</span><span class="mkr-name">Marius König</span></a>
   <h1 class="mkr-demo">Lageplan in 3D</h1>
-  <a class="mkr-go" href="mailto:contact@marius-koenig.ch?subject=Anfrage%20%C3%BCber%20marius-koenig.ch%3A%20so%20etwas%20wie%20%C2%ABLageplan%20in%203D%C2%BB&amp;body=Hallo%20Marius%0D%0A%0D%0AIch%20habe%20auf%20deiner%20Angebotsinsel%20die%20Demo%20%C2%ABLageplan%20in%203D%C2%BB%20gesehen%20und%20m%C3%B6chte%20etwas%20%C3%84hnliches%20f%C3%BCr%20meinen%20Betrieb.%0D%0A%0D%0AMein%20Betrieb%3A%0D%0A%0D%0AWas%20ich%20brauche%3A%0D%0A%0D%0ABis%20wann%3A%0D%0A%0D%0ABudget%2C%20falls%20schon%20klar%3A%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A" data-mk-anfrage>Projekt anfragen</a>
+  <a class="mkr-go" href="mailto:kontakt@marius-koenig.ch?subject=Anfrage%20%C3%BCber%20marius-koenig.ch%3A%20so%20etwas%20wie%20%C2%ABLageplan%20in%203D%C2%BB&amp;body=Hallo%20Marius%0D%0A%0D%0AIch%20habe%20auf%20deiner%20Angebotsinsel%20die%20Demo%20%C2%ABLageplan%20in%203D%C2%BB%20gesehen%20und%20m%C3%B6chte%20etwas%20%C3%84hnliches%20f%C3%BCr%20meinen%20Betrieb.%0D%0A%0D%0AMein%20Betrieb%3A%0D%0A%0D%0AWas%20ich%20brauche%3A%0D%0A%0D%0ABis%20wann%3A%0D%0A%0D%0ABudget%2C%20falls%20schon%20klar%3A%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A" data-mk-anfrage>Projekt anfragen</a>
 </header>
 
 <main>
@@ -93,7 +100,7 @@
       <p class="klein" id="standHinweis">Der Name bleibt in deinem Browser, es wird nichts gesendet.</p>
     </form>
     <p>Schick mir Lageplan und Standliste. Daraus baue ich eine Karte wie diese.</p>
-    <p class="final-actions"><a class="btn btn-accent" href="mailto:contact@marius-koenig.ch?subject=Anfrage%20%C3%BCber%20marius-koenig.ch%3A%20so%20etwas%20wie%20%C2%ABLageplan%20in%203D%C2%BB&amp;body=Hallo%20Marius%0D%0A%0D%0AIch%20habe%20auf%20deiner%20Angebotsinsel%20die%20Demo%20%C2%ABLageplan%20in%203D%C2%BB%20gesehen%20und%20m%C3%B6chte%20etwas%20%C3%84hnliches%20f%C3%BCr%20meinen%20Betrieb.%0D%0A%0D%0AMein%20Betrieb%3A%0D%0A%0D%0AWas%20ich%20brauche%3A%0D%0A%0D%0ABis%20wann%3A%0D%0A%0D%0ABudget%2C%20falls%20schon%20klar%3A%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A" data-mk-anfrage>Projekt anfragen</a><button type="button" class="btn btn-ghost" data-zu="brauche">Was ich dafür brauche</button></p>
+    <p class="final-actions"><a class="btn btn-accent" href="mailto:kontakt@marius-koenig.ch?subject=Anfrage%20%C3%BCber%20marius-koenig.ch%3A%20so%20etwas%20wie%20%C2%ABLageplan%20in%203D%C2%BB&amp;body=Hallo%20Marius%0D%0A%0D%0AIch%20habe%20auf%20deiner%20Angebotsinsel%20die%20Demo%20%C2%ABLageplan%20in%203D%C2%BB%20gesehen%20und%20m%C3%B6chte%20etwas%20%C3%84hnliches%20f%C3%BCr%20meinen%20Betrieb.%0D%0A%0D%0AMein%20Betrieb%3A%0D%0A%0D%0AWas%20ich%20brauche%3A%0D%0A%0D%0ABis%20wann%3A%0D%0A%0D%0ABudget%2C%20falls%20schon%20klar%3A%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A" data-mk-anfrage>Projekt anfragen</a><button type="button" class="btn btn-ghost" data-zu="brauche">Was ich dafür brauche</button></p>
   </div>
 
   <div class="bottom" id="bottom">
@@ -181,7 +188,7 @@
 <section class="mkr-schluss" aria-labelledby="mkr-schluss-t">
   <h2 id="mkr-schluss-t">So eine Karte für deinen Anlass?</h2>
   <p>Schick mir Lageplan und Standliste. Daraus baue ich eine Karte wie diese.</p>
-  <div class="mkr-acts"><a class="mkr-go" href="mailto:contact@marius-koenig.ch?subject=Anfrage%20%C3%BCber%20marius-koenig.ch%3A%20so%20etwas%20wie%20%C2%ABLageplan%20in%203D%C2%BB&amp;body=Hallo%20Marius%0D%0A%0D%0AIch%20habe%20auf%20deiner%20Angebotsinsel%20die%20Demo%20%C2%ABLageplan%20in%203D%C2%BB%20gesehen%20und%20m%C3%B6chte%20etwas%20%C3%84hnliches%20f%C3%BCr%20meinen%20Betrieb.%0D%0A%0D%0AMein%20Betrieb%3A%0D%0A%0D%0AWas%20ich%20brauche%3A%0D%0A%0D%0ABis%20wann%3A%0D%0A%0D%0ABudget%2C%20falls%20schon%20klar%3A%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A" data-mk-anfrage>Projekt anfragen</a><span>oder per E-Mail: <a href="mailto:contact@marius-koenig.ch">contact@marius-koenig.ch</a></span></div>
+  <div class="mkr-acts"><a class="mkr-go" href="mailto:kontakt@marius-koenig.ch?subject=Anfrage%20%C3%BCber%20marius-koenig.ch%3A%20so%20etwas%20wie%20%C2%ABLageplan%20in%203D%C2%BB&amp;body=Hallo%20Marius%0D%0A%0D%0AIch%20habe%20auf%20deiner%20Angebotsinsel%20die%20Demo%20%C2%ABLageplan%20in%203D%C2%BB%20gesehen%20und%20m%C3%B6chte%20etwas%20%C3%84hnliches%20f%C3%BCr%20meinen%20Betrieb.%0D%0A%0D%0AMein%20Betrieb%3A%0D%0A%0D%0AWas%20ich%20brauche%3A%0D%0A%0D%0ABis%20wann%3A%0D%0A%0D%0ABudget%2C%20falls%20schon%20klar%3A%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A" data-mk-anfrage>Projekt anfragen</a><span>oder per E-Mail: <a href="mailto:kontakt@marius-koenig.ch">kontakt@marius-koenig.ch</a></span></div>
 </section>
 </main>
 

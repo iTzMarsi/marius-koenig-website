@@ -99,11 +99,11 @@ Der Campus liegt jenseits eines Flusses, getrennt von den eigenen Projekten: bre
 Besucher können über die Seite ein Projekt anfragen. Dazu gehören vier Stellen:
 
 - **Abschnitt `#angebot` im Blatt:** drei Leistungen mit Projekten als Beleg (Websites und Landingpages, Apps für iOS und Android, Automationen und Skripte), ein offenes Feld «Etwas anderes?», der Ablauf in drei Schritten und der Knopf «Projekt anfragen». Quelle: Teil `@angebot` in `srcx/explore.html`, Stil ab «Angebot» in `srcx/explore.css`.
-- **Knopf «Projekt anfragen»:** öffnet das E-Mail-Programm mit einer Vorlage (Betreff und Stichworte) an `contact@marius-koenig.ch`. Die Vorlage steht je Sprache im `href` des Knopfs (URL-kodiert). Daneben «Adresse kopieren». Es gibt kein Formular.
+- **Knopf «Projekt anfragen»:** öffnet das E-Mail-Programm mit einer Vorlage (Betreff und Stichworte) an `kontakt@marius-koenig.ch` (deutsch) oder `contact@marius-koenig.ch` (englisch). Die Vorlage steht je Sprache im `href` des Knopfs (URL-kodiert). Daneben «Adresse kopieren». Es gibt kein Formular.
 - **Werkstatt in der Stadt:** Modell `M.work`, Zeile `angebot` in `PL` mit `sheet: 'angebot'`. Ein Ort mit `sheet` hat keine Projektseite: Seine Karte nimmt den Text aus `[data-xw-pitch]` und öffnet den genannten Abschnitt im Blatt.
 - **Einstieg und Navigation:** Knopf «Projekt anfragen» beim Namen, Eintrag «Angebot» in der Kopfzeile und im Blatt. Auf schmalen Handys zeigt die Kopfzeile Profil, Angebot und Kontakt, unter 344 Pixel nur Angebot und Kontakt.
 
-**Die Adresse muss funktionieren, bevor die Seite live geht.** `contact@marius-koenig.ch` steht auch im Abschnitt Kontakt und im Profil. Ändert sie sich, an allen Stellen ersetzen (Suche nach `contact@`).
+**Die Adresse muss funktionieren, bevor die Seite live geht.** Beide Adressen stehen auch im Abschnitt Kontakt und im Profil. Ändert sie sich, an allen Stellen ersetzen (Suche nach `kontakt@` und `contact@`).
 
 **Preise** stehen keine auf der Seite. Für spätere Preisklassen je Leistung eine Zeile `<p class="ag-price">` in das jeweilige `<li class="ag-item">` setzen (Deutsch und Englisch), der Stil dafür ist vorhanden.
 
@@ -127,7 +127,7 @@ Besucher können über die Seite ein Projekt anfragen. Dazu gehören vier Stelle
 
 ## Hafen und Angebotsinsel
 
-- In der Stadt liegt am Fluss eine Fähre mit dem Schild «Aufträge auf Anfrage». Sie fährt zur Angebotsinsel, einer zweiten Szene derselben Welt: sechs Häuser mit je einer Demo zum Ausprobieren und das Hafenbüro («Projekt anfragen»).
+- In der Stadt liegt am Fluss eine Fähre mit dem Schild «Projekte auf Anfrage». Sie fährt zur Angebotsinsel, einer zweiten Szene derselben Welt: sechs Häuser mit je einer Demo zum Ausprobieren und das Hafenbüro («Projekt anfragen»).
 - **Adressen:** `#hafen` öffnet die Insel direkt, `#hafen/<demo>` dazu die Demo (`vorher-nachher`, `terminbuchung`, `tagesmenue`, `konfigurator`, `anfrage-offerte`, `lageplan-3d`).
 
 | Pfad | Inhalt |

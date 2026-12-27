@@ -203,7 +203,7 @@ html.city-on .stage .pp:not(.open),html.city-on .stage-deco{visibility:hidden}
 .xw-pin.is-on,.xw-pin:focus-visible{border-color:var(--xw-acc)}
 .xw-pin:focus-visible{outline:3px solid var(--xw-ink);outline-offset:2px}
 .xw-pin.is-off{opacity:0;pointer-events:none}
-.xw-pin.is-thru:not(.is-on):not(:focus-visible){opacity:.3;pointer-events:none} /* eine Figur steht dahinter: Das Schild lässt sie durchscheinen, und der Tipp gilt ihr */
+.xw-pin.is-thru:not(.is-on):not(:focus-visible){opacity:.6;pointer-events:none} /* eine Figur steht dahinter: Das Schild lässt sie durchscheinen, und der Tipp gilt ihr */
 .xw-frame.is-busy .xw-pin{pointer-events:none}
 /* Karte zum Ort: links unten, auf schmalen Bildschirmen unter der Stadt */
 .xw-card{position:absolute;left:18px;bottom:18px;z-index:3;display:grid;gap:7px;width:min(340px,calc(100% - 36px));padding:16px 18px 17px;border-radius:22px;background:var(--xw-card);box-shadow:var(--xw-sh)}
@@ -485,7 +485,7 @@ html.hf-insel:not([data-night]) .welt.is-wide .welt-intro{text-shadow:0 1px 0 rg
 .welt-more [data-xw-set="0"]>span,.welt-more .welt-night>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (max-width:429px){.welt-hf .ic{display:none}} /* am Handy ohne Zeichen: Sonst bricht die Reihe im Englischen um und die Stadt rückt tiefer */
 @media (max-width:379px){.welt-more .welt-hf{width:38px;padding:0;justify-content:center}.welt-hf .ic{display:block}.welt-hf>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}} /* sehr schmal nur das Boot: Sonst bräuchte der Einstieg eine zweite Zeile */
-@media (max-width:639px){[data-skin="welt"] .nav a[href="#hafen"]{display:none}} /* schmal steht «Aufträge» im Einstieg, die Kopfzeile bleibt, wie sie war */
+@media (max-width:639px){[data-skin="welt"] .nav a[href="#hafen"]{display:none}} /* schmal steht «Demos» im Einstieg, die Kopfzeile bleibt, wie sie war */
 /* Zweiter Verweis in der Karte eines Orts, heute nur in der Werkstatt («Zur Angebotsinsel»). Knopf und Verweis stehen in einer Zeile, darum ist der Knopf dann schmaler. */
 .xw-2nd[hidden]{display:none}
 .xw .xw-card-1 .xw-2nd{padding:0;font-size:.92rem}
@@ -729,7 +729,7 @@ h3{font-size:clamp(1.45rem,2.8vw,2rem);font-weight:700}
     <a href="#welt"><span lang="de">Welt</span><span lang="en">World</span></a>
     <a href="#profil"><span lang="de">Profil</span><span lang="en">Profile</span></a>
     <a href="#angebot"><span lang="de">Angebot</span><span lang="en">Services</span></a>
-    <a href="#hafen"><span lang="de">Aufträge</span><span lang="en">Showcase</span></a>
+    <a href="#hafen"><span>Demos</span></a>
     <a href="#skills">Skills</a>
     <a href="#links"><span lang="de">Kontakt</span><span lang="en">Contact</span></a>
   </nav>
@@ -746,7 +746,7 @@ h3{font-size:clamp(1.45rem,2.8vw,2rem);font-weight:700}
     <p class="welt-claim" lang="en">Computer science student at HSG and founder of PartyUp.<span class="welt-only hf-s"><span class="t-long"> Welcome to my world:</span> Every building is one of my projects, and in the workshop I build yours.</span><span class="welt-only hf-i"><span class="t-long"> Welcome to the showcase island:</span> Every house is a demo of what I can build for your business.</span></p>
     <p class="welt-more">
       <a class="welt-chip welt-ask" href="#angebot"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span lang="de"><span class="t-xl">Projekt </span><span class="t-up">anfragen</span></span><span lang="en">Request<span class="t-xl"> a project</span></span></a>
-      <a class="welt-chip welt-hf" href="#hafen" data-hf-chip><svg class="ic" aria-hidden="true"><use href="#i-boot"/></svg><span class="hf-s"><span lang="de">Aufträge</span><span lang="en">Showcase</span></span><span class="hf-i"><span lang="de">Zur Stadt</span><span lang="en">To the city</span></span></a>
+      <a class="welt-chip welt-hf" href="#hafen" data-hf-chip><svg class="ic" aria-hidden="true"><use href="#i-boot"/></svg><span class="hf-s"><span>Demos</span></span><span class="hf-i"><span lang="de">Zur Stadt</span><span lang="en">To the city</span></span></a>
       <button type="button" class="welt-chip" data-xw-set="0" aria-label="Projekte als Liste zeigen" data-label-de="Projekte als Liste zeigen" data-label-en="Show the projects as a list"><svg class="ic" aria-hidden="true"><use href="#i-rows"/></svg><span lang="de">Liste</span><span lang="en">List</span></button>
       <button type="button" class="welt-chip welt-night" data-xw-night aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span lang="de">Nacht</span><span lang="en">Night</span></button>
     </p>
@@ -766,7 +766,7 @@ h3{font-size:clamp(1.45rem,2.8vw,2rem);font-weight:700}
         <button type="button" class="xw-pin" data-xw="campus"><b><span lang="de">Studium</span><span lang="en">Studies</span></b><span lang="de">Campus</span><span lang="en">Campus</span></button>
         <button type="button" class="xw-pin" data-xw="casino"><b><span lang="de">Casino-Datenbank</span><span lang="en">Casino database</span></b><span lang="de">Casino</span><span lang="en">Casino</span></button>
         <button type="button" class="xw-pin" data-xw="nyc"><b><span lang="de">NYC-Unfälle</span><span lang="en">NYC crashes</span></b><span lang="de">Unfallstelle</span><span lang="en">Crash site</span></button>
-        <button type="button" class="xw-pin" data-xw="hafen"><b><span lang="de">Aufträge auf Anfrage</span><span lang="en">Projects on request</span></b><span lang="de">Hafen</span><span lang="en">Harbour</span></button>
+        <button type="button" class="xw-pin" data-xw="hafen"><b><span lang="de">Projekte auf Anfrage</span><span lang="en">Projects on request</span></b><span lang="de">Hafen</span><span lang="en">Harbour</span></button>
         <button type="button" class="xw-pin" data-xw="h-werft" hidden><b>Websites</b><span lang="de">Werft</span><span lang="en">Shipyard</span></button>
         <button type="button" class="xw-pin" data-xw="h-coiffeur" hidden><b><span lang="de">Terminbuchung</span><span lang="en">Booking</span></b><span lang="de">Coiffeursalon</span><span lang="en">Hair salon</span></button>
         <button type="button" class="xw-pin" data-xw="h-beiz" hidden><b><span lang="de">Tagesmenü</span><span lang="en">Daily menu</span></b><span lang="de">Beiz</span><span lang="en">Inn</span></button>
@@ -863,7 +863,7 @@ h3{font-size:clamp(1.45rem,2.8vw,2rem);font-weight:700}
     <p class="hero-sub" lang="de">Seit 2023 entwickle ich PartyUp, eine Party-Plattform aus der Schweiz mit App, Web-App und Werkzeugen für Veranstalter. Dazu kommen SortUp, ein Karten-Scanner für Sammler, mein Homelab, auf dem meine Dienste laufen, MariusOS, ein selbst gehostetes System mit KI-Agenten, und MyPocketFactory, ein Fabrik-Spiel fürs Handy. Im Verkauf bei Digitec Galaxus sehe ich aus erster Hand, was eine Lösung für Kundinnen und Kunden wirklich nützlich macht.</p>
     <p class="hero-sub" lang="en">I have been building PartyUp since 2023, a party platform from Switzerland with an app, a web app and tools for organizers. Next to it: SortUp, a card scanner for collectors, my homelab, which runs my services, MariusOS, a self-hosted system with AI agents, and MyPocketFactory, a factory game for phones. Working in sales at Digitec Galaxus shows me first-hand what makes a solution useful for customers.</p>
     <div class="hero-cta">
-      <a class="btn" href="mailto:contact@marius-koenig.ch"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>E-Mail</a>
+      <a lang="de" class="btn" href="mailto:kontakt@marius-koenig.ch"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>E-Mail</a><a lang="en" class="btn" href="mailto:contact@marius-koenig.ch"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>E-Mail</a>
       <a class="btn" href="https://www.linkedin.com/in/marius-alexander-oskar-koenig/" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
       <a class="btn" href="https://github.com/iTzMarsi" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
     </div>
@@ -1154,10 +1154,10 @@ h3{font-size:clamp(1.45rem,2.8vw,2rem);font-weight:700}
   </div>
   <div class="ag-cta">
     <p class="ag-acts">
-      <a class="ag-go" lang="de" href="mailto:contact@marius-koenig.ch?subject=Anfrage%20%C3%BCber%20marius-koenig.ch&amp;body=Hallo%20Marius%0D%0A%0D%0AIch%20brauche%3A%20%28Website%20%2F%20App%20%2F%20Automation%20%2F%20etwas%20anderes%29%0D%0A%0D%0AWorum%20es%20geht%3A%0D%0A%0D%0ABis%20wann%3A%0D%0A%0D%0ABudget%2C%20falls%20schon%20klar%3A%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Projekt anfragen</a><a class="ag-go" lang="en" href="mailto:contact@marius-koenig.ch?subject=Enquiry%20via%20marius-koenig.ch&amp;body=Hi%20Marius%2C%0D%0A%0D%0AI%20need%3A%20%28website%20%2F%20app%20%2F%20automation%20%2F%20something%20else%29%0D%0A%0D%0AWhat%20it%20is%20about%3A%0D%0A%0D%0ABy%20when%3A%0D%0A%0D%0ABudget%2C%20if%20already%20clear%3A%0D%0A%0D%0AKind%20regards%0D%0A"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Request a project</a>
-      <button type="button" class="ag-copy" data-copy="contact@marius-koenig.ch"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-l"><span lang="de">Adresse kopieren</span><span lang="en">Copy address</span></span></button>
+      <a class="ag-go" lang="de" href="mailto:kontakt@marius-koenig.ch?subject=Anfrage%20%C3%BCber%20marius-koenig.ch&amp;body=Hallo%20Marius%0D%0A%0D%0AIch%20brauche%3A%20%28Website%20%2F%20App%20%2F%20Automation%20%2F%20etwas%20anderes%29%0D%0A%0D%0AWorum%20es%20geht%3A%0D%0A%0D%0ABis%20wann%3A%0D%0A%0D%0ABudget%2C%20falls%20schon%20klar%3A%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Projekt anfragen</a><a class="ag-go" lang="en" href="mailto:contact@marius-koenig.ch?subject=Enquiry%20via%20marius-koenig.ch&amp;body=Hi%20Marius%2C%0D%0A%0D%0AI%20need%3A%20%28website%20%2F%20app%20%2F%20automation%20%2F%20something%20else%29%0D%0A%0D%0AWhat%20it%20is%20about%3A%0D%0A%0D%0ABy%20when%3A%0D%0A%0D%0ABudget%2C%20if%20already%20clear%3A%0D%0A%0D%0AKind%20regards%0D%0A"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Request a project</a>
+      <button lang="de" type="button" class="ag-copy" data-copy="kontakt@marius-koenig.ch"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-l"><span>Adresse kopieren</span></span></button><button lang="en" type="button" class="ag-copy" data-copy="contact@marius-koenig.ch"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-l"><span>Copy address</span></span></button>
     </p>
-    <p class="ag-note" lang="de">Der Knopf öffnet dein E-Mail-Programm mit ein paar Stichworten zum Ausfüllen. Oder schreib direkt an <a href="mailto:contact@marius-koenig.ch">contact@marius-koenig.ch</a>. Preise nenne ich dir auf Anfrage.</p>
+    <p class="ag-note" lang="de">Der Knopf öffnet dein E-Mail-Programm mit ein paar Stichworten zum Ausfüllen. Oder schreib direkt an <a href="mailto:kontakt@marius-koenig.ch">kontakt@marius-koenig.ch</a>. Preise nenne ich dir auf Anfrage.</p>
     <p class="ag-note" lang="en">The button opens your email app with a few prompts to fill in. Or write directly to <a href="mailto:contact@marius-koenig.ch">contact@marius-koenig.ch</a>. Prices on request.</p>
     <p class="ag-fine" lang="de">Ich nehme nur an, was ich neben Studium, Job und PartyUp sauber liefern kann. Passt es zeitlich nicht, sage ich es dir gleich. Ich arbeite mit KI-Assistenten und Low-Code, wo es schneller geht. Konzept, Prüfung und Verantwortung liegen bei mir.</p>
     <p class="ag-fine" lang="en">I only take on what I can deliver properly alongside my studies, my job and PartyUp. If the timing does not work, I will tell you right away. I work with AI assistants and low-code where that is faster. Concept, checking and responsibility are mine.</p>
@@ -4777,8 +4777,8 @@ WHERE NOT EXISTS (
       </div>
       <ul class="hub">
         <li>
-          <a href="mailto:contact@marius-koenig.ch"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span class="hub-t">E-Mail</span><span class="hub-u">contact@marius-koenig.ch</span></a>
-          <button type="button" class="btn" id="copy-mail" data-copy="contact@marius-koenig.ch"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-l"><span lang="de">Kopieren</span><span lang="en">Copy</span></span></button>
+          <a lang="de" href="mailto:kontakt@marius-koenig.ch"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span class="hub-t">E-Mail</span><span class="hub-u">kontakt@marius-koenig.ch</span></a><a lang="en" href="mailto:contact@marius-koenig.ch"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span class="hub-t">E-Mail</span><span class="hub-u">contact@marius-koenig.ch</span></a>
+          <button lang="de" type="button" class="btn" id="copy-mail" data-copy="kontakt@marius-koenig.ch"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-l"><span>Kopieren</span></span></button><button lang="en" type="button" class="btn" data-copy="contact@marius-koenig.ch"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-l"><span>Copy</span></span></button>
         </li>
         <li><a href="https://www.linkedin.com/in/marius-alexander-oskar-koenig/" rel="me noopener"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg><span class="hub-t">LinkedIn</span><span class="hub-u">linkedin.com/in/marius-alexander-oskar-koenig</span></a></li>
         <li><a href="https://github.com/iTzMarsi" rel="me noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg><span class="hub-t">GitHub</span><span class="hub-u">github.com/iTzMarsi</span></a></li>
@@ -4832,7 +4832,7 @@ WHERE NOT EXISTS (
       <summary><span lang="de">Datenschutz</span><span lang="en">Privacy</span></summary>
       <p lang="de">Ich zähle, wie oft meine Seite besucht wird, woher die Besuche kommen und was angeklickt wird. Dafür nutze ich Umami Cloud von Umami Software, Inc. Das geht ohne Cookies. Festgehalten werden der aufgerufene Bereich, die verweisende Seite, Browser, Gerätetyp, Bildschirmgrösse, Sprache und ungefährer Standort. Die IP-Adresse wird dafür kurz verarbeitet, in der Statistik steht sie nicht.</p>
       <p lang="en">I count how often my site is visited, where visits come from and what gets clicked. For this I use Umami Cloud by Umami Software, Inc. It works without cookies. Recorded are the section viewed, the referring page, browser, device type, screen size, language and approximate location. The IP address is processed briefly for this and does not appear in the statistics.</p>
-      <p lang="de">Die Seite liegt bei GitHub Pages (GitHub, Inc.). GitHub protokolliert beim Aufruf die IP-Adresse aus Sicherheitsgründen. Bei beiden Diensten können Daten in den USA verarbeitet werden. Einstellungen wie Tag oder Nacht bleiben in deinem Browser. Schreibst du mir, brauche ich deine Angaben, um dir zu antworten. Verantwortlich bin ich, Marius König, <a href="mailto:contact@marius-koenig.ch">contact@marius-koenig.ch</a>.</p>
+      <p lang="de">Die Seite liegt bei GitHub Pages (GitHub, Inc.). GitHub protokolliert beim Aufruf die IP-Adresse aus Sicherheitsgründen. Bei beiden Diensten können Daten in den USA verarbeitet werden. Einstellungen wie Tag oder Nacht bleiben in deinem Browser. Schreibst du mir, brauche ich deine Angaben, um dir zu antworten. Verantwortlich bin ich, Marius König, <a href="mailto:kontakt@marius-koenig.ch">kontakt@marius-koenig.ch</a>.</p>
       <p lang="en">The site is hosted on GitHub Pages (GitHub, Inc.). GitHub logs the IP address on each visit for security reasons. Both services may process data in the USA. Settings such as day or night stay in your browser. If you write to me, I use your details to reply. I, Marius König, am responsible: <a href="mailto:contact@marius-koenig.ch">contact@marius-koenig.ch</a>.</p>
       <p><button type="button" class="btn" data-zaehlen><span data-z="an"><span lang="de">Meine Besuche nicht zählen</span><span lang="en">Do not count my visits</span></span><span data-z="aus" hidden><span lang="de">Wird nicht gezählt. Wieder zählen</span><span lang="en">Not counted. Count again</span></span></button></p>
     </details>
@@ -12540,7 +12540,7 @@ HAFEN.modell('messehalle', K => {
           g.strokeStyle = 'rgba(190,214,255,' + (al * .5).toFixed(3) + ')'; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); } } } };
 
     /* ----- Szene wechseln ----- */
-    const melde = () => { if (!ort) return; ort.innerHTML = o.insel ? '<span lang="de">Du bist auf der Angebotsinsel: sechs Orte, fünf davon mit einer Demo zum Ausprobieren. Die Fähre bringt dich zurück in die Stadt.</span><span lang="en">You are on the showcase island: six places, five of them with a demo to try. The ferry takes you back to the city.</span>' : '<span lang="de">Du bist zurück in der Stadt.</span><span lang="en">You are back in the city.</span>'; };
+    const melde = () => { if (!ort) return; ort.innerHTML = o.insel ? '<span lang="de">Du bist auf der Angebotsinsel: sieben Orte, sechs davon mit einer Demo zum Ausprobieren. Die Fähre bringt dich zurück in die Stadt.</span><span lang="en">You are on the showcase island: seven places, six of them with a demo to try. The ferry takes you back to the city.</span>' : '<span lang="de">Du bist zurück in der Stadt.</span><span lang="en">You are back in the city.</span>'; };
     function wechsel(on, still) {
       on = !!on; if (o.insel === on) return; o.insel = on;
       PL.length = 0; (on ? INSEL : STADT).forEach(p => PL.push(p)); LINKS = on ? [] : LINKS0;

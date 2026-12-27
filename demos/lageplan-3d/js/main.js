@@ -15,10 +15,10 @@ import { createUI } from './ui.js';
 import { clamp, lerp, ramp, smooth, easeInOut, hashString, fmtDec } from './util.js';
 
 const AUSBAU = 6, LETZTES = 5;                     // Kapitelnummern: 1 Plan, 2 Aufbau, 3 Stand finden, 4 Infos am Stand, 5 Dein Stand, 6 Ausbau
-const DUR = [0, 7, 12, 19, 15, 0, 0];              // Dauer der Kapitel in Sekunden
+const DUR = [0, 0.9, 6.5, 13, 10.5, 0, 0];         // Dauer der Kapitel in Sekunden. Kapitel 1 ist nur ein kurzer Blick auf den Plan, sein Text bleibt in Kapitel 2 stehen
 const SWEEP = [0.02, 0.58], RAST = 0.6;            // Kapitel 2: in dieser Spanne fährt die Linie, bis zu diesem Anteil der Halle
 const ZEIGE = 0.12, WALK = 0.36, DA = 0.94;        // Kapitel 3: Standkarte auf, Weg ablaufen, angekommen
-const DAY_PLAY_SEC = 17;                           // so lange dauert «Tag abspielen»
+const DAY_PLAY_SEC = 12;                           // so lange dauert «Tag abspielen»
 const FEIN = 24;                                   // im Gang: feine Figuren im Umkreis von so vielen Metern
 const BEISPIELE = ['A-010', 'C-052', 'D-040'];     // Kapitel 4 zeigt diese Stände der Reihe nach, sonst die drei grössten
 
@@ -276,7 +276,7 @@ function linieZiel() {
   const w = S.model.size.w, ende = w + M3.LINE_END, x0 = S.scene.layout.x0;
   if (S.lineUser === null && S.chapter === 1) return x0 - 9; if (S.chapter > 2) return ende;
   if (S.lineUser !== null) return S.lineUser >= 0.995 ? ende : lerp(-3, w, S.lineUser);
-  return lerp(x0 - 9, w * RAST, easeInOut(ramp(S.p, ...SWEEP)));
+  return lerp(x0 - 9, w * RAST, smooth(ramp(S.p, ...SWEEP)));
 }
 function ziehLinie(was, x, y) {
   if (!S.scene) return; const w = S.model.size.w; setPlaying(false); S.halt = false;
@@ -371,7 +371,7 @@ function desiredPose() {
   if (c <= 2) {
     const oben = rig.overview(turn ? -90 : 0, 89.3, { box: 'paper', pad: 1.03, fov: 26 });
     if (c === 1) { if (!S.reduced) oben.dist *= lerp(1.06, 1, smooth(p)); return oben; }
-    const o = rig.overview(az(-15), schmal ? 52 : 45, { box: 'paper', pad: schmal ? 1.0 : 1.01, fov: 32 }); return S.lineUser !== null || p >= 0.5 ? o : rig.mix(oben, o, easeInOut(ramp(p, 0.02, 0.46)));
+    const o = rig.overview(az(-15), schmal ? 52 : 45, { box: 'paper', pad: schmal ? 1.0 : 1.01, fov: 32 }); return S.lineUser !== null || p >= 0.5 ? o : rig.mix(oben, o, smooth(ramp(p, 0, 0.46)));
   }
   if (c === 3) {
     if (S.walkOn && p >= WALK && S.pfad) return M3.gangPose(S.pfad, Math.min(1, (p - WALK) / (DA - WALK)), rig.view, model.size.h);
@@ -413,13 +413,13 @@ function update(dt, forceSnap) {
 
   // Kapitel läuft
   if (!S.halt && !S.free && S.p < 1 && DUR[c] > 0) { const bis = c === 3 && !S.walkOn ? WALK - 0.02 : 1; if (S.p < bis) S.p = Math.min(bis, S.p + dt / DUR[c]); }
-  if (S.playing && !S.free) { if (S.p >= 1 && c < LETZTES) { S.hold += dt; if (S.hold > (c === 3 ? 1.6 : 0.3)) { go(c + 1); c = S.chapter; } } else if (c >= LETZTES) setPlaying(false); }
+  if (S.playing && !S.free) { if (S.p >= 1 && c < LETZTES) { S.hold += dt; if (S.hold > (c === 3 ? 0.9 : 0.1)) { go(c + 1); c = S.chapter; } } else if (c >= LETZTES) setPlaying(false); }
   if (c === 4 && S.playing && !S.vonHand) { const r = Math.min(S.beispiele.length - 1, Math.floor(S.p * S.beispiele.length)); if (r !== S.reihe) { S.reihe = r; waehle(S.beispiele[r]); } }
   if (laeuft) S.time += dt;
 
   // Lichtlinie: folgt dem Finger rasch, im Ablauf genau
   const ziel = linieZiel(), genau = c === 2 && S.lineUser === null && S.line <= ziel + 1;
-  if (snap || genau) S.line = ziel; else { const d = ziel - S.line, v = (c === 2 && S.lineUser !== null && S.lineUser < 0.995 ? 500 : 70) * dt; S.line += clamp(d * (1 - Math.exp(-dt / 0.07)), -v, v); if (Math.abs(ziel - S.line) < 0.05) S.line = ziel; }
+  if (snap || genau) S.line = ziel; else { const d = ziel - S.line, v = (c === 2 && S.lineUser !== null && S.lineUser < 0.995 ? 500 : 170) * dt; S.line += clamp(d * (1 - Math.exp(-dt / 0.07)), -v, v); if (Math.abs(ziel - S.line) < 0.05) S.line = ziel; }
   const w = model.size.w, sicht = c === 2 || (S.line > -2 && S.line < w + 4) ? smooth(ramp(S.line, scene.layout.x0 - 4, scene.layout.x0 + 3)) * (1 - smooth(ramp(S.line, w + 1, w + 9))) : 0;
   S.linie = sicht; scene.U.uTime.value = S.time;
   if (c === 2) { const x = S.line; ui.setCounters(model.booths.filter((b) => b.cx < x).length, model.gates.filter((g) => g.cx < x + 0.5).length, model.area * clamp(x / w, 0, 1)); }
@@ -448,8 +448,8 @@ function update(dt, forceSnap) {
   // Kamera: zwischen Übersicht und Gang wird geschnitten, mit weicher Blende
   if (S.insetsDirty) { rig.setView(rig.view.w, rig.view.h, ui.insets()); S.insetsDirty = false; }
   const cut = gangSoll !== S.inAisle; if (cut) { S.inAisle = gangSoll; ui.setDriving(gangSoll); scene.imGang(gangSoll); refreshCard(); S.insetsDirty = true; }
-  if (S.free) { rig.updateFree(); rig.readBack(); } else rig.follow(desiredPose(), dt, snap || cut, gangSoll ? 0.1 : c === 2 && S.p < 0.5 ? 0.12 : 0.5);
-  if (cut && !snap) S.fade = 0; else S.fade = snap ? 1 : Math.min(1, S.fade + dt / 0.5);
+  if (S.free) { rig.updateFree(); rig.readBack(); } else rig.follow(desiredPose(), dt, snap || cut, gangSoll ? 0.1 : c === 2 && S.p < 0.5 ? 0.12 : 0.28);
+  if (cut && !snap) S.fade = 0; else S.fade = snap ? 1 : Math.min(1, S.fade + dt / 0.3);
   ui.setFade(Math.min(smooth(S.fade), c === 3 && S.walkOn && !snap && S.p < WALK ? 1 - ramp(S.p, WALK - 0.02, WALK - 0.002) : 1));
   if (c === 3 && S.route) {
     scene.routeBis(S.p < 0.26 && !S.free ? S.route.length * easeInOut(ramp(S.p, 0.1, 0.24)) + 0.5 : 1e6);
@@ -502,7 +502,7 @@ function seiten() { if (!berichtHtml) berichtHtml = berichtSeiten(S.model, S.nav
 function frame(ms) {
   requestAnimationFrame(frame);
   if (!S.scene || S.hidden || S.lost || !S.inView || document.documentElement.classList.contains('br-offen')) { S.lastMs = 0; return; }
-  const dt = S.lastMs ? Math.min(0.1, (ms - S.lastMs) / 1000) : 0.016; S.lastMs = ms;
+  const dt = S.lastMs ? Math.min(0.2, (ms - S.lastMs) / 1000) : 0.016; S.lastMs = ms;
   if (motive && S.time > 0.25) { motive = S.scene.motivSchritt(); }                    // Bildschirmmotive nach und nach zeichnen, solange der Plan liegt
   const bewegt = !S.halt && !S.reduced || S.playing || S.fade < 1 || S.wechsel < 1 || S.free || S.dirty > 0 || S.mode === 'scrub' || (S.p < 1 && DUR[S.chapter] > 0 && !S.halt); if (!bewegt) return;
   if (S.dirty > 0) S.dirty--; const ruhig = poseKey(); if (ruhig) S.dirty = Math.max(S.dirty, 2);
