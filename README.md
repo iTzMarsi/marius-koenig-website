@@ -116,11 +116,11 @@ Besucher können über die Seite ein Projekt anfragen. Dazu gehören vier Stelle
 
 ## Hafen und Angebotsinsel
 
-- In der Stadt liegt am Fluss eine Fähre mit dem Schild «Aufträge auf Anfrage». Sie fährt zur Angebotsinsel, einer zweiten Szene derselben Welt: fünf Häuser mit je einer Demo zum Ausprobieren und das Hafenbüro («Projekt anfragen»).
-- **Adressen:** `#hafen` öffnet die Insel direkt, `#hafen/<demo>` dazu die Demo (`vorher-nachher`, `terminbuchung`, `tagesmenue`, `konfigurator`, `anfrage-offerte`).
+- In der Stadt liegt am Fluss eine Fähre mit dem Schild «Aufträge auf Anfrage». Sie fährt zur Angebotsinsel, einer zweiten Szene derselben Welt: sechs Häuser mit je einer Demo zum Ausprobieren und das Hafenbüro («Projekt anfragen»).
+- **Adressen:** `#hafen` öffnet die Insel direkt, `#hafen/<demo>` dazu die Demo (`vorher-nachher`, `terminbuchung`, `tagesmenue`, `konfigurator`, `anfrage-offerte`, `lageplan-3d`).
 
 | Pfad | Inhalt |
 |---|---|
-| `demos/` | Die fünf Demos, je ein eigener Ordner mit `index.html`. Die Insel zeigt sie im Vorführraum |
+| `demos/` | Die sechs Demos, je ein eigener Ordner mit `index.html`. Die Insel zeigt sie im Vorführraum |
 | `hafen/` | Kurze Adresse fürs Mail an Betriebe (`marius-koenig.ch/hafen`), leitet auf `#hafen` |
 | `auftraege/` | Frühere kurze Adressen, leiten auf die Insel oder direkt zu einer Demo |

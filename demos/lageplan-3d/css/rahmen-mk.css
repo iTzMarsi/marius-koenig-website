@@ -1,0 +1,85 @@
+/* Rahmen der Demos im Look von marius-koenig.ch, Fassung 2 vom 24.12.2026, 21:45 (Nacht ist der Normalfall).
+   Alle Klassen beginnen mit mkr-, alle Variablen mit --mk-. Der Inhalt der Demo behält seinen eigenen Look.
+   Was sich geändert hat und wie man die Datei übernimmt: _rahmen/AENDERUNG-2.md */
+@font-face{font-family:"Nunito";src:url("../fonts/nunito.woff2") format("woff2");font-weight:200 1000;font-style:normal;font-display:swap}
+:root{
+  color-scheme:dark; /* gehört an die Wurzel: Nur so gehen auch Bildlaufleiste und Systemflächen mit */
+  --mk-bg:#1B1E42;--mk-top:#1E2148;--mk-card:#272B58;--mk-card2:#2A2E5E;
+  --mk-ink:#F5ECDD;--mk-mut:#BDB6D0;--mk-line:rgba(255,255,255,.16);
+  --mk-acc:#FF9A3D;--mk-acc-ink:#2B1D12;--mk-acc-edge:#C96A0C;
+  --mk-sh:0 3px 0 rgba(0,0,0,.3);
+  --mk-sh2:0 4px 0 rgba(0,0,0,.3),0 18px 34px -20px rgba(0,0,0,.7);
+  --mk-f:"Nunito",system-ui,sans-serif;
+  --mk-fokus:var(--mk-acc); /* Fokusring: nachts Orange, bei Tag Tinte (Orange auf Creme hat nur rund 2:1) */
+  --mkr-h:64px;             /* Höhe der Kopfzeile, für sticky-Abstände und Höhenrechnungen der Demo */
+  /* --mkr-breit: 1480px setzt die Demo selbst, wenn ihr Inhalt schmaler ist als das Fenster (nur die Kopfzeile rechnet damit) */
+}
+:root[data-mk="tag"]{
+  color-scheme:light;
+  --mk-bg:#F6ECD9;--mk-top:#F1E1C5;--mk-card:#FFFBF2;--mk-card2:#FFFFFF;
+  --mk-ink:#2B1D12;--mk-mut:#6A5641;--mk-line:rgba(43,29,18,.17);
+  --mk-acc:#FF8A1F;--mk-acc-ink:#2B1D12;--mk-acc-edge:#C96A0C;--mk-fokus:#2B1D12;
+  --mk-sh:0 3px 0 rgba(43,29,18,.12);
+  --mk-sh2:0 4px 0 rgba(43,29,18,.1),0 18px 34px -20px rgba(120,84,40,.55);
+}
+.mkr-seite{margin:0;background:var(--mk-bg);color:var(--mk-ink);font:500 1rem/1.55 var(--mk-f)}
+
+/* Kopfzeile: wie .top der Hauptseite, links das Zeichen MK */
+.mkr-top,.mkr-schluss,.mkr-fuss,.mkr-brand{box-sizing:border-box}
+.mkr-top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:clamp(10px,2vw,18px);height:var(--mkr-h);padding:0 max(clamp(14px,4vw,40px),calc((100% - var(--mkr-breit,100%))/2));background:var(--mk-top);color:var(--mk-ink);font-family:var(--mk-f)}
+/* Der Grund ist zu 99 % deckend, das sieht man nicht. Ganz deckend liesse Chrome unter der Kopfzeile Bildteile weg und zöge sie
+   bei 3D-Leinwänden auf der falschen Seite ab: Unten fehlten bis 64 px. Ein eigener Stapelkontext hilft nicht, den hat sie schon. */
+@supports (color:color-mix(in srgb,red 50%,blue)){.mkr-top{background:color-mix(in srgb,var(--mk-top) 99%,transparent)}}
+.mkr-brand{display:flex;align-items:center;gap:10px;flex:none;min-width:44px;min-height:44px;margin:-4px;padding:4px;border-radius:15px;color:inherit;text-decoration:none;font:900 1rem/1 var(--mk-f);white-space:nowrap} /* Tippfläche 44 x 44, der Rand gleicht sie aus */
+.mkr-mark{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:11px;background:var(--mk-ink);color:var(--mk-top);font:900 .82rem/1 var(--mk-f)}
+/* Name der Demo: als <span> (der Titel steht im Inhalt) oder als <h1> (kein Titel im Inhalt). Bricht um, statt abzuschneiden. */
+.mkr-demo{min-width:0;margin:0;padding-left:clamp(10px,2vw,18px);border-left:2px solid var(--mk-line);color:var(--mk-mut);font:800 .96rem/1.18 var(--mk-f);text-wrap:balance}
+h1.mkr-demo{color:var(--mk-ink)}
+.mkr-top .mkr-go{margin-left:auto}
+
+/* Knopf «Projekt anfragen»: wie .xw-go der Hauptseite (kein Pillenknopf mehr) */
+.mkr-go{display:inline-flex;align-items:center;justify-content:center;gap:.5em;flex:none;min-height:44px;padding:0 1.15em;border:0;border-radius:14px;background:var(--mk-acc);color:var(--mk-acc-ink);font:900 .98rem/1 var(--mk-f);text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:0 3px 0 var(--mk-acc-edge);transition:transform .14s ease,box-shadow .14s ease}
+.mkr-go:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--mk-acc-edge)}
+.mkr-go:active{transform:translateY(2px);box-shadow:0 1px 0 var(--mk-acc-edge)}
+/* zweiter Knopf (ruhig), wie «Liste» im Einstieg der Hauptseite */
+.mkr-knopf{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:44px;padding:0 1.05em;border:0;border-radius:14px;background:var(--mk-card2);color:var(--mk-ink);font:800 .96rem/1 var(--mk-f);text-decoration:none;cursor:pointer;box-shadow:var(--mk-sh)}
+
+/* Satz direkt bei der Demo */
+.mkr-satz{max-width:62ch;margin:0;color:var(--mk-mut);font:600 1.06rem/1.5 var(--mk-f)}
+.mkr-satz strong{color:var(--mk-ink);font-weight:800}
+
+/* Schlussblock: wie .ag-cta im Abschnitt Angebot */
+.mkr-schluss{display:grid;gap:12px;width:min(1180px,calc(100% - 28px));margin:clamp(28px,5vw,56px) auto 0;padding:clamp(18px,3vw,26px) clamp(17px,3vw,28px);border-radius:20px;background:var(--mk-card);color:var(--mk-ink);box-shadow:var(--mk-sh);font-family:var(--mk-f)}
+.mkr-schluss h2{margin:0;font:900 clamp(1.35rem,2.6vw,1.8rem)/1.15 var(--mk-f);letter-spacing:-.01em}
+.mkr-schluss p{max-width:68ch;margin:0;color:var(--mk-mut);font:500 1.02rem/1.55 var(--mk-f)}
+.mkr-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:4px;color:var(--mk-mut);font:600 .98rem/1.4 var(--mk-f)}
+.mkr-seite a.mkr-link,.mkr-acts a:not(.mkr-go),.mkr-fuss a{color:var(--mk-ink);font-weight:800;text-decoration:underline;text-decoration-color:var(--mk-acc);text-decoration-thickness:2px;text-underline-offset:3px}
+.mkr-acts span a,.mkr-recht a{display:inline-block;margin:-11px -10px;padding:11px 10px;white-space:nowrap} /* bricht nicht am Bindestrich um, Tippfläche 44 px hoch, der Rand gleicht sie aus */
+
+/* Fusszeile. .mkr-recht (Impressum, Datenschutz) ist vorbereitet und in kopf.html auskommentiert, bis es die Seiten gibt */
+.mkr-fuss{width:min(1180px,calc(100% - 28px));margin:clamp(22px,4vw,40px) auto 0;padding:16px 0 26px;border-top:1px solid var(--mk-line);color:var(--mk-mut);font:600 .86rem/1.5 var(--mk-f)}
+.mkr-fuss p{margin:0}
+.mkr-recht{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:14px}
+@media (min-width:760px){.mkr-fuss:has(>.mkr-recht){display:flex;justify-content:space-between;gap:28px}.mkr-fuss>.mkr-recht{flex:none;margin-top:0}}
+
+/* Fokus: Knöpfe und Zeichen behalten ihre Form, Textlinks bekommen kleine Ecken */
+.mkr-top a:focus-visible,.mkr-go:focus-visible,.mkr-knopf:focus-visible,.mkr-link:focus-visible,.mkr-schluss a:focus-visible,.mkr-fuss a:focus-visible{outline:3px solid var(--mk-fokus);outline-offset:3px}
+.mkr-seite .mkr-go:focus-visible,.mkr-seite .mkr-knopf:focus-visible{border-radius:14px;outline-offset:4px} /* 4 px: Die harte Unterkante braucht 3 */
+.mkr-seite .mkr-go:focus-visible{outline-color:var(--mk-ink)} /* wie .xw-go der Hauptseite: Orange um Orange ist zu wenig */
+.mkr-top .mkr-brand:focus-visible{border-radius:15px;outline-offset:0}
+.mkr-link:focus-visible{border-radius:5px}
+.mkr-acts span a:focus-visible,.mkr-recht a:focus-visible{border-radius:14px;outline-offset:-7px}
+
+/* Handy: Der grosse Titel folgt gleich darunter, darum steht oben statt des Namens der Demo «Marius König».
+   Steht der Titel als <h1> in der Kopfzeile, bleibt er und bekommt den Platz. */
+@media (max-width:620px){
+  :root{--mkr-h:60px}
+  .mkr-top{gap:9px}
+  .mkr-name,span.mkr-demo{display:none}
+  h1.mkr-demo{padding-left:9px;font-size:.9rem}
+  .mkr-top .mkr-go{padding:0 .8em;font-size:.9rem}
+}
+@media (min-width:351px) and (max-width:620px){.mkr-top:not(:has(h1.mkr-demo)) .mkr-name{display:inline}}
+@media (max-width:350px){h1.mkr-demo{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}} /* nur noch für Bildschirmleser */
+@media (prefers-reduced-motion:reduce){.mkr-go{transition:none}}
+@media print{:root,:root[data-mk="tag"]{color-scheme:light}} /* Papier ist hell, auch wenn die Seite Nacht zeigt */

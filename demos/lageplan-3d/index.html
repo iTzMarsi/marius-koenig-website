@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+<meta name="theme-color" content="#1E2148">
+<script>try{if(localStorage.getItem('mk.night')==='0'){document.documentElement.setAttribute('data-mk','tag');document.querySelector('meta[name="theme-color"]').content='#F1E1C5'}}catch(e){}</script>
+<title>Lageplan in 3D · Demo von Marius König</title>
+<meta name="claude:search" content="Interaktive 3D-Demo: Aus einem Hallenplan wächst eine 3D-Karte. Man sucht einen Stand nach Name oder Nummer, sieht den Weg vom Tor und läuft ihn ab, tippt auf Stände und liest, wer dort ist, was es gibt und was heute läuft, erkundet die Halle frei und schreibt den eigenen Namen an einen Stand. Ein eigener Block zeigt simulierte Besucher als möglichen Ausbau. Dunkle Bühne, heller Papierplan, orange Akzente. Messe und Aussteller sind erfunden.">
+<meta name="description" content="Demo: Aus einem Hallen- oder Lageplan wird eine 3D-Karte. Besucher suchen einen Stand, lesen seine Angaben und sehen den Weg dorthin.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E2148'/%3E%3Cpath d='M8 42 32 54 56 42 32 30Z' fill='%23F1E1C5'/%3E%3Cpath d='M32 45C24 34 20 29 20 23a12 12 0 0 1 24 0c0 6-4 11-12 22Z' fill='%23FF8A1F'/%3E%3Ccircle cx='32' cy='23' r='4.6' fill='%232B1D12'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/rahmen-mk.css">
+<noscript><style>.platz-karte{height:auto;min-height:0}.stage{position:relative}.stage>:not(.ersatz),.platz-hol,.standbild,.ab-bedienung{display:none}.stage .ersatz,.ab-bild{display:block}.platz-ausbau{height:auto;min-height:0}</style></noscript>
+</head>
+<body class="mkr-seite">
+
+<header class="mkr-top">
+  <a class="mkr-brand" href="https://marius-koenig.ch/" aria-label="Marius König, zur Website"><span class="mkr-mark" aria-hidden="true">MK</span><span class="mkr-name">Marius König</span></a>
+  <h1 class="mkr-demo">Lageplan in 3D</h1>
+  <a class="mkr-go" href="mailto:contact@marius-koenig.ch?subject=Anfrage%20%C3%BCber%20marius-koenig.ch%3A%20so%20etwas%20wie%20%C2%ABLageplan%20in%203D%C2%BB&amp;body=Hallo%20Marius%0D%0A%0D%0AIch%20habe%20auf%20deiner%20Angebotsinsel%20die%20Demo%20%C2%ABLageplan%20in%203D%C2%BB%20gesehen%20und%20m%C3%B6chte%20etwas%20%C3%84hnliches%20f%C3%BCr%20meinen%20Betrieb.%0D%0A%0D%0AMein%20Betrieb%3A%0D%0A%0D%0AWas%20ich%20brauche%3A%0D%0A%0D%0ABis%20wann%3A%0D%0A%0D%0ABudget%2C%20falls%20schon%20klar%3A%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A" data-mk-anfrage>Projekt anfragen</a>
+</header>
+
+<main>
+<!-- Die Bühne hat zwei Plätze: hier oben als Karte, weiter unten im Block «Ausbau». Sie zieht mit dem Leser um. -->
+<div class="platz platz-karte" id="platzKarte" data-platz="karte">
+<canvas class="standbild" aria-hidden="true"></canvas>
+<button type="button" class="platz-hol" id="holKarte">Karte wieder hier zeigen</button>
+<section class="stage" id="stage" data-ort="karte" data-chapter="1" aria-label="3D-Karte einer erfundenen Messehalle">
+  <canvas id="planbild" aria-hidden="true"></canvas>
+  <canvas id="scene" aria-label="3D-Ansicht der Halle. Alle Stände sind auch über die Standsuche erreichbar." role="img"></canvas>
+  <div class="labels" id="labels" aria-hidden="true"></div>
+
+  <div class="linie" id="linie" role="slider" tabindex="0" aria-label="Grenze zwischen Karte und Plan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+    <span class="li-links" aria-hidden="true">Karte</span>
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    <span class="li-rechts" aria-hidden="true">Plan</span>
+  </div>
+
+  <div class="hallnote" id="hallNote"><p id="hallText"><b>Erfundene Halle,</b> erfundene Aussteller, simulierte Besucher</p><button type="button" id="spar" aria-pressed="false">Sparbetrieb</button></div>
+
+  <div class="top" id="top">
+    <div class="caption" id="caption">
+      <p class="cap-step" id="capStep">Kapitel 1 von 5</p>
+      <h2 class="cap-title" id="capTitle" aria-live="polite">Dein Lageplan als 3D-Karte.</h2>
+      <p class="cap-text" id="capText">Aus deinem Plan baue ich eine Karte, in der Besucher jeden Stand finden. Was zu einem Stand gehört, steht direkt in der Karte. Für Messen, Märkte, Eventlocations, Einkaufszentren und Areale.</p>
+      <ul class="counters" id="counters" hidden>
+        <li><b id="cntBooths">0</b> <span>Stände</span></li>
+        <li><b id="cntGates">0</b> <span>Tore</span></li>
+        <li><b id="cntArea">0</b> <span>m² Halle</span></li>
+      </ul>
+    </div>
+    <div class="finder" id="finderBox" hidden>
+      <input id="finder" type="text" role="combobox" autocomplete="off" spellcheck="false" aria-expanded="false" aria-controls="finderList" aria-autocomplete="list" aria-label="Stand suchen" placeholder="Stand suchen">
+      <ul id="finderList" role="listbox" aria-label="Treffer" hidden></ul>
+      <button type="button" class="btn btn-accent" id="walk" hidden>Zur Übersicht</button>
+    </div>
+  </div>
+
+  <!-- nur im Block «Ausbau»: Werte der Simulation -->
+  <p class="zahlen" id="zahlen" hidden><b class="simtag">simuliert</b><span id="zUhrBox"><b id="zUhr">15:45</b> Uhr</span><span><b id="zHalle">…</b> in der Halle</span><span id="zJamBox"><b id="zJam">…</b></span></p>
+
+  <aside class="card" id="card" aria-label="Angaben zum Stand" aria-live="polite" hidden>
+    <button type="button" class="card-close" id="cardClose" aria-label="Standkarte schliessen">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <p class="card-kind"><b class="card-nr" id="cNr"></b><span id="cKind"></span></p>
+    <h3 id="cName"></h3>
+    <ul class="card-info" id="cInfo"></ul>
+    <p class="card-heute" id="cHeute" hidden><span class="heute-kopf">Heute am Stand</span><span id="cHeuteText"></span></p>
+    <div class="card-fuss" id="cFuss"><p class="card-weg" id="cWeg"></p><button type="button" class="card-walk" id="cardWalk">Weg ablaufen</button></div>
+    <div class="card-zahlen" id="cZahlen" hidden>
+      <dl class="card-list">
+        <div><dt>Jetzt da</dt><dd id="cNow"></dd></div>
+        <div><dt>Besuche bisher</dt><dd id="cTotal"></dd></div>
+        <div><dt>Spitzenzeit</dt><dd id="cPeak"></dd></div>
+      </dl>
+      <figure class="spark">
+        <canvas id="cSpark" width="560" height="150" role="img" aria-label="Personen am Stand über den Tag, simuliert"></canvas>
+        <figcaption>Personen am Stand über den Tag, simuliert</figcaption>
+      </figure>
+    </div>
+  </aside>
+
+  <div class="final" id="final" hidden>
+    <p class="cap-step">Kapitel 5 von 5</p>
+    <h2>Und so sieht dein Name aus</h2>
+    <form id="standForm" method="dialog" autocomplete="off">
+      <label for="standName">Eigenen Namen an einen Stand schreiben</label>
+      <div class="standzeile"><input id="standName" type="text" maxlength="28" placeholder="Dein Betrieb" enterkeyhint="done"><button type="submit" class="btn btn-ghost" id="standOk">Anschreiben</button></div>
+      <p class="klein" id="standHinweis">Der Name bleibt in deinem Browser, es wird nichts gesendet.</p>
+    </form>
+    <p>Schick mir Lageplan und Standliste. Daraus baue ich eine Karte wie diese.</p>
+    <p class="final-actions"><a class="btn btn-accent" href="mailto:contact@marius-koenig.ch?subject=Anfrage%20%C3%BCber%20marius-koenig.ch%3A%20so%20etwas%20wie%20%C2%ABLageplan%20in%203D%C2%BB&amp;body=Hallo%20Marius%0D%0A%0D%0AIch%20habe%20auf%20deiner%20Angebotsinsel%20die%20Demo%20%C2%ABLageplan%20in%203D%C2%BB%20gesehen%20und%20m%C3%B6chte%20etwas%20%C3%84hnliches%20f%C3%BCr%20meinen%20Betrieb.%0D%0A%0D%0AMein%20Betrieb%3A%0D%0A%0D%0AWas%20ich%20brauche%3A%0D%0A%0D%0ABis%20wann%3A%0D%0A%0D%0ABudget%2C%20falls%20schon%20klar%3A%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A" data-mk-anfrage>Projekt anfragen</a><button type="button" class="btn btn-ghost" data-zu="brauche">Was ich dafür brauche</button></p>
+  </div>
+
+  <div class="bottom" id="bottom">
+    <div class="freehint" id="freeHint" hidden><span id="freeText">Ziehen dreht, zwei Finger oder Mausrad zoomen.<span class="tasten"> Auch mit Pfeiltasten, + und −.</span></span><button type="button" class="btn btn-accent" id="freeDone">Fertig</button></div>
+    <nav class="dock" id="dock" aria-label="Kapitel">
+      <button type="button" class="nav-btn" id="prev" aria-label="Vorheriges Kapitel"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+      <button type="button" class="rail-knopf" id="railKnopf" aria-expanded="false" aria-controls="rail"><span id="railName">1 Plan</span><span class="bar"><i id="railFill"></i></span></button>
+      <ol class="rail" id="rail"></ol>
+      <button type="button" class="nav-btn" id="next" aria-label="Nächstes Kapitel"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+      <button type="button" class="dock-btn" id="play"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ic-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="ic-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg><span id="playText">Abspielen</span></button>
+      <button type="button" class="dock-btn dock-suche" id="suchen" aria-label="Stand suchen"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="2.6" fill="none"/><path d="M15.4 15.4L20.6 20.6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span class="long">Stand suchen</span></button>
+      <button type="button" class="dock-btn" id="free" aria-label="Frei erkunden">Frei <span class="long">erkunden</span></button>
+    </nav>
+  </div>
+
+  <div class="ersatz" id="ersatz">
+    <img src="./img/halle.jpg" width="1200" height="750" loading="lazy" alt="Messehalle von schräg oben: links die fertige 3D-Karte mit beleuchteten Ständen, rechts noch der Plan auf Papier">
+    <h2>Dein Lageplan als 3D-Karte.</h2>
+    <p>Aus deinem Plan baue ich eine Karte, in der Besucher jeden Stand finden. Was zu einem Stand gehört, steht direkt in der Karte. Für Messen, Märkte, Eventlocations, Einkaufszentren und Areale.</p>
+    <p class="klein" id="ersatzText">Dieses Bild kommt aus der Demo. Um sie zu bedienen, braucht der Browser JavaScript und WebGL 2.</p>
+  </div>
+</section>
+</div>
+
+<section class="explain" id="mehr">
+  <h2>Was es bringt</h2>
+  <div class="gains">
+    <figure><img src="./img/finder.jpg" width="900" height="600" loading="lazy" alt="Blick auf Augenhöhe in den Hallengang, orange Pfeile am Boden führen zu einem Stand"><figcaption><b>Stand finden</b> Besucher suchen einen Namen und sehen den Weg vom Eingang zum Stand. Am Handy, ohne App.</figcaption></figure>
+    <figure><img src="./img/infos.jpg" width="900" height="600" loading="lazy" alt="Halle von schräg oben, ein Stand ist markiert, daneben seine Standkarte mit Nummer, Name, Angaben und dem Programm von heute"><figcaption><b>Infos am Stand</b> Zu jedem Stand stehen Angaben direkt in der Karte: wer dort ist, was es gibt, wann etwas läuft. Ich trage sie aus deiner Standliste ein.</figcaption></figure>
+    <figure><img src="./img/ueberall.jpg" width="900" height="600" loading="lazy" alt="Dieselbe Karte in einem Browserfenster und auf einem Handy"><figcaption><b>Läuft überall</b> Die Karte ist eine Webseite: eingebunden in deine Website, als eigener Link oder per <span class="nw">QR-Code</span> am Eingang.</figcaption></figure>
+  </div>
+
+  <div class="need" id="brauche">
+    <div class="need-text">
+      <h2 tabindex="-1">Was ich dafür brauche</h2>
+      <p><b>Lageplan</b> als PDF oder CAD-Datei (DWG, DXF). Ein sauberer Scan geht auch.</p>
+      <p><b>Standliste</b> mit Nummer, Name und Angaben, am liebsten als Tabelle, so wie hier.</p>
+      <p>Aus dem Plan entstehen Wände, Gänge und Stände. Aus der Liste kommen Namen und Angaben. Ein anderer Plan mit einer anderen Liste ergibt eine andere Karte.</p>
+    </div>
+    <table class="list">
+      <caption>Auszug aus der Standliste, Messe und Aussteller sind erfunden</caption>
+      <thead><tr><th scope="col">Nr.</th><th scope="col">Name</th><th scope="col">Angaben</th><th scope="col">Heute am Stand</th></tr></thead>
+      <tbody id="listeZeilen">
+        <tr><td>A-010</td><td>Hauptbühne</td><td>Vorführungen, Gespräche und Preisverleihung</td><td>14:00 Neue Spiele auf der grossen Leinwand</td></tr>
+        <tr><td>A-020</td><td>Laternenpfad Games</td><td>Abenteuerspiel auf einem Weg voller Laternen</td><td>13:30 Das Team zeigt, wie die Figuren entstehen</td></tr>
+        <tr><td>B-030</td><td>Sternhagel Entertainment</td><td>Weltraumspiel, noch vor dem Verkaufsstart</td><td>15:00 Autogramme am Stand</td></tr>
+        <tr><td>C-040</td><td>Polarkreis Studios</td><td>Entdeckerspiel im ewigen Eis</td><td>15:30 Blick hinter die Kulissen</td></tr>
+        <tr><td>D-011</td><td>Waffelstand Nord</td><td>Waffeln mit Beeren, Schoggi oder Apfelmus</td><td>15:00 Waffeln zum Selberbacken</td></tr>
+        <tr><td>D-040</td><td>Kleine Bühne</td><td>Vorträge und Werkstattgespräche</td><td>16:00 Fragerunde mit vier Studios</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="ausbau" id="ausbau" aria-labelledby="ausbau-t">
+  <div class="ab-text">
+    <p class="ab-etikett">simuliert</p>
+    <h2 id="ausbau-t">Ausbau: sehen, wo es voll wird</h2>
+    <p id="ausbau-text">Die Besucher in dieser Demo sind simuliert. Für echte Besucherströme braucht es vor Ort eine Zählung oder Ortung, zum Beispiel mit <span class="nw">UWB-Sensoren</span> oder gröber über das WLAN. Dazu habe ich ein eigenes Projekt begonnen, bisher aber nur in der Theorie: In der Praxis habe ich das noch nie umgesetzt. Wenn du es mit mir ausprobieren willst, mache ich das gern als Pilot zu einem bewusst tiefen Preis, der vor allem die Hardware deckt. Die Bedingungen legen wir vorher gemeinsam fest, zum Beispiel: Klappt es nicht, nehme ich die Hardware wieder mit.</p>
+  </div>
+  <div class="ab-modell">
+    <div class="platz platz-ausbau leer" id="platzAusbau" data-platz="ausbau">
+      <canvas class="standbild" aria-hidden="true"></canvas>
+      <img class="ab-bild" src="./img/ausbau.jpg" width="1200" height="640" loading="lazy" alt="Halle von schräg oben in Grau, orange Flächen zeigen die simulierte Dichte">
+      <button type="button" class="platz-hol" id="holAusbau">Modell hier zeigen</button>
+    </div>
+    <div class="ab-bedienung" role="group" aria-label="Simulierte Besucherströme bedienen">
+      <div class="ab-zeile">
+        <div class="layers" id="layers" role="group" aria-label="Ebenen ein- und ausschalten">
+          <button type="button" class="chip" data-layer="trail" aria-pressed="false"><i class="dot dot-trail"></i>Laufwege</button>
+          <button type="button" class="chip" data-layer="heat" aria-pressed="false"><i class="dot dot-heat"></i>Dichte</button>
+        </div>
+        <button type="button" class="btn btn-ruhig" id="berichtAuf" disabled>Tagesbericht wird gerechnet …</button>
+      </div>
+      <div class="timebar" id="timebar">
+        <button type="button" class="tb-play" id="dayPlay" aria-label="Tag abspielen" disabled><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="ic-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="ic-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
+        <div class="tb-track"><canvas id="dayCurve" width="900" height="96" aria-hidden="true"></canvas><input type="range" id="dayRange" min="540" max="1200" step="15" value="540" aria-label="Uhrzeit" disabled><div class="tb-scale" id="dayScale" aria-hidden="true"></div></div>
+        <output class="tb-time" id="dayTime" for="dayRange">09:00</output>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+</section>
+
+<section class="mkr-schluss" aria-labelledby="mkr-schluss-t">
+  <h2 id="mkr-schluss-t">So eine Karte für deinen Anlass?</h2>
+  <p>Schick mir Lageplan und Standliste. Daraus baue ich eine Karte wie diese.</p>
+  <div class="mkr-acts"><a class="mkr-go" href="mailto:contact@marius-koenig.ch?subject=Anfrage%20%C3%BCber%20marius-koenig.ch%3A%20so%20etwas%20wie%20%C2%ABLageplan%20in%203D%C2%BB&amp;body=Hallo%20Marius%0D%0A%0D%0AIch%20habe%20auf%20deiner%20Angebotsinsel%20die%20Demo%20%C2%ABLageplan%20in%203D%C2%BB%20gesehen%20und%20m%C3%B6chte%20etwas%20%C3%84hnliches%20f%C3%BCr%20meinen%20Betrieb.%0D%0A%0D%0AMein%20Betrieb%3A%0D%0A%0D%0AWas%20ich%20brauche%3A%0D%0A%0D%0ABis%20wann%3A%0D%0A%0D%0ABudget%2C%20falls%20schon%20klar%3A%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A" data-mk-anfrage>Projekt anfragen</a><span>oder per E-Mail: <a href="mailto:contact@marius-koenig.ch">contact@marius-koenig.ch</a></span></div>
+</section>
+</main>
+
+<footer class="mkr-fuss">
+  <p>Demo von Marius König · Inhalte erfunden · mit KI-Assistenten gebaut, Konzept und Prüfung von mir</p>
+  <!-- Vorschlag, erst einblenden, wenn Impressum und Datenschutz auf marius-koenig.ch online sind (Marius entscheidet):
+  <nav class="mkr-recht" aria-label="Rechtliches"><a href="https://marius-koenig.ch/#impressum">Impressum</a><a href="https://marius-koenig.ch/#datenschutz">Datenschutz</a></nav>
+  -->
+</footer>
+
+<div class="bericht" id="bericht" role="dialog" aria-modal="true" aria-label="Tagesbericht, simuliert" hidden>
+  <div class="br-leiste"><b>Tagesbericht, simuliert</b><span class="br-hinweis" id="brHinweis"></span><button type="button" class="btn btn-accent" id="brDruck">Drucken oder als PDF sichern</button><button type="button" class="btn btn-ghost" id="brZu">Schliessen</button></div>
+  <div class="br-seiten" id="brSeiten"></div>
+</div>
+
+<script nomodule>document.getElementById('stage').className+=' no-webgl';document.documentElement.className+=' kein-3d';</script>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

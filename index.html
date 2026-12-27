@@ -771,6 +771,7 @@ h3{font-size:clamp(1.45rem,2.8vw,2rem);font-weight:700}
         <button type="button" class="xw-pin" data-xw="h-beiz" hidden><b><span lang="de">Tagesmenü</span><span lang="en">Daily menu</span></b><span lang="de">Beiz</span><span lang="en">Inn</span></button>
         <button type="button" class="xw-pin" data-xw="h-werkstatt" hidden><b><span lang="de">Konfigurator</span><span lang="en">Configurator</span></b><span lang="de">Werkstatt</span><span lang="en">Workshop</span></button>
         <button type="button" class="xw-pin" data-xw="h-buero" hidden><b><span lang="de">Offerten-Assistent</span><span lang="en">Quote assistant</span></b><span lang="de">Büro</span><span lang="en">Office</span></button>
+        <button type="button" class="xw-pin" data-xw="h-messe" hidden><b><span lang="de">Lageplan in 3D</span><span lang="en">Venue map in 3D</span></b><span lang="de">Messehalle</span><span lang="en">Exhibition hall</span></button>
         <button type="button" class="xw-pin" data-xw="h-anfrage" hidden><b><span lang="de">Projekt anfragen</span><span lang="en">Request a project</span></b><span lang="de">Hafenbüro</span><span lang="en">Harbour office</span></button>
         <button type="button" class="xw-pin" data-xw="h-boot" hidden><b><span lang="de">Zurück in die Stadt</span><span lang="en">Back to the city</span></b><span lang="de">Fähre</span><span lang="en">Ferry</span></button>
         <button type="button" class="xw-who" data-xw-who="marius" aria-label="Das bin ich: Steckbrief öffnen" data-label-de="Das bin ich: Steckbrief öffnen" data-label-en="That’s me: open my profile"></button>
@@ -818,6 +819,7 @@ h3{font-size:clamp(1.45rem,2.8vw,2rem);font-weight:700}
         <div hidden data-xw-pitch="h-beiz" data-go-de="Demo öffnen" data-go-en="Open the demo"><p lang="de">Tippe als Wirt das Tagesmenü ein und sieh, wie Website, Aushang und Bildschirm im Lokal mitgehen.</p><p lang="en">Type in today’s menu as the innkeeper and watch the website, the printed notice and the screen in the restaurant follow.</p></div>
         <div hidden data-xw-pitch="h-werkstatt" data-go-de="Demo öffnen" data-go-en="Open the demo"><p lang="de">Stell eine Pergola in 3D zusammen und sieh den Richtpreis live mitlaufen.</p><p lang="en">Put together a pergola in 3D and watch the guide price update live.</p></div>
         <div hidden data-xw-pitch="h-buero" data-go-de="Demo öffnen" data-go-en="Open the demo"><p lang="de">Eine Demo zum Ausprobieren: Verfolge in sechs Stationen, wie eine Automation aus einer E-Mail-Anfrage eine Offerte macht, die am Schluss ein Mensch freigibt.</p><p lang="en">A demo to try out: follow in six steps how an automation turns an email enquiry into a quote that a person approves at the end.</p></div>
+        <div hidden data-xw-pitch="h-messe" data-go-de="Demo öffnen" data-go-en="Open the demo"><p lang="de">Such in einer erfundenen Messehalle einen Stand, lies seine Angaben und lauf den Weg dorthin. So wird aus deinem Lageplan eine 3D-Karte.</p><p lang="en">Search for a stand in a made-up exhibition hall, read its details and walk the route to it. That is how your floor plan becomes a 3D map.</p></div>
         <div hidden data-xw-pitch="h-anfrage" data-go-de="Projekt anfragen" data-go-en="Request a project"><p lang="de">Passt etwas davon zu deinem Betrieb? Schreib mir, was du brauchst. Stichworte reichen.</p><p lang="en">Would something like this suit your business? Tell me what you need. Keywords are enough.</p></div>
         <div hidden data-xw-pitch="h-boot" data-go-de="Ablegen" data-go-en="Cast off"><p lang="de">Die Fähre bringt dich zurück in die Stadt mit meinen eigenen Projekten.</p><p lang="en">The ferry takes you back to the city with my own projects.</p></div>
         <ul class="xw-rel" data-xw-f="rel"></ul>
@@ -1136,8 +1138,8 @@ h3{font-size:clamp(1.45rem,2.8vw,2rem);font-weight:700}
       <li class="ag-item ag-wide">
       <svg class="ic ag-ic" aria-hidden="true"><use href="#i-boot"/></svg>
       <h3><span lang="de">Beispiele auf der Angebotsinsel</span><span lang="en">Examples on the showcase island</span></h3>
-      <p lang="de">Fünf Demos für Betriebe, jede zum Ausprobieren: von der neuen Website bis zum 3D-Konfigurator.</p>
-      <p lang="en">Five demos for businesses, each one to try out: from a new website to a 3D configurator.</p>
+      <p lang="de">Sechs Demos für Betriebe, jede zum Ausprobieren: von der neuen Website bis zum 3D-Konfigurator.</p>
+      <p lang="en">Six demos for businesses, each one to try out: from a new website to a 3D configurator.</p>
       <p class="ag-proof"><a href="#hafen"><span lang="de">Zur Insel fahren</span><span lang="en">Sail to the island</span></a></p>
     </li>
 </ul>
@@ -4811,7 +4813,7 @@ WHERE NOT EXISTS (
   </div>
   <p class="vr-datei" hidden><span lang="de">Hinweis: Diese Seite ist per Doppelklick von der Festplatte geöffnet. Dort sperrt der Browser die Skripte der meisten Demos. Über marius-koenig.ch oder einen lokalen Server laufen alle.</span><span lang="en">Note: this page was opened from disk by double-click. Browsers block the scripts of most demos there. They all run on marius-koenig.ch or via a local server.</span></p>
   <div class="vr-rahmen" data-vr-f="rahmen" data-laedt="Die Demo lädt …" data-laedt-en="Loading the demo …"></div>
-  <div class="vr-titel"><span data-vr-titel="vorher-nachher"><span lang="de">Neue Website, vorher und nachher</span><span lang="en">New website, before and after</span></span><span data-vr-titel="terminbuchung"><span lang="de">Termine online buchen</span><span lang="en">Online appointment booking</span></span><span data-vr-titel="tagesmenue"><span lang="de">Tagesmenü in einer Minute</span><span lang="en">Today’s menu in a minute</span></span><span data-vr-titel="konfigurator"><span lang="de">3D-Konfigurator mit Richtpreis</span><span lang="en">3D configurator with a guide price</span></span><span data-vr-titel="anfrage-offerte"><span lang="de">Von der Anfrage zur Offerte</span><span lang="en">From enquiry to quote</span></span></div>
+  <div class="vr-titel"><span data-vr-titel="vorher-nachher"><span lang="de">Neue Website, vorher und nachher</span><span lang="en">New website, before and after</span></span><span data-vr-titel="terminbuchung"><span lang="de">Termine online buchen</span><span lang="en">Online appointment booking</span></span><span data-vr-titel="tagesmenue"><span lang="de">Tagesmenü in einer Minute</span><span lang="en">Today’s menu in a minute</span></span><span data-vr-titel="konfigurator"><span lang="de">3D-Konfigurator mit Richtpreis</span><span lang="en">3D configurator with a guide price</span></span><span data-vr-titel="anfrage-offerte"><span lang="de">Von der Anfrage zur Offerte</span><span lang="en">From enquiry to quote</span></span><span data-vr-titel="lageplan-3d"><span lang="de">Dein Lageplan als 3D-Karte</span><span lang="en">Your floor plan as a 3D map</span></span></div>
 </div>
 </main>
 
@@ -9384,11 +9386,11 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
     }
     sec.classList.toggle('is-wide', wide); root.classList.toggle('is-full', over);
     host.classList.toggle('is-below', below);
-    host.classList.toggle('is-low', !wide && h < 580); /* niedriges Bild: Die Karten über der Stadt fassen sich kürzer */ frame.style.setProperty('--xw-h', h + 'px'); H = h; dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2.6e6 / (W * H))));
+    host.classList.toggle('is-low', !wide && h < 580); /* niedriges Bild: Die Karten über der Stadt fassen sich kürzer */ frame.style.setProperty('--xw-h', h + 'px'); H = h; dpr = TEMPO.dichte(Math.max(1, Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2.6e6 / (W * H))))); /* tempo16: mal die Sparstufe */
     const cw = Math.round(W * dpr), ch = Math.round(H * dpr); if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
     home0.sc = f[0]; home0.ox = f[1]; home0.oy = f[2]; rest();
     if (atHome || !sized) Object.assign(cam, home); else clampCam();
-    sized = true; measure(); tools(); LIFE.fit(); draw(now());
+    sized = true; measure(); tools(); LIFE.fit(); TEMPO.neu(); draw(now());
     host.classList.toggle('is-free', free()); /* scrollt die Seite nicht, zoomt das Mausrad ohne Zusatztaste */
   }
   const free = () => wide && root.scrollHeight <= innerHeight + 2;
@@ -9441,6 +9443,284 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
   const lookAt = (u, v, z, k) => { const keep = { sc: cam.sc, ox: cam.ox, oy: cam.oy }, sc = clamp(home.sc * (k || 1.4), home.sc, home.sc * ZMAX); Object.assign(cam, { sc, ox: W / 2 - (u * B[0] + v * B[2]) * sc, oy: aimY() - (u * B[1] + v * B[3] - (z || 0) * B[4]) * sc }); clampCam(); const to = { sc: cam.sc, ox: cam.ox, oy: cam.oy }; Object.assign(cam, keep); return to; };
   const camHome = () => { if (!wide && cam.sc > home.sc * 1.01) camTo({ sc: home.sc, ox: home.ox, oy: home.oy }, 380); };
 
+  /* ----- Tempo (tempo16, 27.12.2026): dieselbe Welt mit weniger Rechenzeit je Bild. Nichts hier ändert, was gezeichnet wird, nur wie oft es neu entsteht.
+     1. Hausbilder: Jedes Modell (Körper und Aufdrucke) wird je Blick und Massstab einmal in eine eigene Zeichenfläche gezeichnet, am Tag und für den
+        Lichtdurchgang der Nacht, und danach nur noch gesetzt, in derselben Reihenfolge wie bisher. Gesetzt wird auf ganzen Bildpunkten (alles andere
+        wäre zehnmal teurer) und mit derselben Lage im Bildpunkt wie beim direkten Zeichnen: In Ruhe ist das Bild darum bis auf Rundung an Kanten dasselbe.
+        Solange der Blick dreht, neigt oder zoomt, der Auftakt läuft oder ein Haus sich hebt, wird wie bisher direkt gezeichnet.
+     2. Boden: Steht die Kamera, liegen Himmel oder Meer, Gassen, Fluss, Grundstücke und Schatten als zwei fertige Schichten bereit. Dazwischen bleibt
+        bewegt, was sich bewegt (Wellen im Fluss, Wellen und Schaum um die Insel).
+     3. Licht: Steht die Kamera, wird die Summe des stehenden Lichts (Lichtbild und beide weichen Scheine) einmal gerechnet. Je Bild werden nur die
+        Kacheln voll verbunden, in denen sich Licht bewegt, überall sonst kommt die fertige Summe dazu.
+     4. Sparbetrieb: Die Schleife misst den Abstand ihrer Bilder. Reicht es über drei Sekunden nicht für 18 Bilder je Sekunde, sinkt die Auflösung der
+        Zeichenfläche (drei Viertel, dann die Hälfte), zuletzt fallen die weichen Scheine weg. Zurück geht es erst nach langer ruhiger Zeit, und nach
+        einem Fehlversuch doppelt so spät: So wechselt die Schärfe nie im Sekundentakt.
+     5. Hinter dem Vorführraum wird nicht gezeichnet, hinter dem Blatt nur noch jedes sechste Bild (auf schmalen Fenstern gar nicht).
+     Schalter für die Prüfung: TEMPO.E (einzelne Hebel), SP.fest (Stufe von Hand). Im Normalbetrieb sind alle Hebel an. ----- */
+  const TEMPO = (() => {
+    const E = { haus: true, boden: true, licht: true, spar: true, ruhe: true };
+    const T = { tb: 0, sg: false, st: false, hgd: false, E };
+    let nr = 0, G = '', gAlt = '', fest = false, lage = '', lageAlt = '', ruhig = false, ruhN = 0, eilig = 0, gen = 0, oRef = null, px = 0, bauRest = 0;
+    const neuCv = () => doc.createElement('canvas');
+
+    /* ----- 1. Hausbilder ----- */
+    const sk = new Map(); /* Massstab der Zeichenfläche (Hauptbild: dpr, Lichtbild: lw / W und lh / H), je Bild einmal gelesen */
+    const mass = g => { let s = sk.get(g); if (!s) sk.set(g, s = { nr: -1, kx: 1, ky: 1, ok: false }); if (s.nr !== nr) { const m = g.getTransform(); s.nr = nr; s.kx = m.a; s.ky = m.d; s.ok = !m.b && !m.c && !m.e && !m.f && m.a > 0 && m.d > 0; } return s; };
+    /* Ausdehnung eines Modells um seinen Fusspunkt, beim Massstab 1 (alle Körper, damit nichts abgeschnitten wird) */
+    const huelle = m => { if (m._th !== shN) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+        for (const s of m.s) for (let i = 0; i < 2; i++) { const z = i ? s.z1 : s.z0; for (const p of (i ? s.t : s.b)) { const X = p[0] * B[0] + p[1] * B[2], Y = p[0] * B[1] + p[1] * B[3] - z * B[4]; if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y; } }
+        m._th = shN; m._te = [x0, y0, x1, y1]; } return m._te; };
+    function bau(s, em, g, m, X0, Y0, sc, k, ix, iy, fx, fy) {
+      const e = huelle(m), pad = Math.max(6, sc * .5), L = Math.floor((e[0] * sc - pad) * k.kx) - 1, O = Math.floor((e[1] * sc - pad) * k.ky) - 1, w = Math.ceil((e[2] * sc + pad) * k.kx) + 2 - L, h = Math.ceil((e[3] * sc + pad) * k.ky) + 2 - O;
+      let q = s.sp[em]; const alt = q ? q.w * q.h : 0, max = cv.width * cv.height;
+      /* Speicher: ein Bild höchstens anderthalb Zeichenflächen gross, alle zusammen höchstens viereinhalb. Was nicht passt, wird direkt gezeichnet. */
+      if (!(w > 0 && h > 0) || w * h > max * 1.5 || px - alt + w * h > max * 4.5) { if (q) { px -= alt; q.cv.width = q.cv.height = 0; s.sp[em] = null; } return null; }
+      const sv = q ? q.cv : neuCv(); if (sv.width !== w || sv.height !== h) { sv.width = w; sv.height = h; }
+      const x = q ? q.x : sv.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, w, h);
+      x.setTransform(k.kx, 0, 0, k.ky, -(ix + L), -(iy + O)); x.lineJoin = g.lineJoin; x.lineCap = g.lineCap; x.globalAlpha = 1; x.lineDashOffset = 0; x.setLineDash([]);
+      const bb = LABM.draw(x, m, X0, Y0, sc, B, EV, em ? { al: 1, lit: true, sh: 0, em: 1 } : { al: 1, lit: true, sh: 0 });
+      px += w * h - alt;
+      /* lw, fs, ss: was LABM.draw an Strichbreite und Farben hinterlässt. Wer danach zeichnet, findet dasselbe vor wie nach dem direkten Zeichnen. */
+      return (s.sp[em] = { cv: sv, x, G, m, kx: k.kx, ky: k.ky, cap: g.lineCap + g.lineJoin, fx, fy, L, O, w, h, r: [bb[0] - X0, bb[1] - Y0, bb[2] - X0, bb[3] - Y0], lw: x.lineWidth, fs: x.fillStyle, ss: x.strokeStyle });
+    }
+    /* Setzt das Bild eines Hauses und gibt seine Hülle zurück wie LABM.draw. null: Der Aufrufer zeichnet direkt. */
+    const LEER = [1e9, 1e9, -1e9, -1e9];
+    function haus(g, o, X0, Y0, sc, em) {
+      if (T.st) { const q = o._t && o._tb !== nr ? o._t.sp[1] : null; /* stehendes Licht: nur Häuser, die in diesem Bild schon als Bild im Lichtdurchgang standen */
+        if (!q || q.nr !== nr) return LEER; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(q.cv, q.px, q.py); g.setTransform(q.kx, 0, 0, q.ky, 0, 0); return LEER; }
+      if (em) o._tb = nr; /* gilt, bis das Bild gesetzt ist: Dieses Haus zeichnet der Aufrufer im Lichtdurchgang direkt */
+      if (g.lineDashOffset) return null; /* Kommandozentrale: Ihr gestrichelter Ring läuft um, sie bleibt direkt gezeichnet */
+      if (!fest || !E.haus) return null;
+      const m = o.m; if (!m || !m.s.length) return null;
+      const k = mass(g); if (!k.ok) return null;
+      let s = o._t; if (!s) s = o._t = { nr: 0, rx: 1e9, ry: 1e9, art: 2, sp: [null, null] };
+      /* art: 0 das Haus steht. 1 es wandert langsam (die Fähre schaukelt am Steg, unter einem Viertel Bildpunkt je Bild), 2 es bewegt sich (hebt sich unter
+         dem Zeiger, die Fähre fährt) oder war im vorigen Bild nicht zu sehen. Bei 1 und 2 wird direkt gezeichnet: Ein Bild sässe auf ganzen Bildpunkten
+         und läge bis zu einem halben daneben. Nur 2 hält das Merken des stehenden Lichts auf (eilig), die schaukelnde Fähre gilt dort als bewegtes Licht. */
+      if (s.nr !== nr) { const rx = X0 - cam.ox, ry = Y0 - cam.oy, d = s.nr === nr - 1 ? Math.max(Math.abs(rx - s.rx) * k.kx, Math.abs(ry - s.ry) * k.ky) : 9; s.art = d < 1e-6 ? 0 : d < .25 ? 1 : 2; s.rx = rx; s.ry = ry; s.nr = nr; }
+      if (s.art) { if (s.art === 2) eilig++; return null; }
+      const dx = X0 * k.kx, dy = Y0 * k.ky, ix = Math.floor(dx), iy = Math.floor(dy), fx = dx - ix, fy = dy - iy;
+      let q = s.sp[em];
+      if (q && q.G === G && q.m === m && q.kx === k.kx && q.ky === k.ky && q.cap === g.lineCap + g.lineJoin) {
+        /* Lage im Bildpunkt anders als beim Bau (die Kamera wurde um einen Bruchteil verschoben): Solange sie fährt, sitzt das Bild auf dem nächsten ganzen
+           Bildpunkt (höchstens ein halber daneben). Sobald sie ein Bild lang steht, entstehen alle neu, in einem Zug: So rücken die Häuser nicht einzeln nach. */
+        let ex = Math.abs(fx - q.fx), ey = Math.abs(fy - q.fy); if (ex > .5) ex = 1 - ex; if (ey > .5) ey = 1 - ey;
+        if ((ex > 1e-3 || ey > 1e-3) && ruhig && bauRest > 0) { bauRest--; q = bau(s, em, g, m, X0, Y0, sc, k, ix, iy, fx, fy); }
+      } else q = bau(s, em, g, m, X0, Y0, sc, k, ix, iy, fx, fy);
+      if (!q) return null;
+      q.px = Math.round(dx - q.fx) + q.L; q.py = Math.round(dy - q.fy) + q.O; q.nr = nr; if (em) o._tb = 0; /* dieses Haus zählt zum stehenden Licht */
+      g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(q.cv, q.px, q.py); g.setTransform(k.kx, 0, 0, k.ky, 0, 0);
+      g.lineWidth = q.lw; g.fillStyle = q.fs; g.strokeStyle = q.ss;
+      return [X0 + q.r[0], Y0 + q.r[1], X0 + q.r[2], Y0 + q.r[3]];
+    }
+
+    /* ----- 2. Boden -----
+       Drei fertige Schichten, dazwischen bleibt bewegt, was sich bewegt:
+       A (Himmel oder Meeresverlauf, in der Stadt dazu Gassen und Flussbänder), dann die Wellen (Stadt) oder Wellen und Inselsockel (Insel),
+       M (Strasse, Grundstücke, Rand um den gemeinten Ort), dann was FIG.step aufs Wasser zeichnet (Ringe ums Boot, Schatten der Möwen),
+       S (Schlagschatten aller Körper). */
+    const A = neuCv(), a = A.getContext('2d'), Mi = neuCv(), mi = Mi.getContext('2d'), Sc = neuCv(), sc2 = Sc.getContext('2d'), Zw = neuCv(), zw = Zw.getContext('2d');
+    let bGut = false, bLage = '', hatA = false, hatM = false, wl = null, zM = null, zS = null, sR = null;
+    /* Was der Boden an Strichbreite, Farben und Schrift hinterlässt: Einzelne fx verlassen sich darauf, also steht es nach einer fertigen Schicht wieder so da. */
+    const ZU = ['lineWidth', 'strokeStyle', 'fillStyle', 'lineCap', 'lineJoin', 'miterLimit', 'font', 'textAlign', 'textBaseline', 'globalAlpha', 'lineDashOffset'];
+    const merk = () => ZU.map(k => c[k]), gib = z => { if (z) for (let i = 0; i < ZU.length; i++) c[ZU[i]] = z[i]; };
+    const kopie = (z, zx) => { if (z.width !== cv.width || z.height !== cv.height) { z.width = cv.width; z.height = cv.height; } zx.globalCompositeOperation = 'copy'; zx.drawImage(cv, 0, 0); };
+    const setze = bild => { c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(bild, 0, 0); c.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    const leer = () => { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.restore(); };
+    /* Anfang jedes Bildes. Gibt zurück: 0 alles direkt, 1 der Boden wird in diesem Bild aufgenommen, 2 die unterste Schicht liegt schon. */
+    function bild(t, nf, sc, still) {
+      nr++; T.tb = 0; T.hgd = false; bauRest = 400; eilig = 0;
+      G = shN + '/' + sc + '/' + cv.width + '/' + cv.height + '/' + dpr + '/' + gen;
+      /* fest: Blick und Massstab stehen seit dem vorigen Bild. Bei reduzierter Bewegung läuft keine Schleife und gezeichnet wird nur auf Anstoss: Dort bleibt
+         alles beim direkten Zeichnen, das Standbild ist Bildpunkt für Bildpunkt das bisherige. */
+      fest = introT !== -1 && !introOn && !still && G === gAlt; gAlt = G;
+      lage = G + '/' + cam.ox + '/' + cam.oy + '/' + nf + '/' + (hover || sel || '') + '/' + (HF.insel ? 1 : 0) + (still ? 1 : 0) + (wide ? 1 : 0);
+      /* ruhN: seit so vielen Bildern steht die Lage. Hausbilder entstehen ab dem ersten, die Bodenschichten ab dem zweiten, das stehende Licht ab dem dritten:
+         So wird nichts aufgenommen, was gleich wieder verfällt (Zeiger wandert über die Häuser, Kamera ruckt nach). */
+      if (oRef && objs !== oRef) { for (const o of oRef) if (o._t) for (const q of o._t.sp) if (q) q.cv.width = q.cv.height = 0; px = 0; } /* neue Welt (Szene oder Anordnung gewechselt): die alten Hausbilder geben ihren Speicher frei */
+      ruhN = fest && lage === lageAlt && objs === oRef ? ruhN + 1 : 0; ruhig = ruhN > 0; lageAlt = lage; oRef = objs; T.sg = false;
+      if (ruhN < 2 || !E.boden) { if (!(bGut && bLage === lage && ruhig && E.boden)) return 0; }
+      if (bGut && bLage === lage) { setze(A); T.sg = schattenLage(); return (T.tb = 2); }
+      bGut = false; hatA = false; hatM = false; wl = null; return (T.tb = 1);
+    }
+    /* Hintergrund für Bilder ohne fertigen Boden (die Kamera fährt, dreht, zoomt): Der Himmel der Nacht, der helle Schein am Tag und der Verlauf des Meers
+       hängen nicht an der Kamera. Bleibt ihre Lage zwei Bilder gleich, werden sie aufgenommen und danach gesetzt statt je Bild neu gefüllt. */
+    const Hg = neuCv(), hg = Hg.getContext('2d'); let hKey = '', hAlt = '', hNeu = '';
+    function grund(nf) {
+      T.hgd = false; hNeu = (HF.insel ? 'i' : 's') + nf + '/' + cv.width + '/' + cv.height + '/' + dpr + '/' + gen + (wide ? 1 : 0);
+      if (!E.boden || introT === -1 || introOn || reduced.matches) { hAlt = ''; return false; }
+      if (hKey === hNeu) { setze(Hg); hAlt = hNeu; return (T.hgd = true); }
+      return false;
+    }
+    function grundAuf() { if (E.boden && hKey !== hNeu && hAlt === hNeu && hNeu) { kopie(Hg, hg); hKey = hNeu; } hAlt = hNeu; }
+    /* Aufnahme, erster Schnitt: Was bis hier gezeichnet ist, wird die unterste Schicht. Danach ist die Zeichenfläche leer, damit die nächste Schicht für sich
+       entsteht. fn: der bewegte Teil dazwischen (Stadt: die Wellen im Fluss; Insel: HF.meer ohne seinen Verlauf). */
+    function schnittA(fn) {
+      if (T.tb !== 1 || hatA) return false;
+      kopie(A, a); leer(); hatA = true; wl = fn || null; return true;
+    }
+    /* vor FIG.step: mittlere Schicht setzen (2) oder aufnehmen (1) */
+    function schnittM() {
+      if (T.tb === 2) { setze(Mi); gib(zM); return; }
+      if (T.tb !== 1) return;
+      if (!hatA) { T.tb = 0; return; } /* weder Fluss noch Meer: Das Bild ist direkt gezeichnet und stimmt */
+      zM = merk(); kopie(Mi, mi); leer(); hatM = true;
+    }
+    /* nach FIG.step: Was es aufs Wasser gezeichnet hat, gilt nur für dieses Bild */
+    function schnittF() { if (T.tb === 1 && hatM) { kopie(Zw, zw); leer(); } }
+    /* Die Schatten hängen daran, wo die Körper stehen. Die Fähre schaukelt am Steg, ihr Schatten wandert mit. Gibt zurück: 1 alle stehen wie bei der Aufnahme
+       (die Schicht gilt ganz), 2 einzelne sind gewandert (die Schicht gilt ausserhalb des Rechtecks sR um ihre Schatten von damals und jetzt; darin werden
+       die Schatten aller Körper, die hineinreichen, wie bisher in einem Zug gezeichnet: nur so dunkeln sich überlappende Schatten nicht doppelt ab),
+       0 zu viel hat sich bewegt (alles direkt). */
+    const kasten = (o, u, v) => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const hl of o.sha) for (const pt of hl) { const p = P(u + pt[0], v + pt[1]); if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0]; if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1]; } return [x0, y0, x1, y1]; };
+    let sTeil = [];
+    function schattenLage() {
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, n = 0;
+      for (const o of objs) { if (!o.sha.length || (o._su === o.u && o._sv === o.v)) continue; if (o._sb == null || o._su == null) return 0; n++;
+        const k = o._sj = kasten(o, o.u, o.v), a = o._sb; x0 = Math.min(x0, k[0], a[0]); y0 = Math.min(y0, k[1], a[1]); x1 = Math.max(x1, k[2], a[2]); y1 = Math.max(y1, k[3], a[3]); }
+      if (!n) return 1;
+      sR = [Math.max(0, Math.floor(x0 * dpr) - 2), Math.max(0, Math.floor(y0 * dpr) - 2), Math.min(cv.width, Math.ceil(x1 * dpr) + 2), Math.min(cv.height, Math.ceil(y1 * dpr) + 2)];
+      if (sR[2] <= sR[0] || sR[3] <= sR[1]) return 1; /* ihre Schatten liegen ausserhalb des Bildes */
+      if ((sR[2] - sR[0]) * (sR[3] - sR[1]) > cv.width * cv.height * .3) return 0;
+      const a0 = sR[0] / dpr - 2, b0 = sR[1] / dpr - 2, a1 = sR[2] / dpr + 2, b1 = sR[3] / dpr + 2; sTeil = [];
+      for (const o of objs) { if (!o.sha.length) continue; const w = o._su === o.u && o._sv === o.v, k = w ? o._sb : o._sj; if (!k) return 0; if (!w || (k[0] < a1 && k[2] > a0 && k[1] < b1 && k[3] > b0)) sTeil.push(o); }
+      return 2;
+    }
+    /* bei 2: die Schicht in vier geraden Stücken um das Rechteck (unter einer Klemme mit Loch wäre das Setzen dreimal so teuer), darin die Schatten in einem Zug.
+       Farbe und Deckkraft wie in draw() (ausserhalb des Auftakts .17). */
+    function schattenTeil() {
+      const x0 = sR[0], y0 = sR[1], x1 = sR[2], y1 = sR[3], bw = cv.width, bh = cv.height;
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      if (y0 > 0) c.drawImage(Sc, 0, 0, bw, y0, 0, 0, bw, y0);
+      if (y1 < bh) c.drawImage(Sc, 0, y1, bw, bh - y1, 0, y1, bw, bh - y1);
+      if (x0 > 0) c.drawImage(Sc, 0, y0, x0, y1 - y0, 0, y0, x0, y1 - y0);
+      if (x1 < bw) c.drawImage(Sc, x1, y0, bw - x1, y1 - y0, x1, y0, bw - x1, y1 - y0);
+      c.save(); c.beginPath(); c.rect(x0, y0, x1 - x0, y1 - y0); c.clip(); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.beginPath(); for (const o of sTeil) for (const hl of o.sha) { for (let i = 0; i < hl.length; i++) { const p = P(o.u + hl[i][0], o.v + hl[i][1]); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); } c.closePath(); }
+      c.fillStyle = 'rgba(74,52,24,' + (.17).toFixed(3) + ')'; c.fill(); c.restore(); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    /* nach den Schatten: oberste Schicht setzen (2) oder aufnehmen und das Bild in der richtigen Reihenfolge neu zusammensetzen (1) */
+    function schnittB(t, sc, still, nf) {
+      if (T.tb === 2) { if (T.sg === 1) setze(Sc); gib(zS); return; }
+      if (T.tb !== 1) return;
+      if (!hatM) { T.tb = 0; return; }
+      zS = merk(); kopie(Sc, sc2); for (const o of objs) if (o.sha.length) { o._su = o.u; o._sv = o.v; o._sb = kasten(o, o.u, o.v); }
+      c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'copy'; c.drawImage(A, 0, 0); c.restore();
+      T.tb = 2; if (HF.insel) HF.meer(t, sc, still, nf); else if (wl) wl();
+      setze(Mi); setze(Zw); setze(Sc); gib(zS); Zw.width = Zw.height = 0; wl = null; bGut = true; bLage = lage;
+    }
+
+    /* ----- 3. Licht ----- */
+    /* Der Lichtverbund addiert heute drei Mal die ganze Zeichenfläche: das Lichtbild, dazu zwei verkleinerte Fassungen davon, vierfach und sechzehnfach
+       vergrössert. Steht die Kamera, ändert sich das Lichtbild nur dort, wo sich Licht bewegt (fx, Figuren, Glühwürmchen, die Kommandozentrale).
+       Darum: Das stehende Licht (Lichtkreise, Hausbilder, Verbindungen) wird einmal für sich gezeichnet und seine Summe aus allen drei Schichten gemerkt (Ls).
+       Je Bild entsteht das Lichtbild wie bisher. Verbunden wird es aber nur in den Kacheln, in denen sich etwas regt, samt einem Ring von einer Kachel
+       (so weit reicht der weichste Schein). Überall sonst kommt die gemerkte Summe dazu: Dort ist sie Bildpunkt für Bildpunkt dasselbe.
+       Eine Kachel ist ein Bildpunkt der kleinsten Fassung (S2), also rund 16 mal 16 Bildpunkte der Zeichenfläche.
+       Wo die gemerkte Summe leer ist (Himmel, Meer, dunkle Ecken), kommt gar nichts dazu: Welche Kacheln Licht tragen, steht nach jedem Merken fest (hell).
+       Wo sich Licht regt: Figuren, Gäste, Glühwürmchen und direkt gezeichnete Häuser melden ihre Stelle (regt). Was fx zeichnet, läuft zugleich in eine
+       kleine Spurfläche (zwei mal zwei Bildpunkte je Kachel): Wo sie nicht leer ist, regt sich Licht. */
+    const LICHT = (() => {
+      const Ls = neuCv(), ls = Ls.getContext('2d'), Tr = neuCv(), tr = Tr.getContext('2d', { willReadFrequently: true });
+      let gut = false, lLage = '', lSig = 0, vLage = '', vSig = -1, kach = new Uint8Array(1), voll = new Uint8Array(1), hell = new Uint8Array(1), cols = 1, rows = 1, kNr = -1, zw = null, zwG = null, spur = false, idc = 0, teil = 0, dunkel = 0, n = { voll: 0, schnell: 0, bau: 0 };
+      const HK = [0, 1, 2, 3].map(i => { const k = neuCv(); return [k, k.getContext('2d', i === 3 ? { willReadFrequently: true } : undefined)]; });
+      /* beide Zeichenflächen als eine: Jeder Befehl geht an beide, gelesen wird von der ersten */
+      const doppel = (p, q) => { const o = {}, pr = CanvasRenderingContext2D.prototype;
+        for (const k in pr) { const d = Object.getOwnPropertyDescriptor(pr, k); if (!d) continue;
+          if (typeof d.value === 'function') o[k] = function () { q[k].apply(q, arguments); return p[k].apply(p, arguments); };
+          else if (d.get) Object.defineProperty(o, k, { get() { return p[k]; }, set: d.set ? v => { p[k] = v; q[k] = v; } : undefined, enumerable: true }); }
+        return o; };
+      /* einmal je Bild, beim ersten Licht, das sich meldet */
+      const anfang = () => { if (kNr === nr) return; kNr = nr; cols = Math.max(1, cv.width >> 4); rows = Math.max(1, cv.height >> 4);
+        if (kach.length !== cols * rows) { kach = new Uint8Array(cols * rows); voll = new Uint8Array(cols * rows); } else kach.fill(0);
+        spur = false; };
+      function regt(x0, y0, x1, y1) { if (!ruhig || T.st) return; anfang();
+        const a = Math.max(0, Math.floor(x0 / W * cols)), b = Math.min(cols - 1, Math.floor(x1 / W * cols)), d = Math.max(0, Math.floor(y0 / H * rows)), e = Math.min(rows - 1, Math.floor(y1 / H * rows));
+        for (let y = d; y <= e; y++) for (let x = a; x <= b; x++) kach[y * cols + x] = 1; }
+      /* Zeichenfläche für fx im Lichtdurchgang: in Ruhe das Paar aus Lichtbild und Spurfläche, sonst das Lichtbild allein */
+      function zwei(g) { if (!ruhig || !E.licht || T.st) return g; anfang();
+        if (!spur) { spur = true; const tw = cols * 2, th = rows * 2; if (Tr.width !== tw || Tr.height !== th) { Tr.width = tw; Tr.height = th; } tr.setTransform(1, 0, 0, 1, 0, 0); tr.clearRect(0, 0, tw, th); tr.setTransform(tw / W, 0, 0, th / H, 0, 0); tr.lineJoin = g.lineJoin; tr.lineCap = g.lineCap; }
+        if (zwG !== g) { zwG = g; zw = doppel(g, tr); }
+        tr.lineWidth = g.lineWidth; tr.globalAlpha = g.globalAlpha; return zw; }
+      const unten = (Lc, S1, s1, S2, s2) => { s1.clearRect(0, 0, S1.width, S1.height); s1.drawImage(Lc, 0, 0, S1.width, S1.height); s2.clearRect(0, 0, S2.width, S2.height); s2.drawImage(S1, 0, 0, S2.width, S2.height); };
+      const drei = (g, Lc, S1, S2, e) => { g.globalCompositeOperation = 'lighter'; g.globalAlpha = e; g.drawImage(Lc, 0, 0, W, H); g.globalAlpha = e * .6; g.drawImage(S1, 0, 0, W, H); g.globalAlpha = e * .8; g.drawImage(S2, 0, 0, W, H); };
+      /* Rechtecke der Kacheln mit Wert w, Zeile für Zeile zu Läufen gefasst, auf ganzen Bildpunkten der Zeichenfläche */
+      const pfad = w => { c.beginPath(); const kx = cv.width / cols, ky = cv.height / rows;
+        for (let y = 0; y < rows; y++) { const y0 = Math.round(y * ky), y1 = Math.round((y + 1) * ky); let x = 0;
+          while (x < cols) { if (voll[y * cols + x] !== w) { x++; continue; } let e = x; while (e + 1 < cols && voll[y * cols + e + 1] === w) e++; const x0 = Math.round(x * kx); c.rect(x0, y0, Math.round((e + 1) * kx) - x0, y1 - y0); x = e + 1; } } };
+      /* Welche Kacheln der gemerkten Summe tragen Licht? Ls wird viermal halbiert und dabei jedes Mal vierfach addiert: So geht kein heller Bildpunkt verloren.
+         Dazu ein Ring von einer Kachel zur Sicherheit. Schwarze Schattenrisse zählen nicht (sie addieren nichts). */
+      function helle() { let q = Ls;
+        for (let i = 0; i < 4; i++) { const z = HK[i][0], zx = HK[i][1], w = i < 3 ? Math.ceil(q.width / 2) : cols, h = i < 3 ? Math.ceil(q.height / 2) : rows;
+          if (z.width !== w || z.height !== h) { z.width = w; z.height = h; } zx.globalCompositeOperation = 'source-over'; zx.clearRect(0, 0, w, h); zx.globalCompositeOperation = 'lighter'; for (let k = 0; k < 4; k++) zx.drawImage(q, 0, 0, w, h); q = z; }
+        const d = HK[3][1].getImageData(0, 0, cols, rows).data; hell = new Uint8Array(cols * rows);
+        for (let y = 0, i = 0; y < rows; y++) for (let x = 0; x < cols; x++, i += 4) { if (!(d[i] | d[i + 1] | d[i + 2])) continue; for (let b = Math.max(0, y - 1); b <= Math.min(rows - 1, y + 1); b++) for (let a = Math.max(0, x - 1); a <= Math.min(cols - 1, x + 1); a++) hell[b * cols + a] = 1; } }
+      function verbund(Lc, S1, s1, S2, s2, lc, e, steh) {
+        if (T.st) { /* das stehende Licht ist gezeichnet: seine Summe merken */
+          unten(Lc, S1, s1, S2, s2); if (Ls.width !== cv.width || Ls.height !== cv.height) { Ls.width = cv.width; Ls.height = cv.height; }
+          ls.setTransform(1, 0, 0, 1, 0, 0); ls.globalCompositeOperation = 'source-over'; ls.clearRect(0, 0, Ls.width, Ls.height); ls.setTransform(dpr, 0, 0, dpr, 0, 0); drei(ls, Lc, S1, S2, 1); helle(); return true; }
+        if (!ruhig || e !== 1 || !steh) { vSig = -1; return false; }
+        anfang();
+        let sig = 0; for (const o of objs) { const q = o._t && !o._tb ? o._t.sp[1] : null; if (q && q.nr === nr) sig += (o._id || (o._id = ++idc)) * 7919 + q.px * 3 + q.py * 7 + 1; }
+        if (!(gut && lLage === lage && lSig === sig)) {
+          gut = false; if (eilig || ruhN < 3 || vLage !== lage || vSig !== sig) { vLage = lage; vSig = sig; return false; } /* erst wenn Lage und Hausbilder gleich bleiben und kein Haus unterwegs ist (es hebt sich, die Fähre fährt) */
+          n.bau++; unten(Lc, S1, s1, S2, s2); drei(c, Lc, S1, S2, e); /* dieses Bild wie bisher, dann das stehende Licht für die nächsten */
+          T.st = true; try { steh(); } finally { T.st = false; }
+          gut = true; lLage = lage; lSig = sig; return true; }
+        /* Kacheln: gemeldete Stellen und die Spur von fx, dazu ein Ring */
+        if (spur) { const tw = cols * 2, d = tr.getImageData(0, 0, tw, rows * 2).data; for (let y = 0, i = 3; y < rows * 2; y++) for (let x = 0; x < tw; x++, i += 4) if (d[i]) kach[(y >> 1) * cols + (x >> 1)] = 1; }
+        let zahl = 0; voll.fill(0);
+        for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { if (!kach[y * cols + x]) continue; for (let b = Math.max(0, y - 1); b <= Math.min(rows - 1, y + 1); b++) for (let a = Math.max(0, x - 1); a <= Math.min(cols - 1, x + 1); a++) voll[b * cols + a] = 1; }
+        for (let i = 0; i < voll.length; i++) zahl += voll[i]; teil = zahl / voll.length;
+        if (teil > .7 || hell.length !== voll.length) { n.voll++; return false; } /* fast überall regt sich Licht: der Verbund wie bisher ist dann billiger */
+        let still = 0; for (let i = 0; i < voll.length; i++) if (!voll[i]) { if (hell[i]) still++; else voll[i] = 2; } dunkel = 1 - teil - still / voll.length;
+        n.schnell++; unten(Lc, S1, s1, S2, s2);
+        if (zahl) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); pfad(1); c.clip(); c.setTransform(dpr, 0, 0, dpr, 0, 0); drei(c, Lc, S1, S2, e); c.restore(); }
+        if (still) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); pfad(0); c.clip(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 1; c.drawImage(Ls, 0, 0); c.restore(); }
+        return true;
+      }
+      return { verbund, regt, zwei, neu() { gut = false; vSig = -1; }, stand: () => ({ gut, teil: +teil.toFixed(3), dunkel: +dunkel.toFixed(3), n: Object.assign({}, n), cols, rows }) };
+    })();
+    function verbund(Lc, S1, s1, S2, s2, lc, e, steh) {
+      if (SP.stufe >= 3 && E.spar) { /* Sparbetrieb, letzte Stufe: nur das Lichtbild, ohne die beiden weichen Scheine */
+        c.globalCompositeOperation = 'lighter'; c.globalAlpha = e; c.drawImage(Lc, 0, 0, W, H); return true; }
+      return LICHT && E.licht ? LICHT.verbund(Lc, S1, s1, S2, s2, lc, e, steh) : false;
+    }
+
+    /* ----- 4. Sparbetrieb und Takt ----- */
+    const QS = [1, .75, .5, .5], SP = { stufe: 0, fest: -1, letzt: 0, zeit: 0, lang: 0, zahl: 0, gut: 0, warte: 20000, schon: 0, hoch: 0, basis: 1, wechsel: 0 };
+    const dichte = b => { SP.basis = b; return b * QS[SP.stufe]; };
+    function stufe(n, ts) {
+      n = Math.max(0, Math.min(QS.length - 1, n)); if (n === SP.stufe) return; SP.stufe = n; SP.schon = ts + 1200; SP.zeit = SP.lang = SP.zahl = SP.gut = 0; SP.wechsel++;
+      const d = SP.basis * QS[n]; if (sized && W && d !== dpr) { dpr = d; const cw = Math.round(W * dpr), ch = Math.round(H * dpr); if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; } }
+    }
+    /* je gezeichnetem Bild: Abstand zum vorigen. Über drei Sekunden gesammelt: Ist mehr als 60 % der Zeit in Bildern mit über 55 ms Abstand vergangen,
+       geht es eine Stufe hinunter (zwei, wenn die Bilder im Mittel über 150 ms auseinander liegen). Hinauf nach SP.warte ruhigen Millisekunden (unter 10 %).
+       Kippt es danach gleich wieder, verdoppelt sich die Wartezeit. Nichts davon wird gespeichert: Jeder Besuch beginnt scharf. */
+    function takt(ts) {
+      const d = ts - SP.letzt; SP.letzt = ts;
+      if (!E.spar || SP.fest >= 0 || !(d > 0) || d > 2500 || ts < SP.schon || introT === -1 || introOn) return;
+      SP.zeit += d; SP.zahl++; if (d > 55) SP.lang += d; if (SP.zeit < 3000) return;
+      const an = SP.lang / SP.zeit, mittel = SP.zeit / SP.zahl; SP.zeit = SP.lang = SP.zahl = 0;
+      if (an > .6) { SP.gut = 0; if (SP.hoch && ts - SP.hoch < 9000) SP.warte = Math.min(SP.warte * 2, 320000); SP.hoch = 0; stufe(SP.stufe + (mittel > 150 ? 2 : 1), ts); }
+      else if (an < .1) { SP.gut += 3000; if (SP.stufe > 0 && SP.gut >= SP.warte) { SP.hoch = ts; stufe(SP.stufe - 1, ts); } }
+      else SP.gut = 0;
+    }
+    /* Soll die Schleife dieses Mal zeichnen? Verdeckt der Vorführraum die Welt, nie. Hinter dem Blatt jedes sechste Mal, ist das Fenster so schmal, dass das
+       Blatt alles zudeckt, nie. Sonst wie bisher bei Bewegung immer und in Ruhe jedes zweite Mal. Neu: Liegt das letzte Bild schon 30 ms zurück (langsamer
+       Rechner), wird nicht noch ein Bild des Bildschirms abgewartet. */
+    function zeig(moving, vis, fr, ts) {
+      if (!E.ruhe) return moving || (vis && fr % 2 === 0);
+      if (root.classList.contains('vr-on')) return false;
+      if (BLATT.on()) return innerWidth > 1220 && vis && fr % 6 === 0;
+      if (moving) return true; if (!vis) return false;
+      const n = SP.stufe >= 3 && E.spar ? 3 : 2; return fr % n === 0 || ts - SP.letzt >= (n === 3 ? 46 : 30);
+    }
+    /* Auf der Insel füllt das Meer gleich danach die ganze Fläche deckend: Der Himmel darunter wäre nie zu sehen (ausser am Rand, wenn die Fläche auf einem halben Bildpunkt endet) */
+    const meerDeckt = () => E.boden && !reduced.matches && HF.insel && cv.width === W * dpr && cv.height === H * dpr;
+    return Object.assign(T, { haus, bild, schnittA, schnittM, schnittF, schnittB, schattenTeil, verbund, meerDeckt, grund, grundAuf, dichte, takt, zeig, neu() { gen++; },
+      regt(x0, y0, x1, y1) { if (LICHT) LICHT.regt(x0, y0, x1, y1); }, regtHaus(o) { if (LICHT && o.bb) LICHT.regt(o.bb[0] - 8, o.bb[1] - 8, o.bb[2] + 8, o.bb[3] + 8); }, zwei: g => LICHT ? LICHT.zwei(g) : g });
+  })();
   /* ----- Zeichnen ----- */
   const spr = {}; { const sym = doc.getElementById('hortli'); if (sym) { const im = new Image(); im.onload = () => { spr.hortli = im; draw(now()); };
     im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="' + (sym.getAttribute('viewBox') || '0 0 200 200') + '">' + sym.innerHTML + '</svg>'); } }
@@ -9524,27 +9804,29 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
     if (!sized || !W) return;
     c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); c.lineJoin = 'round'; c.lineCap = 'round';
     const sc = cam.sc, still = reduced.matches, th = .16, rad = sc * .34, nf = LIFE.step(t, still);
-    if (nf > 0) LIFE.sky(nf); /* nachts malt die Stadt ihren Himmel selbst, damit das Abdunkeln alles gleich trifft */
+    const tb = TEMPO.bild(t, nf, sc, still); /* tempo16: 0 alles direkt, 1 der Boden wird aufgenommen, 2 die unterste Schicht liegt schon */
+    if (tb < 2 && !TEMPO.grund(nf) && nf > 0 && !TEMPO.meerDeckt()) LIFE.sky(nf); /* nachts malt die Stadt ihren Himmel selbst, damit das Abdunkeln alles gleich trifft */
     if (introT < 0) { introT = still || !state.city ? -9 : t; if (introT > 0) frame.classList.add('is-intro'); }
     const ia = t - introT, wasIntro = introOn; introOn = ia < INTRO; if (wasIntro && !introOn) frame.classList.remove('is-intro');
-    if (HF.insel) HF.meer(t, sc, still, nf); /* Hafen: Die Insel liegt im Meer */ else glow(c, W * .62, H * .3, W * .55, H * .62, '255,249,234', .62 * (1 - nf));
+    if (HF.insel) HF.meer(t, sc, still, nf); /* Hafen: Die Insel liegt im Meer */ else if (tb < 2 && !TEMPO.hgd) { glow(c, W * .62, H * .3, W * .55, H * .62, '255,249,234', .62 * (1 - nf)); TEMPO.grundAuf(); }
     /* Strassen: feine Mittellinie in den Gassen zwischen den Grundstücken */
-    c.strokeStyle = 'rgba(151,121,74,.34)'; c.lineWidth = Math.max(1, sc * .028); c.setLineDash([sc * .16, sc * .2]);
+    if (tb < 2) { c.strokeStyle = 'rgba(151,121,74,.34)'; c.lineWidth = Math.max(1, sc * .028); c.setLineDash([sc * .16, sc * .2]);
     { const us = [...new Set(slabs.map(s => s.u))].sort((a, b) => a - b), vs = [...new Set(slabs.map(s => s.v))].sort((a, b) => a - b), e = HP + .1; c.beginPath();
       for (let i = 0; i + 1 < us.length; i++) { let u = (us[i] + us[i + 1]) / 2; if (river && !river.ax && Math.abs(u - river.mid) < .01) u = river.pl; const a = P(u, vs[0] - e), b = P(u, vs[vs.length - 1] + e); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); }
       for (let i = 0; i + 1 < vs.length; i++) { let v = (vs[i] + vs[i + 1]) / 2; if (river && river.ax && Math.abs(v - river.mid) < .01) v = river.pl; const a = P(us[0] - e, v), b = P(us[us.length - 1] + e, v); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); }
-      c.stroke(); c.setLineDash([]); }
+      c.stroke(); c.setLineDash([]); } }
     /* Fluss zwischen Stadt und Campus: Ufer, Wasser, heller Streifen in der Mitte, dazu kurze Wellen, die mit der Strömung wandern. An beiden Enden läuft er aus. */
     if (introOn) c.globalAlpha = clamp(ia / .4, 0, 1);
     if (river) { const R = river, q = (al, ac) => R.ax ? P(al, ac) : P(ac, al), m0 = q(R.lo, R.c), m1 = q(R.hi, R.c);
       const band = (hw, rgb, al) => { const a = q(R.lo, R.c - hw), b = q(R.hi, R.c - hw), d = q(R.hi, R.c + hw), e = q(R.lo, R.c + hw), g = c.createLinearGradient(m0[0], m0[1], m1[0], m1[1]);
         g.addColorStop(0, 'rgba(' + rgb + ',0)'); g.addColorStop(.16, 'rgba(' + rgb + ',' + al + ')'); g.addColorStop(.84, 'rgba(' + rgb + ',' + al + ')'); g.addColorStop(1, 'rgba(' + rgb + ',0)');
         c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(d[0], d[1]); c.lineTo(e[0], e[1]); c.closePath(); c.fillStyle = g; c.fill(); };
-      band(R.hw + .17, '205,184,142', 1); band(R.hw, '104,184,224', 1); band(R.hw * .52, '150,212,240', .7);
-      const L = R.hi - R.lo; c.lineWidth = Math.max(1, sc * .032);
+      if (tb < 2) { band(R.hw + .17, '205,184,142', 1); band(R.hw, '104,184,224', 1); band(R.hw * .52, '150,212,240', .7); }
+      const L = R.hi - R.lo, wellen = () => { c.lineWidth = Math.max(1, sc * .032);
       for (let i = 0; i < 16; i++) { const al = ((i * 1.93 + (still ? 0 : t * .42)) % L + L) % L, f = al / L, a = Math.min(1, f / .2, (1 - f) / .2) * .7; if (a <= .02) continue;
-        const ac = R.c + Math.sin(i * 2.4) * R.hw * .66, p0 = q(R.lo + al, ac), p1 = q(R.lo + al + .34, ac); c.strokeStyle = 'rgba(255,255,255,' + a.toFixed(3) + ')'; c.beginPath(); c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.stroke(); } }
+        const ac = R.c + Math.sin(i * 2.4) * R.hw * .66, p0 = q(R.lo + al, ac), p1 = q(R.lo + al + .34, ac); c.strokeStyle = 'rgba(255,255,255,' + a.toFixed(3) + ')'; c.beginPath(); c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.stroke(); } }; if (!TEMPO.schnittA(wellen)) wellen(); }
     /* Strasse zum Campus: Asphalt über die Brücke und weiter zwischen den Grundstücken, gelbe Mittellinie wie auf den Folien zur Unfallstatistik */
+    if (tb < 2) {
     for (const r of roads) { const a = P(r[0], r[1]), b = P(r[2], r[1]), d = P(r[2], r[3]), e = P(r[0], r[3]); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(d[0], d[1]); c.lineTo(e[0], e[1]); c.closePath(); c.fillStyle = ASPH; c.fill(); }
     c.strokeStyle = MARK; c.lineWidth = Math.max(1, sc * .034); c.setLineDash([sc * .2, sc * .17]); c.beginPath();
     for (const r of roads) { const m = r[4] ? [(r[0] + r[2]) / 2, r[1] + .12, (r[0] + r[2]) / 2, r[3] - .12] : [r[0] + .12, (r[1] + r[3]) / 2, r[2] - .12, (r[1] + r[3]) / 2], a = P(m[0], m[1]), b = P(m[2], m[3]); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); }
@@ -9565,18 +9847,20 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
         c.strokeStyle = 'rgba(16,18,21,.5)'; c.lineWidth = Math.max(1, sc * .05); c.beginPath(); { const a = P(s.u - 1.5, s.v - .3), m = P(s.u - 1.1, s.v - .2), b = P(s.u - .72, s.v + .0); c.moveTo(a[0], a[1]); c.quadraticCurveTo(m[0], m[1], b[0], b[1]); const a2 = P(s.u - 1.5, s.v + .0), m2 = P(s.u - 1.1, s.v + .14), b2 = P(s.u - .72, s.v + .3); c.moveTo(a2[0], a2[1]); c.quadraticCurveTo(m2[0], m2[1], b2[0], b2[1]); } c.stroke();
         c.restore(); }
     }
+    }
     c.globalAlpha = 1;
     /* Ort unter dem Zeiger oder mit Fokus: oranger Rand um seine Stellfläche */
     const mark = hover || sel;
-    if (mark && by[mark]) { const o = by[mark].ob, m = o.m, a = P(o.u - m.W - .14, o.v - m.D - .14), b = P(o.u + m.W + .14, o.v - m.D - .14), d = P(o.u + m.W + .14, o.v + m.D + .34), e = P(o.u - m.W - .14, o.v + m.D + .34);
+    if (tb < 2 && mark && by[mark]) { const o = by[mark].ob, m = o.m, a = P(o.u - m.W - .14, o.v - m.D - .14), b = P(o.u + m.W + .14, o.v - m.D - .14), d = P(o.u + m.W + .14, o.v + m.D + .34), e = P(o.u - m.W - .14, o.v + m.D + .34);
       c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(d[0], d[1]); c.lineTo(e[0], e[1]); c.closePath(); c.fillStyle = 'rgba(255,138,31,.16)'; c.fill(); c.strokeStyle = '#FF8A1F'; c.lineWidth = Math.max(2, sc * .05); c.stroke(); }
+    TEMPO.schnittM(); /* tempo16: mittlere Schicht des Bodens */
     { const want = overH || clock() < joyUntil ? 1 : 0; joy = still ? want : joy + (want - joy) * (want ? .22 : .13); if (Math.abs(joy - want) < .004) joy = want; }
     FIG.step(t, still);
-    objs.sort((a, b) => a.key - b.key);
+    objs.sort((a, b) => a.key - b.key); TEMPO.schnittF();
     /* Schlagschatten aller Körper in einem Zug, damit sich überlappende Schatten nicht doppelt abdunkeln */
-    c.beginPath();
+    if (tb < 2 || !TEMPO.sg) { c.beginPath();
     for (const o of objs) for (const hl of o.sha) { for (let i = 0; i < hl.length; i++) { const p = P(o.u + hl[i][0], o.v + hl[i][1]); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); } c.closePath(); }
-    c.fillStyle = 'rgba(74,52,24,' + (.17 * (introOn ? clamp((ia - .7) / .7, 0, 1) : 1)).toFixed(3) + ')'; c.fill();
+    c.fillStyle = 'rgba(74,52,24,' + (.17 * (introOn ? clamp((ia - .7) / .7, 0, 1) : 1)).toFixed(3) + ')'; c.fill(); } else if (TEMPO.sg === 2) TEMPO.schattenTeil(); /* tempo16: Schatten nur um die Fähre neu, Farbe wie hier */ TEMPO.schnittB(t, sc, still, nf); /* oberste Schicht des Bodens */
     /* Gebäude, Grün, Hortli und Katze von hinten nach vorn */
     let oi = 0; const oN = objs.length;
     for (const o of objs) {
@@ -9591,7 +9875,7 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
       const on = o.id && o.id === mark, to = on ? 1 : 0; o.lift = still ? to : o.lift + (to - o.lift) * .28; if (Math.abs(o.lift - to) < .01) o.lift = to;
       if (p[0] < -sc * 4 || p[0] > W + sc * 4 || p[1] < -sc * 2 || p[1] > H + sc * 5) { o.bb = null; if (drop) c.restore(); continue; }
       if (o.m === M.cc) c.lineDashOffset = still ? 0 : -t * sc * .07; /* der gestrichelte Ring der Kommandozentrale läuft um */
-      o.bb = LABM.draw(c, o.m, p[0], p[1] - o.lift * sc * .1, sc, B, EV, { al: 1, lit: true, sh: 0 }); c.lineDashOffset = 0;
+      o.bb = TEMPO.haus(c, o, p[0], p[1] - o.lift * sc * .1, sc, 0) || LABM.draw(c, o.m, p[0], p[1] - o.lift * sc * .1, sc, B, EV, { al: 1, lit: true, sh: 0 }); c.lineDashOffset = 0;
       if (o.fx && !drop) o.fx(c, o, sc, t, still, false);
       if (drop) c.restore();
     }
@@ -9640,7 +9924,7 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
       if (u >= 1) { const then = an.then; an = null; tools(); if (then) then(); } }
     if (spinTo && !covered) { const u = clamp((ts - spinTo.t0) / spinTo.dur, 0, 1), e = 1 - Math.pow(1 - u, 3); if (spinTo.f) spinTo.f(e); else turn(spinTo.a + (spinTo.b - spinTo.a) * e); if (u >= 1) { const then = spinTo.then; spinTo = null; tools(); if (then) then(); } }
     fr++; const moving = DREH.schritt() || !!an || drag || spin || pinch || spinTo || pinsSettling || introOn || FIG.busy() || LIFE.busy() || joy > 0 || overH || clock() < joyUntil || objs.some(o => o.id && o.lift > 0 && o.lift < 1) || objs.some(o => o.id && (o.id === (hover || sel)) !== (o.lift === 1));
-    if (!covered && (moving || (vis && fr % 2 === 0))) {
+    if (!covered && TEMPO.zeig(moving, vis, fr, ts)) { TEMPO.takt(ts); /* tempo16 */
       if (sway && !an && !busy && !spinTo) { const t = ts / 1000 - sway.t0; turn(V.th + V.sway * Math.min(1, t / 3) * Math.sin(t * .45)); }
       draw(ts / 1000); }
     if (!reduced.matches && (an || (!covered && vis))) raf = requestAnimationFrame(loop);
@@ -9665,7 +9949,10 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
   function setHover(id) { if (hover === id) return; hover = id; frame.classList.toggle('is-over', !!id); if (id) show(id); wake(); }
   let hitH = false;
   function pick(x, y) { let hit = null; hitH = false;
-    for (const o of objs) { if (!o.id || !o.bb || x < o.bb[0] - 4 || x > o.bb[2] + 4 || y < o.bb[1] - 4 || y > o.bb[3] + 4) continue; const dy = o.lift * cam.sc * .1;
+    for (const o of objs) { if (!o.id || !o.bb) continue; const dy = o.lift * cam.sc * .1;
+      if (o.m && o.m.s && o.m.gk === undefined) o.m.gk = o.m.s.filter(b => b.lod >= 9999); /* Körper, die nie gezeichnet werden (lod ab 9999), zählen beim Treffer mit: Sie stehen für etwas, das fx zeichnet (Ortsmarke der Messehalle). Der Rahmen bb kennt sie nicht, darum reicht er hier bis zu ihrer Oberkante */
+      let y0 = o.bb[1]; if (o.m && o.m.gk) for (const b of o.m.gk) for (const q of b.t) y0 = Math.min(y0, P(o.u + q[0], o.v + q[1], b.z1)[1] - dy);
+      if (x < o.bb[0] - 4 || x > o.bb[2] + 4 || y < y0 - 4 || y > o.bb[3] + 4) continue;
       for (const b of o.m.s) { if (b.z1 - b.z0 < .04) continue; const pts = b.b.map(q => P(o.u + q[0], o.v + q[1], b.z0)).concat(b.t.map(q => P(o.u + q[0], o.v + q[1], b.z1))); if (inPoly(hull(pts), x, y + dy)) { hit = o.id; break; } } }
     const h = objs.find(o => o.spr); if (h && h.bb && x >= h.bb[0] - 4 && x <= h.bb[2] + 4 && y >= h.bb[1] - 4 && y <= h.bb[3] + 3) { hit = 'sortup'; hitH = true; } /* Hortli steht vor seinem Laden und gehört dazu */
     return hit; } /* das vorderste Gebäude gewinnt: Die Liste ist von hinten nach vorn sortiert */
@@ -9951,7 +10238,7 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
       [0, 1].forEach(k => { const f = span[k], col = [0, 1, 2].map(i => { const day = mix(d[0][i], d[1][i], f), ngt = mix(NGT[0][i], NGT[1][i], f); return Math.min(255, Math.round(mix(day, ngt, e) / mix(1, GRD[i], e))); }); gr.addColorStop(k, 'rgb(' + col.join(',') + ')'); });
       c.fillStyle = gr; c.fillRect(0, 0, W, H); };
     LIFE.night = (t, sc, still, e, mark, li) => { /* li: wie weit die Lichter schon an sind (0 bis 1). Beim Auftakt gehen sie erst an, wenn die Gebäude stehen. */
-      c.globalCompositeOperation = 'multiply'; c.fillStyle = 'rgb(' + GRD.map(v => Math.round(255 * mix(1, v, e))).join(',') + ')'; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over';
+      if (!TEMPO.st) { c.globalCompositeOperation = 'multiply'; c.fillStyle = 'rgb(' + GRD.map(v => Math.round(255 * mix(1, v, e))).join(',') + ')'; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over'; }
       const lw = Math.max(1, Math.round(cv.width * lq)), lh = Math.max(1, Math.round(cv.height * lq));
       if (Lc.width !== lw || Lc.height !== lh) { Lc.width = lw; Lc.height = lh; S1.width = Math.max(1, cv.width >> 2); S1.height = Math.max(1, cv.height >> 2); S2.width = Math.max(1, cv.width >> 4); S2.height = Math.max(1, cv.height >> 4); }
       lc.setTransform(lw / W, 0, 0, lh / H, 0, 0); lc.clearRect(0, 0, W, H); lc.lineJoin = 'round'; lc.lineCap = 'round';
@@ -9960,22 +10247,24 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
       if (mark && by[mark]) { const o = by[mark].ob, m = o.m, a = P(o.u - m.W - .14, o.v - m.D - .14), b = P(o.u + m.W + .14, o.v - m.D - .14), d = P(o.u + m.W + .14, o.v + m.D + .34), k = P(o.u - m.W - .14, o.v + m.D + .34);
         lc.beginPath(); lc.moveTo(a[0], a[1]); lc.lineTo(b[0], b[1]); lc.lineTo(d[0], d[1]); lc.lineTo(k[0], k[1]); lc.closePath(); lc.strokeStyle = '#FF8A1F'; lc.lineWidth = Math.max(2, sc * .05); lc.stroke(); }
       for (const o of objs) { const p = P(o.u, o.v);
-        if (o.ch) { FIG.sil(lc, o, p, sc, t, still); continue; }
+        if (o.ch) { if (!TEMPO.st) { FIG.sil(lc, o, p, sc, t, still); TEMPO.regt(p[0] - sc * 1.2, p[1] - sc * 2.2, p[0] + sc * 1.2, p[1] + sc * .4); } continue; }
         if (o.spr) { lc.fillStyle = '#000'; lc.beginPath(); lc.ellipse(p[0], p[1] - sc * .47, sc * .36, sc * .47, 0, 0, TAU); lc.fill(); continue; }
-        if (o.lf) { LIFE.draw(lc, o, p, sc, t, still, true); continue; }
+        if (o.lf) { if (!TEMPO.st) { LIFE.draw(lc, o, p, sc, t, still, true); TEMPO.regt(p[0] - sc * .7, p[1] - sc * 1.4, p[0] + sc * .7, p[1] + sc * .3); } continue; }
         if (!o.bb) continue;
         if (o.m === M.cc) lc.lineDashOffset = still ? 0 : -t * sc * .07;
-        LABM.draw(lc, o.m, p[0], p[1] - o.lift * sc * .1, sc, B, EV, { al: 1, lit: true, sh: 0, em: 1 }); lc.lineDashOffset = 0;
-        if (o.fx) o.fx(lc, o, sc, t, still, true); }
+        TEMPO.haus(lc, o, p[0], p[1] - o.lift * sc * .1, sc, 1) || LABM.draw(lc, o.m, p[0], p[1] - o.lift * sc * .1, sc, B, EV, { al: 1, lit: true, sh: 0, em: 1 }); lc.lineDashOffset = 0;
+        if (o._tb && !TEMPO.st) TEMPO.regtHaus(o); if (o.fx && !TEMPO.st) o.fx(TEMPO.zwei(lc), o, sc, t, still, true); }
       /* die Verbindungen leuchten nach */
       for (const l of LINKS) { const a = by[l[0]].ob, b = by[l[1]].ob, p = P(a.u, a.v, a.m.h * .82), q = P(b.u, b.v, b.m.h * .82), d = Math.hypot(q[0] - p[0], q[1] - p[1]);
         lc.beginPath(); lc.moveTo(p[0], p[1]); lc.quadraticCurveTo((p[0] + q[0]) / 2, Math.min(p[1], q[1]) - d * .3 - sc * .5, q[0], q[1]); lc.setLineDash([Math.max(6, sc * .2), Math.max(5, sc * .15)]); lc.strokeStyle = 'rgba(255,176,32,.62)'; lc.lineWidth = Math.max(2, sc * .055); lc.stroke(); lc.setLineDash([]); }
-      if (!still) for (const f of flies) { const al = Math.pow(Math.max(0, Math.sin(t * .9 + f.ph * 3)), 2); if (al < .03) continue; const p = P(f.u + Math.sin(t * f.sp + f.ph) * .3, f.v + Math.cos(t * f.sp * .8 + f.ph * 1.7) * .3, f.z + Math.sin(t * 1.1 + f.ph) * .12);
-        lc.globalAlpha = al; lc.fillStyle = '#E6FF8A'; lc.beginPath(); lc.arc(p[0], p[1], Math.max(1.3, sc * .024), 0, TAU); lc.fill(); } lc.globalAlpha = 1;
+      if (!still && !TEMPO.st) for (const f of flies) { const al = Math.pow(Math.max(0, Math.sin(t * .9 + f.ph * 3)), 2); if (al < .03) continue; const p = P(f.u + Math.sin(t * f.sp + f.ph) * .3, f.v + Math.cos(t * f.sp * .8 + f.ph * 1.7) * .3, f.z + Math.sin(t * 1.1 + f.ph) * .12);
+        lc.globalAlpha = al; lc.fillStyle = '#E6FF8A'; lc.beginPath(); lc.arc(p[0], p[1], Math.max(1.3, sc * .024), 0, TAU); lc.fill(); TEMPO.regt(p[0] - 3 - sc * .03, p[1] - 3 - sc * .03, p[0] + 3 + sc * .03, p[1] + 3 + sc * .03); } lc.globalAlpha = 1;
       /* Lichtbild dazu, dann zweimal verkleinert als weicher Schein */
-      c.globalCompositeOperation = 'lighter'; e *= li == null ? 1 : li; c.globalAlpha = e; c.drawImage(Lc, 0, 0, W, H);
+      e *= li == null ? 1 : li;
+      if (!TEMPO.verbund(Lc, S1, s1, S2, s2, lc, e, () => LIFE.night(t, sc, still, 1, mark, 1))) { /* tempo16: sonst der Verbund wie bisher */
+      c.globalCompositeOperation = 'lighter'; c.globalAlpha = e; c.drawImage(Lc, 0, 0, W, H);
       s1.clearRect(0, 0, S1.width, S1.height); s1.drawImage(Lc, 0, 0, S1.width, S1.height); s2.clearRect(0, 0, S2.width, S2.height); s2.drawImage(S1, 0, 0, S2.width, S2.height);
-      c.globalAlpha = e * .6; c.drawImage(S1, 0, 0, W, H); c.globalAlpha = e * .8; c.drawImage(S2, 0, 0, W, H);
+      c.globalAlpha = e * .6; c.drawImage(S1, 0, 0, W, H); c.globalAlpha = e * .8; c.drawImage(S2, 0, 0, W, H); }
       c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
     };
     /* Schalter. Die Seite selbst stellt sich über das Attribut data-night um (Farben in explore.css). */
@@ -10394,6 +10683,7 @@ HAFEN.farben = K => { const rp = K.rp; return {
       E.werkstatt = K => ({ teile: haus(K, K.insel.SENF, K.insel.HOLZ, { w: 1.08, d: .82, h: 1.05, flach: 1, zeichen: '#FFD46B' }), licht });
       E.buero = K => ({ teile: haus(K, K.insel.SCHIEFER, K.farben.SL, { w: .95, d: .78, h: 1.5, flach: 1, zeichen: K.farben.MINT }), licht });
       E.hafenbuero = K => ({ teile: haus(K, K.insel.KALK, K.farben.OR, { w: .9, d: .72, h: .95 }), licht: [[-.4, 1.05, .9, '255,214,150', .42], [1.25, 0, .9, '255,214,150', .4]] });
+      E.messehalle = K => ({ teile: haus(K, K.insel.KALK, K.farben.SL, { w: 1.2, d: .9, h: 1, flach: 1, zeichen: K.farben.OR }), licht }); /* Ersatz für die Messehalle (Demo «Lageplan in 3D»), seit 27.12.2026 */
       E.bauplatz = K => { const { box, cyl } = K, { MT, DK, WH } = K.farben, I = K.insel; return { teile: [
         box(-.3, -.5, .9, .4, 0, .08, K.farben.CN), box(-.3, -.5, .9, -.38, .08, .5, I.KALK), box(.78, -.38, .9, .4, .08, .5, I.KALK), box(-.3, -.38, -.18, .1, .08, .5, I.KALK),
         box(-.92, -.82, -.68, -.58, 0, 2.6, I.SENF), box(-1.25, -.78, .95, -.62, 2.6, 2.74, I.SENF), box(-1.3, -.84, -1.02, -.56, 2.38, 2.6, DK), cyl(-.8, -.7, .05, 2.74, 2.86, I.ROT, { n: 6, em: 1 }),
@@ -11874,98 +12164,240 @@ HAFEN.modell('steg', K => {
   };
 });
     }
-    /* ----- Modell «bauplatz» aus _modelle/bauplatz.js ----- */
+    /* ----- Modell «messehalle» aus _modelle/messehalle.js ----- */
     {
-/* Bauplatz: Turmdrehkran aus Gitterwerk über einem Rohbau, Gerüst rechts, davor Sand, Karre, Bretter und eine Absperrung.
-   Katze, Seil und Last des Krans bewegen sich in fx, auf dem Gerüst weist ein Arbeiter mit Helm die Last ein, die Warnlampe an der
-   Spitze blinkt ruhig. Keine Schrift, kein Schild. */
-HAFEN.modell('bauplatz', K => {
-  const { box, cyl, S, R4, F, rp } = K;
-  const { DK, MT, WH, CN, SD, BR, GR2, GLS } = K.farben;
-  const { KALK, HOLZ, SENF, ROT, LATERNE } = K.insel;
-  const KIES = rp('#B08A52', '#CBA468', '#E3C48C'), DUNKEL = '#B07A12', HELLG = '#EBB12E', ROTB = '#D4444F';
+/* Messehalle «Lageplan in 3D»: kleine Messe- und Markthalle mit violettem Tonnendach. Front und rechte Seite sind verglast, drinnen stehen sechs farbige Stände.
+   Auf dem Dach hüpft das Zeichen des Hauses, eine grosse orange Ortsmarke. Sie zeigt immer zum Betrachter, darum liest man sie von jeder Seite.
+   Vorn links steht derselbe Hallenplan zweimal: flach auf der Tafel und davor als 3D-Modell auf dem Tisch. Wer kommt, sucht auf der Tafel einen Stand: Der Weg zeichnet
+   sich ein, auf dem Tisch wachsen die Klötzchen aus dem Blatt, auf beiden steckt die Marke. Dann geht die Person dem Weg nach hinein und die Marke steckt am Stand in der Halle.
+   Hinten (0): Anlieferung mit halb offenem Rolltor und Lampe, Rampe, Palette, Notausgang mit grünem Licht, Lüftungsgitter, im Bogen zwei Fenster und ein Ventilator.
+   Links (3): drei Fenster mit Umrissen von Ständen, Lüftungskanal, Wagen mit Standwänden. Keine Schrift, keine Logos, Wimpel einfarbig.
+   fx von hinten: Weg und Marke auf der Tafel und die Marke in der Halle fallen weg, Besucher, Klötzchen und Tischmarke verdeckt das Haus (ausser). Ortsmarke und Wimpel immer. */
+HAFEN.modell('messehalle', K => {
+  const { box, cyl, ngon, R4, S, Q, rp, all } = K;
+  const { DK, MT, WH, CN } = K.farben;
+  const { HOLZ, WARM_EM, LATERNE, ORANGE } = K.insel;
+  const VIO = rp('#57459A', '#7762C0', '#A08CE4'), DACH = rp('#6450AE', '#7560C2', '#8C77DA'), LAUB = rp('#3C9655', '#57B96C', '#86D993'), KARTON = rp('#A87848', '#CB9A62', '#E3BC8C');
+  const WEISS = '#FFFFFF', NIX = '#00000000', LUFT = '#FFFFFF00', V4 = all(4), PI = Math.PI; /* LUFT: unsichtbarer Körper, trägt nur Aufdrucke (Glas). NIX: am Tag unsichtbar, leuchtet nur nachts (mit em) */
+  const T = [], leg = k => { T.push(k); return k; };
+  const mix = (a, b, f) => a + (b - a) * f, re = (a, b, c, d) => [[a, b], [c, b], [c, d], [a, d]];
+  /* viele: mehrere Vielecke in einem Aufdruck. Der Weg dazwischen läuft hin und zurück und ist nicht zu sehen, alle bekommen denselben Drehsinn. */
+  const viele = l => { const a = l[0][0], out = []; l.forEach(v => { let f = 0; v.forEach((q, i) => { const n = v[(i + 1) % v.length]; f += q[0] * n[1] - n[0] * q[1]; }); const p = f < 0 ? v.slice().reverse() : v; out.push(a); p.forEach(q => out.push(q)); out.push(p[0]); }); return out; };
+  /* auf(k, f): Aufdrucke auf Seite f des Körpers k in echten Massen, vorn und hinten [x, z], rechts und links [y, z]. Liste von Vielecken oder ein Linienzug. */
+  const auf = (k, f) => { const e = f.length ? f[0] : f, [x0, y0] = k.b[0], [x1, y1] = k.b[2], H = k.z1 - k.z0, m = p => p.map(q => [e === 2 ? (x1 - q[0]) / (x1 - x0) : e === 0 ? (q[0] - x0) / (x1 - x0) : e === 1 ? (q[0] - y0) / (y1 - y0) : (y1 - q[0]) / (y1 - y0), (q[1] - k.z0) / H]);
+    const d = (l, c, o) => { k.a(f, m(Array.isArray(l[0][0]) ? viele(l) : l), c, o); return d; }; return d; };
 
-  /* ----- Kran: vier Eckstiele, die Streben sind Linien auf ihren Flächen und reichen über die Kanten hinaus (man sieht hindurch) ----- */
-  const CX = -.82, CY = -.36, A = .085, D = .017, Z0 = .12, Z1 = 2.32, zick = (n, z0, z1, a, b) => { const p = []; for (let i = 0; i <= n; i++) p.push([i % 2 ? b : a, z0 + (z1 - z0) * i / n]); return p; };
-  const stiel = (sx, sy) => box(CX + sx * A - D, CY + sy * A - D, CX + sx * A + D, CY + sy * A + D, Z0, Z1, SENF);
-  const an = (p) => p.map(q => [q[0], (q[1] - Z0) / (Z1 - Z0)]), quer = 2 * A / (2 * D);       /* Anteil quer: 0 bis quer deckt die Breite des Turms */
-  const mast = [stiel(-1, -1).a(2, an(zick(12, Z0, Z1, .5, .5 - quer)), DUNKEL, { w: .018, open: 1, em: '#3A2806' }).a(1, an(zick(12, Z0, Z1, .5, .5 + quer)), DUNKEL, { w: .018, open: 1, em: '#3A2806' }),
-    stiel(1, -1), stiel(-1, 1), stiel(1, 1).a(2, an(zick(12, Z0, Z1, .5 + quer, .5)), '#D09A20', { w: .024, open: 1, em: '#5E410A' }).a(1, an(zick(12, Z0, Z1, .5 - quer, .5)), '#FFD46B', { w: .024, open: 1, em: '#77530E' })];
-  const JX = 1.24, JZ = 2.44;
-  const kran = [box(CX - .24, CY - .22, CX + .24, CY + .22, 0, .12, CN)].concat(mast, [
-    box(CX - .12, CY - .12, CX + .12, CY + .12, Z1, JZ, DK),
-    /* Kabine vorn am Drehkranz */
-    box(CX - .1, CY + .13, CX + .1, CY + .29, 2.2, JZ, SENF).a(2, K.Q(.1, .28, .9, .9), GLS, { em: '#A8651E' }).a(1, K.Q(.1, .28, .9, .9), GLS, { em: '#A8651E' }),
-    /* Gegenausleger mit Gewicht */
-    box(CX - .56, CY - .07, CX - .13, CY + .07, JZ, JZ + .04, SENF), box(CX - .54, CY - .1, CX - .32, CY + .1, 2.16, JZ, CN).a([1, 2], [[0, .5], [1, .5]], '#8C98A4', { w: .014, open: 1, lod: 26 }),
-    /* Ausleger: Untergurt vorn und hinten, Obergurt, Streben auf dem vorderen Gurt */
-    box(CX + .13, CY - .07, JX, CY - .04, JZ, JZ + .03, SENF), box(CX + .13, CY + .04, JX, CY + .07, JZ, JZ + .03, SENF)
-      .a(2, zick(20, 1, 0, 0, 0).map((q, i) => [i / 20, i % 2 ? 6.2 : .5]), '#D09A20', { w: .02, open: 1, em: '#77530E' }),
-    [.03, .22, .41, .6, .79, .98].reduce((b, q) => b.a('T', [[CX + .13 + q * (JX - .06 - CX - .13), CY]], '#FFF3D6', { r: .024, on: 1 }), box(CX + .13, CY - .015, JX - .06, CY + .015, JZ + .16, JZ + .19, SENF)),
-    /* Spitze mit den beiden Abspannungen */
-    box(CX - .022, CY - .022, CX + .022, CY + .022, JZ, 2.94, SENF).a(2, [[(.022 - (.62 - CX)) / .044, .38], [.5, 1], [(.022 + .5) / .044, .06]], '#8A5E10', { w: .014, open: 1 }),
-    cyl(CX, CY, .045, 2.94, 3.0, '#A9323C', { n: 8 })]);
+  /* ----- Stände: [x0, y0, x1, y1, Höhe, Farbreihe, Ton, Nachtton]. Dieselbe Liste steht als Kuben in der Halle, als Flächen auf der Tafel, als Klötzchen auf dem Tisch. ----- */
+  const ST = [
+    [-.96, .1, -.3, .42, .27, rp('#B9473F', '#E0655A', '#F59488'), '#E0655A', '#4E1610'],
+    [.3, .08, .62, .42, .31, rp('#23987C', '#34C4A0', '#7FE3C8'), '#2FBC98', '#0A3E30'],
+    [.74, .08, 1.0, .42, .25, rp('#C9960F', '#F2B81C', '#FFD95A'), '#F2B81C', '#4A3204'],
+    [-.96, -.46, -.6, -.12, .38, rp('#3C9655', '#57B96C', '#86D993'), '#57B96C', '#143A1E'],
+    [-.5, -.46, -.24, -.12, .3, rp('#B93A78', '#E85C9E', '#F799C4'), '#E85C9E', '#4A142C'],
+    [.3, -.48, 1.0, -.14, .34, rp('#1F5FB0', '#3F86DC', '#86B6F2'), '#3F86DC', '#0E2A58']];
+  /* Ziele der Besucher: Nummer des Stands, der Weg dorthin (Hallenmasse) und die Stelle auf seinem Dach, an der die Marke steckt. Sie liegt nah am Glas,
+     weiter hinten verdeckt der Sturz sie (man schaut von oben). Der gelbe Stand hat eine zweite Stelle für den Blick von rechts, sonst steht der Pfeiler davor. */
+  const ZIEL = [[1, [[0, .6], [0, .25], [.3, .25]], [.46, .39]], [5, [[0, .6], [0, -.02], [.65, -.02], [.65, -.14]], [.93, -.2]], [0, [[0, .6], [0, .26], [-.3, .26]], [-.63, .39]], [2, [[0, .6], [0, -.02], [.87, -.02], [.87, .08]], [.76, .39], [.97, .2]]];
 
-  /* ----- Rohbau: Bodenplatte, Mauern verschieden hoch, Türöffnung vorn, Fensterlücke rechts ----- */
-  const stein = (b, L, h) => { const n = Math.max(1, Math.round(h / .085)); for (let i = 1; i < n; i++) b.a([1, 2], [[0, i / n], [1, i / n]], '#C9B896', { w: .011, open: 1, lod: 24 }); return b; };
-  const mauer = (x0, y0, x1, y1, z0, z1) => stein(box(x0, y0, x1, y1, z0, z1, KALK), 1, z1 - z0);
-  const platte = box(-.46, -.52, .98, .64, 0, .06, CN);
-  const bau = [platte, mauer(-.42, -.5, .94, -.4, .06, .54), mauer(-.42, -.5, .5, -.4, .54, .72), mauer(-.42, -.5, .06, -.4, .72, .9),
-    mauer(-.42, -.4, -.32, .6, .06, .54), mauer(-.42, -.4, -.32, .1, .54, .72),
-    mauer(.84, -.4, .94, -.08, .06, .54), mauer(.84, -.08, .94, .26, .06, .28), mauer(.84, .26, .94, .6, .06, .46),
-    mauer(-.32, .5, -.04, .6, .06, .5), mauer(.3, .5, .84, .6, .06, .4),
-    box(.02, -.2, .32, .06, .06, .2, rp('#A8553A', '#C96F4C', '#E39270')).a([1, 2], [[0, .5], [1, .5]], '#7C3B26', { w: .012, open: 1, lod: 26 })];
+  /* ----- Halle: Boden mit Gängen, Rückwand, linke Wand, Glas vorn und rechts ----- */
+  const X = 1.12, YH = -.95, YV = .6, ZB = .05, ZT = .8, WARMB = '#3A2206';
+  const boden = leg(box(-X, YH, X, YV, 0, ZB, WH));
+  boden.a('T', R4(-1.06, -.89, 1.1, .6), '#F8F0E0', { em: '#241502' }).a('T', ngon(.06, -.02, .74, 16, .62), NIX, { em: '#341F04' })
+    .a('T', [[-.18, .6], [.18, .6], [.18, .06], [1.06, .06], [1.06, -.1], [.18, -.1], [.18, -.6], [-.18, -.6], [-.18, -.1], [-1.0, -.1], [-1.0, .06], [-.18, .06]], '#D3C5F0', { em: '#442606' });
+  const hinten = leg(box(-X, YH, X, YH + .06, ZB, ZT, VIO)), links = leg(box(-X, YH + .06, -X + .06, YV, ZB, ZT, VIO));
+  hinten.a(2, Q(0, 0, 1, 1), '#E8D2AA', { em: WARMB }).a(1, Q(0, 0, 1, 1), WEISS); links.a(1, Q(0, 0, 1, 1), '#DAC296', { em: '#341E04' });
+  ST.forEach(([x0, y0, x1, y1, h, R, , n]) => leg(box(x0, y0, x1, y1, ZB, ZB + h, R)).a(V4, Q(0, 0, 1, 1), NIX, { em: n })
+    .a([1, 2, 3], Q(.1, .12, .9, .62), '#2B2250', { em: '#A8661C' }).a(V4, Q(0, .76, 1, 1), WEISS, { em: '#40321A' }).a('T', R4(x0, y0, x1, y1), NIX, { em: n }));
+  const gr = leg(box(1.1, YH + .06, X, YV, ZB, ZT, LUFT, { em: NIX })), gv = leg(box(-1.06, YV - .02, 1.1, YV, ZB, ZT, LUFT, { em: NIX }));
+  /* rechtes Glas, von aussen (1) und durch die Halle hindurch von innen (3) */
+  { const pf = [-.52, -.15, .22].map(y => re(y - .013, ZB, y + .013, ZT)).concat([re(-.89, ZB, -.84, ZT), re(.54, ZB, .6, ZT), re(-.89, .6, .6, .624)]);
+    auf(gr, 1)([re(-.89, ZB, .6, ZT)], '#D8F0FF2A', { em: NIX })([[-.42, -.05, .32].map(y => [[y - .06, .13], [y, .13], [y + .16, .58], [y + .1, .58]])][0], '#FFFFFF55', { em: NIX, lod: 24 })([re(-.89, ZB, .6, .12)], '#7762C0')(pf, WEISS);
+    auf(gr, 3)([re(-.89, ZB, .6, .12)], '#57459A')(pf, '#E6E0F4'); }
+  /* Glasfront mit offener Schiebetür, der Rahmen der Tür ist orange */
+  auf(gv, 2)([re(-1.06, ZB, -.25, ZT), re(.25, ZB, 1.1, ZT)], '#D8F0FF2A', { em: NIX })([-.96, -.86, -.5, .68, .8].map(x => [[x, .13], [x + .05, .13], [x + .21, .6], [x + .16, .6]]), '#FFFFFF55', { em: NIX, lod: 24 })
+    ([re(-1.06, ZB, -.25, .12), re(.25, ZB, 1.1, .12)], '#7762C0')([-.62, .62].map(x => re(x - .013, ZB, x + .013, ZT)).concat([re(-1.06, .6, -.25, .624), re(.25, .6, 1.1, .624), re(1.04, ZB, 1.1, ZT), re(-1.06, ZB, -1.02, ZT), re(-.44, .12, -.424, .6), re(.424, .12, .44, .6)]), WEISS)
+    ([re(-.25, ZB, -.2, .74), re(.2, ZB, .25, .74), re(-.25, .69, .25, .74)], ORANGE, { em: '#722600' });
 
-  /* ----- Gerüst rechts: sechs Stangen, zwei Laufbretter, Streben als Linien auf der vordersten Stange ----- */
-  const GX0 = 1.06, GX1 = 1.3, rohr = (x, y, h) => box(x - .014, y - .014, x + .014, y + .014, 0, h, MT), gz = z => z / 1.02;
-  const geruest = [rohr(GX0, -.5, 1.02), rohr(GX0, .06, 1.02), rohr(GX0, .62, 1.02), rohr(GX1, -.5, 1.02), rohr(GX1, .06, 1.02),
-    rohr(GX1, .62, 1.02).a(1, [[-39.5, gz(.44)], [-19.5, gz(.86)]], '#8C98A4', { w: .018, open: 1 }).a(1, [[-19.5, gz(.44)], [.5, gz(.86)]], '#8C98A4', { w: .018, open: 1 }).a(1, [[-39.5, gz(.62)], [.5, gz(.62)]], '#A6B1BC', { w: .016, open: 1, lod: 24 }),
-    box(GX0 + .02, -.54, GX1 - .02, .66, .4, .44, HOLZ), box(GX0 + .02, -.54, GX1 - .02, .66, .8, .84, HOLZ),
-    cyl(1.18, .5, .045, .84, .93, LATERNE, { n: 7, em: 1 }), cyl(1.18, .5, .06, .93, .955, DK, { n: 7 })];
+  /* ----- Traufe mit Leuchtband, darüber das Tonnendach aus vier Schichten mit Rippen, weissem Stirnrand und Oberlichtern ----- */
+  const ZR = .87, RA = 1.18, RB = .54, DV = YV - .02, DH = -1.01;
+  const traufe = leg(box(-RA, DH, RA, YV, ZT, ZR, WH)).a(V4, Q(0, .22, 1, .74), '#A08CE4', { em: '#34287A' });
+  const BO = [0, 19, 38, 56, 74].map(d => [RA * Math.cos(d * PI / 180), ZR + RB * Math.sin(d * PI / 180)]), DT = [], YM = (DV + DH) / 2;
+  for (let i = 0; i < 4; i++) { const [w0, z0] = BO[i], [w1, z1] = BO[i + 1], s = leg(S(R4(-w0, DH, w0, DV), R4(-w1, DH, w1, DV), z0, z1, DACH)), a = auf(s, [1, 3]); DT.push(s);
+    a([-.6, -.36, -.12, .12, .36, .6].map(d => re(YM + d - .012, z0, YM + d + .012, z1)), '#A08CE4', { lod: 20, em: '#120C26' });
+    if (i === 1 || i === 2) { const u = i === 1 ? mix(z0, z1, .3) : z0 - .006, v = i === 1 ? z1 : mix(z0, z1, .72), l = [-.48, 0, .48].map(d => [YM + d - .085, YM + d + .085]);
+      a(l.map(q => re(q[0] - .02, i === 1 ? u - .02 : u, q[1] + .02, i === 1 ? v : v + .02)), WEISS, { lod: 20, em: '#241C44' })(l.map(q => re(q[0], u, q[1], v)), '#BFE6FA', { em: '#7A4600' }); }
+    a([re(DV - .085, z0 - (i ? .006 : 0), DV, z1), re(DH, z0 - (i ? .006 : 0), DH + .085, z1)], WEISS, { em: '#262048' }); }
+  /* Bogen vorn: Blick unter das Dach, Binder, Lampen, Banner in den Farben der Stände. Pfosten laufen vom Glas darunter weiter. */
+  const bo = (a, b, n) => all(n + 1).map(i => [a * Math.cos(PI * i / n), ZR + b * Math.sin(PI * i / n)]), hoch = x => ZR + .455 * Math.sqrt(Math.max(0, 1 - x * x / 1.21));
+  const bogen = leg(box(-1.2, DV, 1.2, DV + .002, ZR, ZR + .6, LUFT, { em: NIX }));
+  auf(bogen, 2)([bo(1.2, .56, 24)], WEISS, { em: '#34305E' })([bo(1.1, .455, 22)], '#E3D0AC', { em: '#3E2404' })([bo(.9, .345, 18)], '#C9B189', { em: '#241400' })([bo(.84, .3, 18)], '#F0E2C6', { em: '#4A2C06' });
+  [[-.8, 0], [-.42, 1], [.42, 2], [.8, 5]].forEach(([x, k]) => auf(bogen, 2)([[[x - .075, hoch(x) - .06], [x + .075, hoch(x) - .06], [x + .075, ZR + .07], [x, ZR + .03], [x - .075, ZR + .07]]], ST[k][6], { em: ST[k][7] }));
+  auf(bogen, 2)([-.62, -.225, .225, .62].map(x => re(x - .013, ZR, x + .013, hoch(x))), WEISS);
+  auf(bogen, 2)([-.1, .1].map(x => all(8).map(i => [x + Math.cos(i * PI / 4) * .034, ZR + .25 + Math.sin(i * PI / 4) * .034])), '#FFFBEA', { em: '#D8A858' });
+  /* Bogen hinten: violette Wand, zwei Fenster, in der Mitte der Ventilator */
+  const bogenH = leg(box(-1.2, DH - .002, 1.2, DH, ZR, ZR + .6, LUFT, { em: NIX })), kr = (x, z, r, n) => all(n).map(i => [x + Math.cos((i + .5) * 2 * PI / n) * r, z + Math.sin((i + .5) * 2 * PI / n) * r]);
+  { const f = d => [[d * .32, ZR + .07], [d * .82, ZR + .07], [d * .76, ZR + .19], [d * .6, ZR + .29], [d * .32, ZR + .34]], g = d => [[d * .28, ZR + .035], [d * .88, ZR + .035], [d * .8, ZR + .21], [d * .62, ZR + .325], [d * .28, ZR + .385]];
+    auf(bogenH, 0)([bo(1.2, .56, 24)], WEISS, { em: '#262048' })([bo(1.1, .455, 22)], '#6A56B4')([g(-1), g(1)], WEISS)([f(-1), f(1)], '#1B2940', { em: WARM_EM })([-1, 1].map(d => re(d * .55 - .012, ZR + .07, d * .55 + .012, ZR + .31)), WEISS, { lod: 24 })
+      ([kr(0, ZR + .21, .19, 16)], '#D2DAE1')([kr(0, ZR + .21, .155, 16)], '#1D2731', { em: '#3A2A10' }); }
 
-  /* ----- davor ----- */
-  const latte = box(-.72, 1.38, .3, 1.42, .26, .37, WH); [.02, .22, .42, .62, .82].forEach(s => latte.a(2, F([[s, 0], [s + .1, 0], [s + .16, 1], [s + .06, 1]]), ROTB));
-  const bock = x => S(R4(x - .022, 1.29, x + .022, 1.5), R4(x - .022, 1.38, x + .022, 1.42), 0, .26, DK);
-  const vorn = [cyl(-.92, .74, .3, 0, .13, KIES, { n: 9, r1: .19 }), cyl(-.92, .74, .19, .13, .24, KIES, { n: 9, r1: .05 }), S(R4(-.86, .7, -.82, .74), R4(-.96, .56, -.93, .59), .2, .56, BR),
-    bock(-.58), bock(.16), latte,
-    /* Schubkarre: Wanne, Griffe, Rad */
-    S(R4(-.2, .88, .08, 1.04), R4(-.29, .82, .16, 1.1), .13, .29, GR2).a('T', R4(-.25, .86, .12, 1.06), '#8A6A3A'), box(-.54, .84, -.29, .87, .22, .25, DK), box(-.54, 1.05, -.29, 1.08, .22, .25, DK), box(.05, .93, .19, .99, 0, .13, DK).a(2, [[.5, .5]], '#8C98A4', { r: .028, lod: 26 }), box(-.3, .85, -.27, .88, 0, .13, DK), box(-.3, 1.04, -.27, 1.07, 0, .13, DK),
-    /* Bretterstapel */
-    box(.66, .92, 1.34, 1.2, 0, .1, HOLZ).a([1, 2], R4(0, 0, 1, .18), '#3B2616').a('T', [[.66, 1.06], [1.34, 1.06]], '#7D5533', { w: .013, open: 1, lod: 30 }), box(.7, .95, 1.36, 1.2, .1, .19, SD).a([1, 2], R4(0, 0, 1, .16), '#3B2616').a('T', [[.7, 1.07], [1.36, 1.07]], '#C2AA7C', { w: .013, open: 1, lod: 30 })];
+  /* ----- Firstlaterne: gläserner Aufsatz auf dem Scheitel, auf dem Deckel der Landeplatz der Ortsmarke ----- */
+  const ZF = BO[4][1], PY = -.215, ZL = ZF + .13;
+  const laterne = leg(box(-.22, PY - .62, .22, PY + .62, ZF, ZF + .1, WH)).a(V4, Q(.02, .12, .98, .9), '#BFE6FA', { em: '#7A4600' }).a([1, 3], viele([.17, .335, .5, .665, .83].map(s => Q(s - .012, 0, s + .012, 1))), WEISS, { lod: 24 });
+  const deckel = leg(box(-.28, PY - .68, .28, PY + .68, ZF + .1, ZL, VIO)).a('T', ngon(0, PY, .235, 18), WEISS, { em: '#5A3414' }).a('T', ngon(0, PY, .175, 18), '#7762C0', { em: '#2A1608' }).a('T', ngon(0, PY, .1, 14), WEISS, { em: '#6A3C16' });
+  /* Die Ortsmarke selbst zeichnet fx. Dieser Körper ist nie zu sehen (lod): Er gibt dem Schild die Höhe und der Marke den Schatten am Boden. */
+  const PH = .955, PZ = ZL + .012; leg(cyl(0, PY, .03, PZ, PZ + PH, LUFT, { n: 6, r1: .2, lod: 9999, em: NIX }));
 
-  /* Figur in der Art der Gäste vor dem Club. h: Hände links und rechts, vom Fusspunkt aus in Anteilen der Grösse s */
-  const figur = (g, p, s, h, em, TAU) => { const x = p[0], y = p[1], q = c => em ? '#000' : c, rund = (r, yy, c) => { g.fillStyle = q(c); g.beginPath(); g.arc(x, yy, r, 0, TAU); g.fill(); };
-    g.lineCap = 'round'; g.strokeStyle = q('#33405E'); g.lineWidth = s * .09; g.beginPath(); [-1, 1].forEach(k => { g.moveTo(x + k * s * .06, y - s * .2); g.lineTo(x + k * s * .065, y - s * .02); }); g.stroke();
-    g.strokeStyle = q('#FF8A1F'); g.lineWidth = s * .075; g.beginPath(); h.forEach((w, i) => { const k = i ? 1 : -1; g.moveTo(x + k * s * .13, y - s * .44); g.lineTo(x + w[0] * s, y + w[1] * s); }); g.stroke();
-    g.fillStyle = q('#FF8A1F'); g.beginPath(); if (g.roundRect) g.roundRect(x - s * .15, y - s * .5, s * .3, s * .33, s * .1); else g.rect(x - s * .15, y - s * .5, s * .3, s * .33); g.fill();
-    g.strokeStyle = em ? '#C9A24A' : '#FFF3B0'; g.lineWidth = s * .04; g.beginPath(); g.moveTo(x - s * .14, y - s * .3); g.lineTo(x + s * .14, y - s * .3); g.stroke();
-    rund(s * .17, y - s * .64, '#F2C7A2'); g.fillStyle = q('#FFD43B'); g.beginPath(); g.arc(x, y - s * .67, s * .19, Math.PI, TAU); g.closePath(); g.fill(); g.strokeStyle = q('#E0B010'); g.lineWidth = s * .04; g.beginPath(); g.moveTo(x - s * .23, y - s * .665); g.lineTo(x + s * .23, y - s * .665); g.stroke();
-    if (s > 22 && !em) { g.fillStyle = '#2B1D12'; g.beginPath(); g.arc(x - s * .06, y - s * .6, s * .022, 0, TAU); g.arc(x + s * .06, y - s * .6, s * .022, 0, TAU); g.fill(); } };
+  /* ----- Portal: zwei Pfeiler mit Lichtstreifen, darauf die Masten der Wimpel ----- */
+  const MX = 1.06, MY = YV + .08, MZ = 1.98;
+  const pfeiler = [-MX, MX].map(x => { const p = leg(box(x - .08, YV, x + .08, YV + .16, 0, 1.02, WH)).a([1, 2, 3], Q(.32, .08, .68, .92), '#C6B9EC', { em: '#43377E' }); leg(box(x - .105, YV, x + .105, YV + .185, 1.02, 1.065, VIO)); leg(cyl(x, MY, .018, 1.065, MZ, WH, { n: 5 })); leg(cyl(x, MY, .034, MZ, MZ + .05, ORANGE, { n: 7, em: '#8A3400' })); return p; });
+
+  /* ----- Vorplatz mit dem Weg zum Eingang ----- */
+  const platz = leg(S([[-1.2, YV], [1.3, YV], [1.3, 1.24], [1.08, 1.46], [-.98, 1.46], [-1.2, 1.24]], null, 0, .02, rp('#C4BCD6', '#D8D1E6', '#ECE7F5')));
+  platz.a('T', [[-1.04, .6], [1.04, .6], [1.24, 1.08], [-1.2, 1.08]], NIX, { em: '#160D02' }).a('T', [[-.9, .6], [.9, .6], [1.0, .86], [-.96, .86]], NIX, { em: '#221404' }).a('T', [[-.2, .6], [.2, .6], [.34, 1.3], [-.3, 1.3]], NIX, { em: '#342006' })
+    .a('T', [[-1.2, .89], [1.3, .89], [1.3, 1.18], [-1.2, 1.18]], '#D3CAE6', { w: .014, open: 1, lod: 28 }).a('T', [[.17, 1.45], [.1, 1.29], [0, 1.12], [0, .6]], ORANGE, { w: .055, open: 1, dash: [.1, .085], em: '#782800' });
+
+  /* ----- Tafel vorn links: der Hallenplan auf hellem Papier, oben ein Lichtbalken. tafel(x, y) rechnet Hallenmasse auf das Blatt um ----- */
+  const TB = { x0: -1.08, x1: -.2, y0: .985, y1: .895, z0: .4, z1: 1.02 }, blatt = (x, y) => [mix(TB.x0 + .06, TB.x1 - .06, (x + X) / (2 * X)), mix(TB.z0 + .055, TB.z1 - .055, (YV - y) / (YV - YH))];
+  leg(box(-1.0, .94, -.95, .98, .02, TB.z0, DK)); leg(box(-.33, .94, -.28, .98, .02, TB.z0, DK));
+  const tafel = leg(S(R4(TB.x0, TB.y0 - .04, TB.x1, TB.y0), R4(TB.x0, TB.y1 - .04, TB.x1, TB.y1), TB.z0, TB.z1, VIO)).a(0, viele([Q(.1, 0, .16, 1), Q(.84, 0, .9, 1)]), '#3E3078');
+  { const a = auf(tafel, 2), f = ([x0, y0, x1, y1]) => { const p = blatt(x0 - .05, y0 - .05), q = blatt(x1 + .05, y1 + .05); return re(p[0], q[1], q[0], p[1]); };
+    a([re(TB.x0 + .03, TB.z0 + .03, TB.x1 - .03, TB.z1 - .03)], '#FFFDF6', { em: '#33260C' }); const w = [[-.2, .6], [-X, .6], [-X, YH], [X, YH], [X, .6], [.2, .6]].map(q => blatt(q[0], q[1])); a(w, '#4A3B86', { w: .026, open: 1, em: '#000000' });
+    a([[[-.16, .6], [.16, .6], [.16, .02], [1.02, .02], [1.02, -.07], [.16, -.07], [.16, -.85], [-.16, -.85], [-.16, -.06], [-1.02, -.06], [-1.02, .03], [-.16, .03]].map(q => blatt(q[0], q[1]))], '#D3C5F0', { em: '#2A2036' });
+    ST.forEach(s => a([f(s)], s[6], { em: s[7] })); }
+  const balken = leg(box(TB.x0 - .01, TB.y1 - .06, TB.x1 + .01, TB.y1 + .03, TB.z1, TB.z1 + .04, LATERNE, { em: '#5E3E12', top2: '#FFF6DE' }));
+
+  /* ----- Tisch direkt davor: derselbe Plan als 3D-Modell. Beide stehen links, weil am Rechner rechts davon das Schild des Coiffeursalons schwebt. ----- */
+  const TI = { x0: -1.08, x1: -.2, y0: 1.0, y1: 1.44, z: .3 }, tisch = (x, y) => [mix(TI.x0 + .04, TI.x1 - .04, (x + X) / (2 * X)), mix(TI.y0 + .035, TI.y1 - .035, (y - YH) / (YV - YH))];
+  const fuss = leg(box(-.95, 1.08, -.33, 1.37, .02, .26, VIO)).a([1, 2, 3], Q(.08, .16, .92, .3), '#A08CE4', { em: '#4C3C94' }), platte = leg(box(TI.x0, TI.y0, TI.x1, TI.y1, .26, TI.z, WH));
+  { const w = [[-.2, .6], [-X, .6], [-X, YH], [X, YH], [X, .6], [.2, .6]].map(q => tisch(q[0], q[1])); platte.a('T', R4(TI.x0, TI.y0, TI.x1, TI.y1), NIX, { em: '#241A08' }).a('T', w, '#4A3B86', { w: .018, open: 1, em: '#000000' }); }
+  /* Die Klötzchen zeichnet fx: Sie liegen erst flach wie auf dem Papier und wachsen dann aus dem Plan. [x0, y0, x1, y1, Höhe, Farbreihe, Nachtton] */
+  const KLOTZ = ST.map(([x0, y0, x1, y1, h, R, , n]) => tisch(x0 - .03, y0 - .03).concat(tisch(x1 + .03, y1 + .03), [h * .46, R.c, n]));
+  const farb = (c, v) => { const u = Math.round(Math.max(0, Math.min(1.15, v)) * 10) / 10, a = c[u < 1 ? 0 : 1], b = c[u < 1 ? 1 : 2], f = u < 1 ? u : u - 1; return 'rgb(' + a.map((q, j) => Math.round(mix(q, b[j], f))).join(',') + ')'; };     /* schattiert wie der Zeichner */
+
+  /* ----- Sitzbank rechts auf dem Platz, Lehne zur Halle ----- */
+  const B0 = T.length; leg(box(.56, 1.13, .61, 1.27, .02, .15, DK)); leg(box(1.05, 1.13, 1.1, 1.27, .02, .15, DK));
+  leg(box(.5, 1.11, 1.16, 1.29, .15, .19, HOLZ)).a('T', [[.5, 1.21], [1.16, 1.21]], '#A97548', { w: .012, open: 1, lod: 30 }); leg(box(.5, 1.11, 1.16, 1.14, .19, .37, HOLZ)).a([0, 2], [[0, .5], [1, .5]], '#8A5E3C', { w: .014, open: 1, lod: 30 });
+  const bank = T.slice(B0);
+
+  /* ----- Buchs vor dem Glas, rechts ein Pflanztrog ----- */
+  [.44, .84].forEach(x => { leg(cyl(x, .8, .065, .02, .13, WH, { n: 8, r1: .085 })); leg(cyl(x, .8, .085, .13, .31, LAUB, { n: 8, r1: .055 })); });
+  leg(box(1.24, -.84, 1.4, .36, 0, .1, WH)).a([1, 2], Q(0, 0, 1, .3), '#7762C0'); leg(box(1.255, -.825, 1.385, .345, .1, .21, LAUB)).a('T', [[1.32, -.8], [1.32, .33]], '#6FC97F', { w: .04, open: 1, lod: 24 });
+
+  /* ----- Rückwand: Rolltor halb offen, Notausgang, Gitter ----- */
+  auf(hinten, 0)([re(-X, ZB, X, .12)], '#43357C')([re(-1.12, ZB, -1.05, ZT), re(1.05, ZB, 1.12, ZT)], WEISS)
+    ([re(-.38, ZB, .54, .74)], WEISS)([re(-.33, ZB, .49, .69)], '#4A3A20', { em: '#A87430' })([re(-.24, ZB, -.02, .24), re(-.2, .24, -.05, .34), re(.2, ZB, .4, .32), re(.1, ZB, .19, .15)], '#2A1F12', { em: '#2C1C08' })
+    ([re(-.33, .38, .49, .69)], '#D2DAE1', { em: '#1C2030' })([.43, .48, .53, .58, .63].map(z => re(-.33, z, .49, z + .012)), '#9AA6B4', { lod: 24, em: '#0A0C14' })([re(-.33, .365, .49, .4)], '#FFC72C', { em: '#5A440C' })(all(6).map(i => { const x = -.3 + i * .135; return [[x, .365], [x + .05, .365], [x + .075, .4], [x + .025, .4]]; }), '#1D2731', { lod: 24 })
+    ([re(-.9, ZB, -.58, .62)], WEISS)([re(-.87, ZB, -.61, .59)], '#8FA0B4')([re(-.85, .3, -.63, .33)], '#D4444F')([re(-.8, .4, -.68, .52)], '#1B2940', { em: WARM_EM, lod: 20 })
+    ([re(-.89, .65, -.59, .765)], '#1FA35C', { em: '#077A24' })([[[-.84, .7], [-.76, .7], [-.76, .675], [-.71, .7075], [-.76, .74], [-.76, .715], [-.84, .715]], re(-.68, .67, -.63, .745)], '#FFFFFF', { em: '#6FAE7C', lod: 26 })
+    ([re(.7, .42, .98, .68)], '#43357C')([.45, .5, .55, .6].map(z => re(.72, z, .96, z + .026)), '#A08CE4', { lod: 22 });
+  /* Lampe über dem Tor, Rampe, Palette mit Kartons */
+  leg(box(.02, -1.0, .14, YH, .755, .795, LATERNE, { em: '#B98238', top2: '#FFF6DE' }));
+  leg(box(-.42, -1.3, .58, YH - .02, 0, .05, CN)).a([0, 3], Q(0, 0, 1, 1), '#FFC72C').a(0, viele(all(8).map(i => Q(i / 8 + .02, 0, i / 8 + .075, 1))), '#1D2731', { lod: 22 }).a('T', R4(-.3, -1.2, .46, YH - .02), NIX, { em: '#2C1A05' });
+  leg(box(.68, -1.36, 1.04, -1.06, 0, .05, HOLZ)).a([0, 1, 3], viele([Q(.1, .1, .44, .6), Q(.56, .1, .9, .6)]), '#4A3324', { lod: 24 });
+  [[.7, -1.34, .88, -1.09, .05, .23], [.89, -1.33, 1.02, -1.1, .05, .17], [.72, -1.31, .87, -1.12, .23, .35]].forEach(([a, b, c, d, z0, z1]) => leg(box(a, b, c, d, z0, z1, KARTON)).a([0, 3], Q(.42, 0, .58, 1), '#EBD3AC', { lod: 24 }));
+
+  /* ----- linke Wand: Fenster mit Umrissen von Ständen, Lüftungskanal, Wagen mit Standwänden ----- */
+  { const f = [[-.5, -.2], [-.1, .2], [.3, .5]], u = .34, v = .7;
+    auf(links, 3)([re(-.89, ZB, .6, .12)], '#43357C')([re(.53, ZB, .6, ZT)], WEISS)(f.map(q => re(q[0] - .025, u - .025, q[1] + .025, v + .025)), WEISS)(f.map(q => re(q[0], u, q[1], v)), '#1B2940', { em: WARM_EM })
+      ([re(-.46, u, -.32, .5), re(-.3, u, -.23, .44), re(-.06, u, .06, .46), [[.1, u], [.17, u], [.17, .54], [.135, .58], [.1, .54]], re(.33, u, .45, .52)], '#3A2E66', { em: '#6A4316' })(f.map(q => re((q[0] + q[1]) / 2 - .01, u, (q[0] + q[1]) / 2 + .01, v)).concat(f.map(q => re(q[0], .56, q[1], .575))), WEISS, { lod: 26 }); }
+  leg(box(-1.32, -.86, -X, -.6, 0, .46, MT)).a([0, 3], viele([.2, .32, .44, .56, .68].map(h => Q(.16, h, .84, h + .06))), '#5E6B78', { lod: 22 }).a(3, [[.5, .87]], '#3DFF9A', { r: .02, on: 1 });
+  leg(S(R4(-1.32, -.86, -X, -.6), R4(-1.17, -.86, -X, -.6), .46, .64, MT));
+  leg(box(-1.4, -.06, -1.16, .5, .05, .09, DK)).a([0, 2, 3], [[0, .5], [1, .5]], '#4A5B6B', { w: .02, open: 1, lod: 26 });
+  [[-1.385, 0, .62], [-1.325, 3, .54], [-1.265, 2, .66]].forEach(([x, k, z], i) => { const b = leg(box(x, -.03, x + .04, .47, .09, z, ST[k][5])); if (!i) b.a(3, Q(.08, .08, .92, .92), '#FFF4E4', { em: '#2A2620' }).a(3, viele([Q(.16, .14, .5, .5), Q(.58, .14, .84, .66)]), '#E0655A', { em: '#3A120E' }).a(3, Q(.16, .6, .5, .78), '#F2B81C', { lod: 24 }); });
+  const wagen = T.slice(-4);
+
+  /* ----- Überdeckung für fx (wie in der Werft): Was fx zeichnet, liegt obenauf. ausser() schneidet weg, was vor dem Ding steht. klotz fasst Körper zu einem Hindernis
+     zusammen (Eckpunkte und Hüllquader), blick ist die Richtung zum Betrachter, hinter dieselbe Regel wie beim Zeichner. ----- */
+  const klotz = (...k) => { const p = []; k.forEach(s => { s.b.forEach(q => p.push([q[0], q[1], s.z0])); s.t.forEach(q => p.push([q[0], q[1], s.z1])); }); const m = (f, i) => Math[f](...p.map(q => q[i])); return { p, b: [m('min', 0), m('min', 1), m('max', 0), m('max', 1), m('min', 2), m('max', 2)] }; };
+  const blick = (H, o) => { const a = H.at(o, 0, 0, 0), b = H.at(o, 1, 0, 0), c = H.at(o, 0, 1, 0), h = a[1] - H.at(o, 0, 0, 1)[1], e = [-(c[0] - a[0]) * h, (b[0] - a[0]) * h, (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])], l = Math.hypot(e[0], e[1], e[2]) || 1; return e.map(v => v / l); };
+  const dahinter = (a, b, e) => (e[0] > 1e-4 && a[2] <= b[0]) || (e[0] < -1e-4 && a[0] >= b[2]) || (e[1] > 1e-4 && a[3] <= b[1]) || (e[1] < -1e-4 && a[1] >= b[3]) || a[5] <= b[4];
+  const huelle = l => { const p = l.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), kz = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), halb = q => { const r = []; for (const k of q) { while (r.length > 1 && kz(r[r.length - 2], r[r.length - 1], k) <= 0) r.pop(); r.push(k); } r.pop(); return r; }; return halb(p).concat(halb(p.reverse())); };
+  /* rahmen: Ausschnitt am Bildschirm um das Ding, damit jede Maske klein bleibt. Hindernisse, die ihn nicht berühren, kosten nichts. */
+  const rahmen = (H, o, d, m) => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const x of [d[0], d[2]]) for (const y of [d[1], d[3]]) for (const z of [d[4], d[5]]) { const q = H.at(o, x, y, z); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); } return [x0 - m, y0 - m, x1 + m, y1 + m]; };
+  const ausser = (g, H, o, e, ding, hind, m) => { const r = rahmen(H, o, ding, m); let da = false; for (const k of hind) { if (!dahinter(ding, k.b, e) || dahinter(k.b, ding, e)) continue; const b = rahmen(H, o, k.b, 0); if (b[0] > r[2] || b[2] < r[0] || b[1] > r[3] || b[3] < r[1]) continue;
+    if (!da) { da = true; g.beginPath(); g.rect(r[0], r[1], r[2] - r[0], r[3] - r[1]); g.clip(); } g.beginPath(); g.rect(r[0] - 2, r[1] - 2, r[2] - r[0] + 4, r[3] - r[1] + 4); huelle(k.p.map(q => H.at(o, q[0], q[1], q[2]))).forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.clip('evenodd'); } };
+  const HAUS = [klotz(boden, traufe, ...DT), klotz(laterne, deckel), klotz(pfeiler[0]), klotz(pfeiler[1])], KTAFEL = klotz(tafel, balken), KTISCH = klotz(platte, fuss), KWAGEN = klotz(...wagen), TOPF = T.filter(k => k.z1 === .31 && k.b.length === 8).map(k => klotz(k)), VORNE = [KTAFEL, KTISCH, HAUS[2], HAUS[3], klotz(...bank)].concat(TOPF);
+
+  /* ----- Umriss der Ortsmarke, Spitze bei (0, 0), Höhe 1: Kegel, der tangential in die Kugel läuft ----- */
+  const MR = .365, MC = 1 - MR, ML = Math.sqrt(MC * MC - MR * MR), MW = Math.atan2(ML * ML / MC - MC, MR * ML / MC), PROFIL = [[0, 0]].concat(all(12).map(i => { const a = mix(MW, PI / 2, i / 11); return [MR * Math.cos(a), MC + MR * Math.sin(a)]; }));
+  const FACH = [-1, -.8, -.3, .32, .8, 1], TON = ['#C9590A', '#E77412', '#FF8A1F', '#FF9E3C', '#FFB866'], TONN = ['#641A00', '#741F00', '#842600', '#8E2C00', '#963200'];
 
   return {
-    teile: kran.concat(bau, geruest, vorn),
+    teile: T,
     fx(g, o, sc, t, still, em, H) {
-      const at = (x, y, z) => H.at(o, x, y, z), poly = (p, c) => { g.beginPath(); p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fillStyle = c; g.fill(); };
-      /* Katze fährt am Ausleger, die Last hebt und senkt sich, pendelt und dreht langsam */
-      const kx = still ? .34 : .36 + .34 * Math.sin(t * .31), lz = still ? 1.3 : 1.3 + .26 * Math.sin(t * .47 + 1), pe = still ? 0 : Math.sin(t * 1.5) * .05, a = still ? .25 : .25 + .4 * Math.sin(t * .37), L = .4, co = Math.cos(a) * L, si = Math.sin(a) * L;
-      const oben = at(kx, CY, JZ), hx = kx + pe, hk = at(hx, CY, lz + .26), e1 = [hx - co, CY - si], e2 = [hx + co, CY + si];
-      if (!em) {
-        poly([at(kx - .08, CY + .075, JZ - .05), at(kx + .08, CY + .075, JZ - .05), at(kx + .08, CY + .075, JZ + .01), at(kx - .08, CY + .075, JZ + .01)], '#1D2731');
-        g.strokeStyle = '#3A4654'; g.lineWidth = Math.max(1, sc * .016); g.beginPath(); g.moveTo(oben[0], oben[1]); g.lineTo(hk[0], hk[1]); const s1 = at(e1[0] * .75 + hx * .25, e1[1] * .75 + CY * .25, lz + .07), s2 = at(e2[0] * .75 + hx * .25, e2[1] * .75 + CY * .25, lz + .07); g.lineTo(s1[0], s1[1]); g.moveTo(hk[0], hk[1]); g.lineTo(s2[0], s2[1]); g.stroke();
-        g.fillStyle = '#EBB12E'; g.beginPath(); g.arc(hk[0], hk[1], Math.max(1.4, sc * .035), 0, H.TAU); g.fill();
-        /* Balken: Vorderseite, Stirn, Oberseite */
-        const nx = -Math.sin(a) * .045, ny = Math.cos(a) * .045, q = (e, s, z) => at(e[0] + nx * s, e[1] + ny * s, z);
-        poly([q(e1, 1, lz), q(e2, 1, lz), q(e2, 1, lz + .08), q(e1, 1, lz + .08)], '#8A5E3C'); poly([q(e2, 1, lz), q(e2, -1, lz), q(e2, -1, lz + .08), q(e2, 1, lz + .08)], '#E3BC8C'); poly([q(e1, 1, lz + .08), q(e2, 1, lz + .08), q(e2, -1, lz + .08), q(e1, -1, lz + .08)], '#D2A273');
-      }
-      /* Arbeiter auf dem oberen Laufbrett weist die Last ein. Danach die Handläufe, die vor ihm liegen. */
-      { const p = at(1.18, .02, .845), z = Math.hypot(at(0, 0, 1)[0] - at(0, 0, 0)[0], at(0, 0, 1)[1] - at(0, 0, 0)[1]) / sc, s = sc * (z > .9 ? .72 : .86), w = still ? 0 : Math.sin(t * 2.6) * .07; figur(g, p, s, [[-.3, -.74 + w], [.24, -.6 - w]], em, H.TAU);
-        const a = at(1.3, -.5, 1.0), b = at(1.3, .62, 1.0); g.strokeStyle = em ? '#000' : '#A6B1BC'; g.lineWidth = Math.max(1, sc * .02); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
-      /* Warnlampe */
-      const an = still ? .7 : Math.pow(Math.max(0, Math.sin(t * 1.9)), 2), p = at(CX, CY, 2.97);
-      if (em) { H.glow(g, p[0], p[1], sc * .5, sc * .46, '255,92,92', .12 + .6 * an); g.globalAlpha = .25 + .75 * an; g.fillStyle = ROT; g.beginPath(); g.arc(p[0], p[1], Math.max(1.4, sc * .045), 0, H.TAU); g.fill(); g.globalAlpha = 1; const b = at(1.18, .5, .88); H.glow(g, b[0], b[1], sc * .4, sc * .36, '255,214,150', .45); }
-      else { g.globalAlpha = an; g.fillStyle = '#FF7A7A'; g.beginPath(); g.arc(p[0], p[1], Math.max(1.4, sc * .045), 0, H.TAU); g.fill(); g.globalAlpha = 1; }
+      const s4 = H.sicht ? H.sicht() : [false, true, true, false], [hi, re4, vo] = s4, ev = blick(H, o), P = (x, y, z) => H.at(o, x, y, z), n0 = P(0, 0, 0), hs = n0[1] - P(0, 0, 1)[1], zs = hs / sc;     /* s4: [hinten, rechts, vorn, links] zeigt zum Betrachter. hs: Pixel je Einheit Höhe */
+      const weg = (L, zu) => { g.beginPath(); L.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); if (zu !== 0) g.closePath(); }, fl = (L, f) => { weg(L); g.fillStyle = f; g.fill(); };
+      const frei = (ding, hind, fn) => { g.save(); ausser(g, H, o, ev, ding, hind, sc * .13); fn(); g.restore(); }, ez = f => f <= 0 ? 0 : f >= 1 ? 1 : f * f * (3 - 2 * f), rk = f => f <= 0 ? 0 : f >= 1 ? 1 : 1 + 2.4 * Math.pow(f - 1, 3) + 1.4 * Math.pow(f - 1, 2);
+      /* kleine Marke mit der Spitze am Bildschirmpunkt p, Höhe h in Pixeln */
+      const nadel = (p, h) => { fl(PROFIL.map(q => [p[0] + q[0] * h, p[1] - q[1] * h]).concat(PROFIL.slice(1).reverse().map(q => [p[0] - q[0] * h, p[1] - q[1] * h])), em ? '#782800' : '#FF7A0F'); g.fillStyle = em ? '#C9B8A0' : WEISS; g.beginPath(); g.arc(p[0], p[1] - MC * h, Math.max(.7, h * .16), 0, H.TAU); g.fill(); };
+
+      /* ----- Ablauf: Zwei Leute lösen sich ab, 13 Sekunden je Runde, um die Hälfte versetzt. u: Zeit in der eigenen Runde ----- */
+      const RUNDE = 13, LEUTE = [0, 1].map(i => { const q = (still ? 4.4 + 0 * i : t + 2.6) + i * RUNDE / 2, n = Math.floor(q / RUNDE); return { i, u: q - n * RUNDE, z: ZIEL[(n * 2 + i) % 4] }; });
+      let gross = 0; LEUTE.forEach(l => { if (!still && l.u > 7.1 && l.u < 7.8) gross = Math.sin((l.u - 7.1) / .7 * PI); });
+
+      /* Wimpel auf den Pfeilern: laufen spitz aus, fünf Stücke in einer Welle */
+      const w = still ? .6 : t, wimpel = (x, k) => { const N = 5, L = .5, h = .24, z0 = MZ - .03, a = [], b = []; for (let i = 0; i <= N; i++) { const f = i / N, d = Math.sin(f * 5 - w * 4.4 + k * 1.3) * .045 * f, xx = x + .02 + f * L, yy = MY + Math.sin(f * 4.2 - w * 4.4 + k * 1.3) * .08 * f; a.push(P(xx, yy, z0 + d - f * .07)); b.push(P(xx, yy, z0 + d - f * .07 - h * (1 - f * .92))); }
+        for (let i = 0; i < N; i++) H.quad(g, a[i], a[i + 1], b[i + 1], b[i], em ? '#443204' : Math.sin((i + .5) / N * 5 - w * 4.4 + k * 1.3) > 0 ? '#FFDC5E' : '#F2BE22'); };
+      const tief = (x, y) => P(x, y, 0)[1], pt = tief(0, PY); [-1, 1].forEach(d => { if (tief(d * MX, MY) <= pt) wimpel(d * MX, d); });
+
+      /* ----- Ortsmarke: hüpft sanft, beim Fund etwas höher, federt beim Aufsetzen. Sie zeigt immer zum Betrachter, darum liest man sie von jeder Seite. ----- */
+      { const takt = still ? 0 : t * .62 % 1, f = Math.min(1, takt / .58), sprung = 4 * f * (1 - f), hub = (.034 + .028 * gross) * sprung, st = takt > .58 ? .055 * Math.sin((takt - .58) / .42 * PI * 2) * (1 - (takt - .58) / .42) : 0,     /* ein Hüpfer alle 1.6 Sekunden, dann federt sie kurz nach */
+          p = P(0, PY, PZ + hub), hg = PH * hs * (1 + .25 * Math.max(0, 1 - zs)), h = hg * (1 - st), b = hg * (1 + st);     /* steil von oben gesehen schrumpft sie weniger als das Haus */
+        if (!em) { g.fillStyle = 'rgba(38,24,84,' + (.34 - .16 * sprung).toFixed(3) + ')'; H.ring(g, o, 0, PY, .12 + .05 * sprung, ZL, 12); g.fill(); }
+        else H.glow(g, p[0], p[1] - h * .55, h * .78, h * .72, '255,140,50', .3 + (still ? 0 : .06 * Math.sin(t * 1.7)));
+        for (let i = 0; i < 5; i++) { const a = FACH[i], c = FACH[i + 1], ton = (em ? TONN : TON)[i]; g.strokeStyle = ton; g.lineWidth = .8; fl(PROFIL.map(q => [p[0] + q[0] * c * b, p[1] - q[1] * h]).concat(PROFIL.slice().reverse().map(q => [p[0] + q[0] * a * b, p[1] - q[1] * h])), ton); if (!em) g.stroke(); }
+        const r = MR * .5 * h, y = p[1] - MC * h; g.fillStyle = em ? '#5A1E00' : '#B84E06'; g.beginPath(); g.arc(p[0] - r * .07, y - r * .07, r * 1.1, 0, H.TAU); g.fill(); g.fillStyle = em ? '#8C8474' : WEISS; g.beginPath(); g.arc(p[0], y, r, 0, H.TAU); g.fill(); }
+      [-1, 1].forEach(d => { if (tief(d * MX, MY) > pt) wimpel(d * MX, d); });
+
+      /* Ventilator im hinteren Bogen: dreht sich, nur von hinten zu sehen */
+      if (hi) { const c = [0, ZR + .21], q = (r, a) => P(c[0] + Math.cos(a) * r, DH - .004, c[1] + Math.sin(a) * r), a0 = still ? .4 : t * 2.2; for (let i = 0; i < 4; i++) { const a = a0 + i * PI / 2; fl([q(.02, a), q(.14, a - .1), q(.14, a + .55)], em ? '#1A1408' : '#8C98A4'); } const m = q(0, 0); g.fillStyle = em ? '#000000' : '#D2DAE1'; g.beginPath(); g.arc(m[0], m[1], Math.max(1, sc * .03), 0, H.TAU); g.fill(); }
+
+      /* ----- Weg und Marke auf der Tafel, die Marke auf dem Tisch, die Marke am Stand in der Halle ----- */
+      const auftafel = q => { const b = blatt(q[0], q[1]), f = (b[1] - TB.z0) / (TB.z1 - TB.z0); return P(b[0], mix(TB.y0, TB.y1, f) + .003, b[1]); };
+      let tischmarke = null;
+      LEUTE.forEach(l => { const u = l.u, k = ST[l.z[0]], mi = [(k[0] + k[2]) / 2, (k[1] + k[3]) / 2]; if (still && l.i) return;
+        if (u > 1.9 && u < 7.2) { const f = still ? 1 : ez((u - 1.9) / 1.3), da = still ? 1 : rk((u - 3.2) / .35), alp = still ? 1 : 1 - ez((u - 6.8) / .4);
+          if (vo) { const L = l.z[1], len = L.slice(1).map((q, i) => Math.hypot(q[0] - L[i][0], q[1] - L[i][1])), ges = len.reduce((a, b) => a + b, 0) * f, R = [auftafel(L[0])]; let r = ges; for (let i = 0; i < len.length && r > 0; i++) { const e = Math.min(1, r / len[i]); R.push(auftafel([mix(L[i][0], L[i + 1][0], e), mix(L[i][1], L[i + 1][1], e)])); r -= len[i]; }
+            g.globalAlpha = alp; if (R.length > 1) { g.strokeStyle = em ? '#782800' : '#FF7A0F'; g.lineWidth = Math.max(1.3, sc * .034); weg(R, 0); g.stroke(); } if (da > 0) nadel(auftafel(mi), sc * .24 * da); g.globalAlpha = 1; }
+          if (da > 0) tischmarke = [tisch(mi[0], mi[1]), TI.z + k[4] * .46 + .16 * (1 - Math.min(1, da)), alp]; }
+        if ((u > 7 && u < 11.4 || still) && (vo || re4)) { const da = still ? 1 : rk((u - 7) / .35), alp = still ? 1 : 1 - ez((u - 11) / .4), [hx, hy] = l.z[3] && ev[0] > ev[1] * .6 ? l.z[3] : l.z[2],
+          weit = Math.min(ev[1] > .01 ? (YV - hy) / ev[1] : 9, ev[0] > .01 ? (X - hx) / ev[0] : 9), frei2 = Math.max(0, Math.min(1, (ZT + .055 - (ZB + k[4] + .22 + weit * ev[2])) / .015)); if (!frei2) return; g.save();     /* frei2: Hat der Kopf der Marke unter dem Sturz Platz? Dem Blickstrahl bis zum Glas nach. */ { const p = P(hx, hy, ZB + k[4] + .06), m = sc * .36; g.beginPath(); g.rect(p[0] - m, p[1] - m, m * 2, m * 2); g.clip(); } ausser(g, H, o, ev, [hx - .04, hy - .04, hx + .04, hy + .04, ZB + k[4], ZB + k[4] + .3], VORNE, sc * .06); g.beginPath();
+          const fen = L => L.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); if (vo) { fen([P(-1.06, YV, .12), P(1.1, YV, .12), P(1.1, YV, ZT), P(-1.06, YV, ZT)]); g.closePath(); } if (re4) { fen([P(X, .6, .12), P(X, -.89, .12), P(X, -.89, ZT), P(X, .6, ZT)]); g.closePath(); } g.clip();
+          g.globalAlpha = alp * frei2; const p = P(hx, hy, ZB + k[4] + (still ? 0 : .012 + .012 * Math.sin(t * 4)) + .08 * (1 - Math.min(1, da))); if (em) H.glow(g, p[0], p[1], sc * .32, sc * .28, '255,170,80', .22); nadel(p, hs * .21); g.restore(); g.globalAlpha = 1; } });
+
+      /* ----- Besucher von hinten gesehen: kommen über den Platz, suchen auf der Tafel, gehen dem Weg nach hinein ----- */
+      const s = sc * (zs > .9 ? .72 : .8), KLEID = [{ jacke: '#2F9E8A', hose: '#33405E', haar: '#5A3A22', tasche: '#FFC72C' }, { jacke: '#E0655A', hose: '#3A3350', haar: '#2B1D12', tasche: '#3F86DC' }];
+      /* 3D-Modell auf dem Tisch: Sobald jemand auf der Tafel sucht, sinken die Klötzchen flach ins Blatt und wachsen eins nach dem andern wieder heraus */
+      const modell = () => frei([TI.x0, TI.y0, TI.x1, TI.y1, TI.z, TI.z + .42], HAUS.concat([KTAFEL]), () => { const v = still ? 0 : Math.min(...LEUTE.map(l => l.u)), bx = (P(1, 0, 0)[0] - n0[0]) / sc, by = (P(0, 1, 0)[0] - n0[0]) / sc, tr = ev[0] >= 0 ? 1 : 0, tv = ev[1] >= 0 ? 1 : 0;
+        KLOTZ.map((k, i) => [k, i, (k[0] + k[2]) * ev[0] + (k[1] + k[3]) * ev[1]]).sort((a, b) => a[2] - b[2]).forEach(([[x0, y0, x1, y1, h, c, n], i]) => { const f = v < 1.3 ? 1 : v < 1.7 ? 1 - ez((v - 1.3) / .4) : rk((v - 1.95 - i * .15) / .5), z = TI.z + .006 + (h - .006) * f, xs = tr ? x1 : x0, yv = tv ? y1 : y0;
+          if (f > .02) { H.quad(g, P(xs, y0, TI.z), P(xs, y1, TI.z), P(xs, y1, z), P(xs, y0, z), em ? '#000000' : farb(c, .5 + 1.1 * (tr ? bx : -bx))); H.quad(g, P(x0, yv, TI.z), P(x1, yv, TI.z), P(x1, yv, z), P(x0, yv, z), em ? '#000000' : farb(c, .5 + 1.1 * (tv ? by : -by))); }
+          H.quad(g, P(x0, y0, z), P(x1, y0, z), P(x1, y1, z), P(x0, y1, z), em ? n : 'rgb(' + c[2].join(',') + ')'); });
+        if (tischmarke) { g.globalAlpha = tischmarke[2]; nadel(P(tischmarke[0][0], tischmarke[0][1], tischmarke[1]), hs * .26); g.globalAlpha = 1; } });
+      const wo = l => { const u = l.u; if (still) return l.i ? null : [.02, 1.08]; if (u < 1.7) return [mix(.15, .03, u / 1.7), mix(1.46, 1.08, ez(u / 1.7))]; if (u < 5.6) return [.03, 1.08]; const f = (u - 5.6) / 1.7; return f < 1 ? [mix(.03, 0, f), mix(1.08, .34, f)] : null; };     /* Ort der Person auf dem Platz */
+      const person = (l, [x, y]) => { const u = l.u, geht = !still && (u < 1.7 || u > 5.6), alp = still ? 1 : u < 1 ? ez(u / .5) : y > .54 ? 1 : ez((y - .4) / .14);
+        if (alp <= 0) return; const drin = y < YV; if (drin && !vo) return;
+        frei([x - .1, y - .06, x + .1, y + .06, .02, .7], drin ? VORNE : HAUS.slice(0, 2).concat(VORNE), () => { if (drin) { weg([P(-.2, YV, .02), P(.2, YV, .02), P(.2, YV, .69), P(-.2, YV, .69)]); g.clip(); }
+          g.globalAlpha = alp; const p = P(x, y, .02), ph = geht ? u * 9 : 0, X0 = p[0], Y0 = p[1] - (geht ? Math.abs(Math.sin(ph)) * s * .018 : 0), c = KLEID[l.i], q = f => em ? '#000000' : f, heb = d => geht ? Math.max(0, d * Math.sin(ph)) * s * .07 : 0;
+          const zurSeite = ev[1] > -.05, blickL = geht ? 0 : P(-.65, 1.05, 0)[0] < p[0] ? -1 : 1;     /* am Plan wendet sich die Person zur Tafel */
+          if (!em) { g.fillStyle = 'rgba(44,32,84,.2)'; g.beginPath(); g.ellipse(p[0], p[1], s * .19, s * .06, 0, 0, H.TAU); g.fill(); }
+          g.lineCap = 'round'; g.strokeStyle = q(c.hose); g.lineWidth = s * .105; g.beginPath(); [-1, 1].forEach(d => { g.moveTo(X0 + d * s * .065, Y0 - s * .2); g.lineTo(X0 + d * s * .07, p[1] - s * .045 - heb(d)); }); g.stroke();
+          g.strokeStyle = q(c.jacke); g.lineWidth = s * .08; g.beginPath(); [-1, 1].forEach(d => { const sw = geht ? d * Math.sin(ph) * s * .05 : 0, zeigt = d === blickL; g.moveTo(X0 + d * s * .14, Y0 - s * .43); if (zeigt) g.lineTo(X0 + d * s * .32, Y0 - s * (.5 + (still ? 0 : .03 * Math.sin(t * 3)))); else g.lineTo(X0 + d * s * .19, Y0 - s * .25 + sw); }); g.stroke();
+          g.fillStyle = q(c.jacke); g.beginPath(); if (g.roundRect) g.roundRect(X0 - s * .16, Y0 - s * .5, s * .32, s * .34, s * .1); else g.rect(X0 - s * .16, Y0 - s * .5, s * .32, s * .34); g.fill();
+          if (zurSeite) { g.fillStyle = q(c.tasche); g.beginPath(); if (g.roundRect) g.roundRect(X0 - s * .1, Y0 - s * .45, s * .2, s * .24, s * .06); else g.rect(X0 - s * .1, Y0 - s * .45, s * .2, s * .24); g.fill(); }
+          const kx = X0 + blickL * s * .02, ky = Y0 - s * .64; g.fillStyle = q('#F2C7A2'); g.beginPath(); g.arc(kx, ky, s * .165, 0, H.TAU); g.fill(); g.fillStyle = q(c.haar); g.beginPath(); if (zurSeite) g.arc(kx - blickL * s * .035, ky - s * .015, s * .17, blickL < 0 ? -.75 * PI : blickL ? .38 * PI : -1.24 * PI, blickL < 0 ? .62 * PI : blickL ? 1.75 * PI : .24 * PI); else g.arc(kx, ky - s * .03, s * .175, PI * 1.02, PI * 1.98); g.closePath(); g.fill();
+          if (!zurSeite && !em && s > 22) { g.fillStyle = '#2B1D12'; g.beginPath(); [-.06, .06].forEach(d => { g.moveTo(kx + (d + .022) * s, ky + s * .02); g.arc(kx + d * s, ky + s * .02, s * .022, 0, H.TAU); }); g.fill(); }
+          g.globalAlpha = 1; }); };
+      /* von hinten nach vorn: wer weiter weg ist, zuerst */
+      LEUTE.map(l => { const q = wo(l); return q ? [tief(q[0], q[1]), () => person(l, q)] : null; }).concat([[tief(-.64, 1.22), modell]]).filter(Boolean).sort((a, b) => a[0] - b[0]).forEach(q => q[1]());
+
+      /* ----- Licht der Nacht: jede Wand nur, wenn sie zu sehen ist ----- */
+      if (em) { const gl = (x, y, z, a, b, c, d) => { const p = P(x, y, z); H.glow(g, p[0], p[1], sc * a, sc * b, c, d); };
+        if (vo) { gl(0, YV, .42, .95, .5, '255,196,120', .1); gl(-.64, .93, 1.04, .55, .3, '255,220,160', .14); }
+        if (re4) gl(X, -.15, .4, .7, .45, '255,196,120', .07);
+        if (hi) { gl(.08, YH - .05, .76, .42, .34, '255,214,150', .16); gl(-.74, YH - .02, .7, .26, .22, '60,255,110', .2); }
+        if (s4[3]) gl(-X, 0, .52, .6, .36, '255,199,102', .16); }
     },
-    licht: [[1.2, .75, 1.0, '255,214,150', .42], [.2, .1, .9, '255,214,150', .3], [-.5, 1.0, .9, '255,214,150', .22]]
+    licht: [[.05, 1.0, 1.15, '255,214,150', .5], [1.3, -.2, .9, '255,214,150', .38], [.08, -1.25, .8, '255,214,150', .42], [-1.35, .1, .7, '255,214,150', .3]]
   };
 });
     }
@@ -11997,13 +12429,14 @@ HAFEN.modell('bauplatz', K => {
                                                                                                           Hafenbüro  Werft */
     const INSEL = [
       { id: 'h-werft', m: 'werft', w: [1, 1], n: [1, 3], demo: 'vorher-nachher', act: 'look', ver: [[0, 0], [0, 0]] },
-      { id: 'h-coiffeur', m: 'coiffeur', w: [1, 0], n: [1, 1], demo: 'terminbuchung', act: 'check', ver: [[0, 0], [0, 0]] },
-      { id: 'h-beiz', m: 'beiz', w: [-1, 1], n: [0, 1], demo: 'tagesmenue', act: 'idle', ver: [[0, 0], [0, 0]] },
+      { id: 'h-coiffeur', m: 'coiffeur', w: [1, 0], n: [1, 1], demo: 'terminbuchung', act: 'check', ver: [[.3, .3], [0, 0]] }, /* breit etwas nach rechts unten: Das Schild deckt sonst den Eingang der Messehalle dahinter */
+      { id: 'h-beiz', m: 'beiz', w: [-1, 1], n: [0, 1], demo: 'tagesmenue', act: 'idle', ver: [[0, 0], [0, .5]] }, /* schmal tiefer: Das Schild deckt sonst die Front der Messehalle dahinter */
       { id: 'h-werkstatt', m: 'werkstatt', w: [1, -1], n: [1, -1], demo: 'konfigurator', act: 'think', ver: [[0, 0], [0, 0]] },
       { id: 'h-buero', m: 'buero', w: [-1, -1], n: [0, -1], demo: 'anfrage-offerte', act: 'check', ver: [[0, 0], [0, 0]] },
+      { id: 'h-messe', m: 'messehalle', w: [0, -1], n: [0, 0], demo: 'lageplan-3d', act: 'look', ver: [[.19, 0], [.95, .55]] }, /* seit 27.12.2026 auf dem Feld des früheren Bauplatzes. Schild breit mittig über der Ortsmarke, schmal rechts daneben: So bleibt das Büro dahinter frei */
       { id: 'h-anfrage', m: 'hafenbuero', w: [0, 1], n: [0, 3], anfrage: 1, act: 'think', ver: [[0, 0], [0, 0]] },
       { id: 'h-boot', m: 'boot', frei: 1, zurueck: 1, ver: [[0, .75], [0, .85]] }]; /* das Schild der Fähre steht neben ihr über dem Wasser */
-    const BAU = { w: [0, -1], n: [0, 0] }, WIESE = { w: [-1, 0], n: [1, 0] }, PLATZ = { w: [0, 0], n: [0, 2] }, GARTEN = { n: [1, 2] };
+    const WIESE = { w: [-1, 0], n: [1, 0] }, PLATZ = { w: [0, 0], n: [0, 2] }, GARTEN = { n: [1, 2] };
     const DEMOS = INSEL.filter(p => p.demo).map(p => p.demo);
     /* alte Adressen aus der ersten Fassung (Auftragsblätter): #auftraege/<kurz> */
     const ALT = { maler: 'anfrage-offerte', holzbau: 'konfigurator', gasthaus: 'vorher-nachher', coiffeur: 'terminbuchung', wirtschaft: 'tagesmenue' };
@@ -12036,7 +12469,6 @@ HAFEN.modell('bauplatz', K => {
         boot.weit = 5.6; boot.heim = [boot.u, boot.v]; HAFENORT.ob = boot; HAFENORT.c = boot.heim; return; }
       river = null; roads = [];
       const feld = (w, n) => wide ? w : n;
-      { const p = slab(feld(BAU.w, BAU.n)); putM('bauplatz', p[0], p[1], 0, {}); }
       /* Felder ohne Schild. Hohes steht hinten, die vordere rechte Ecke (breit) und das mittlere Band (schmal) bleiben niedrig: Dort schwebt das Schild des Hauses davor. */
       { const p = slab(feld(WIESE.w, WIESE.n), 'camp'); put('fir', p[0] - .95, p[1] - 1.0); put('tree', p[0] + .05, p[1] - 1.05); put('fir', p[0] + 1.0, p[1] - .95); put('bush', p[0] - 1.1, p[1] - .05); put('bench', p[0] - .55, p[1] + 1.12); put('bush', p[0] + 1.15, p[1] - .1); }
       { const p = slab(feld(PLATZ.w, PLATZ.n)); put('pond', p[0] - .1, p[1] - .2); put('tree', p[0] - 1.05, p[1] - 1.05); put('tree', p[0] + 1.05, p[1] - 1.05); put('bench', p[0] - .6, p[1] + 1.15); put('bush', p[0] + 1.15, p[1] + .05); put('bush', p[0] - 1.15, p[1] + .1); }
@@ -12067,8 +12499,8 @@ HAFEN.modell('bauplatz', K => {
     const mixc = (a, b, f) => 'rgb(' + a.map((x, i) => Math.round(x + (b[i] - x) * f)).join(',') + ')';
     const WELLEN = Array.from({ length: 46 }, (_, i) => { const h = Math.sin(i * 12.9898) * 43758.5453, r = h - Math.floor(h), h2 = Math.sin(i * 78.233) * 43758.5453, r2 = h2 - Math.floor(h2); return [r, r2, .5 + r2 * .8, r * TAU]; });
     o.meer = (t, sc, still, nf) => {
-      const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, mixc([126, 198, 233], [58, 84, 112], nf)); g.addColorStop(1, mixc([94, 174, 219], [68, 100, 128], nf)); c.fillStyle = g; c.fillRect(0, 0, W, H);
-      if (!slabs.length) return;
+      const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, mixc([126, 198, 233], [58, 84, 112], nf)); g.addColorStop(1, mixc([94, 174, 219], [68, 100, 128], nf)); if (TEMPO.tb < 2 && !TEMPO.hgd) { c.fillStyle = g; c.fillRect(0, 0, W, H); TEMPO.grundAuf(); }
+      if (!slabs.length) return; if (TEMPO.schnittA()) return; /* tempo16: Aufnahme, der bewegte Teil folgt nach den Schatten */
       let u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9; for (const s of slabs) { u0 = Math.min(u0, s.u); u1 = Math.max(u1, s.u); v0 = Math.min(v0, s.v); v1 = Math.max(v1, s.v); }
       /* Wellen: kurze helle Striche, die langsam ziehen und kommen und gehen (wie im Fluss der Stadt) */
       const A = 9, su = u1 - u0 + 2 * A, sv = v1 - v0 + 2 * A; c.lineWidth = Math.max(1, sc * .032);
