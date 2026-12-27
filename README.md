@@ -99,13 +99,24 @@ Der Campus liegt jenseits eines Flusses, getrennt von den eigenen Projekten: bre
 Besucher können über die Seite ein Projekt anfragen. Dazu gehören vier Stellen:
 
 - **Abschnitt `#angebot` im Blatt:** drei Leistungen mit Projekten als Beleg (Websites und Landingpages, Apps für iOS und Android, Automationen und Skripte), ein offenes Feld «Etwas anderes?», der Ablauf in drei Schritten und der Knopf «Projekt anfragen». Quelle: Teil `@angebot` in `srcx/explore.html`, Stil ab «Angebot» in `srcx/explore.css`.
-- **Knopf «Projekt anfragen»:** öffnet das E-Mail-Programm mit einer Vorlage (Betreff und Stichworte) an `contact@marius-koenig.ch`. Die Vorlage steht je Sprache im `href` des Knopfs (URL-kodiert). Daneben «Adresse kopieren». Es gibt kein Formular und keinen fremden Dienst.
+- **Knopf «Projekt anfragen»:** öffnet das E-Mail-Programm mit einer Vorlage (Betreff und Stichworte) an `contact@marius-koenig.ch`. Die Vorlage steht je Sprache im `href` des Knopfs (URL-kodiert). Daneben «Adresse kopieren». Es gibt kein Formular.
 - **Werkstatt in der Stadt:** Modell `M.work`, Zeile `angebot` in `PL` mit `sheet: 'angebot'`. Ein Ort mit `sheet` hat keine Projektseite: Seine Karte nimmt den Text aus `[data-xw-pitch]` und öffnet den genannten Abschnitt im Blatt.
 - **Einstieg und Navigation:** Knopf «Projekt anfragen» beim Namen, Eintrag «Angebot» in der Kopfzeile und im Blatt. Auf schmalen Handys zeigt die Kopfzeile Profil, Angebot und Kontakt, unter 344 Pixel nur Angebot und Kontakt.
 
 **Die Adresse muss funktionieren, bevor die Seite live geht.** `contact@marius-koenig.ch` steht auch im Abschnitt Kontakt und im Profil. Ändert sie sich, an allen Stellen ersetzen (Suche nach `contact@`).
 
 **Preise** stehen keine auf der Seite. Für spätere Preisklassen je Leistung eine Zeile `<p class="ag-price">` in das jeweilige `<li class="ag-item">` setzen (Deutsch und Englisch), der Stil dafür ist vorhanden.
+
+## Besuche zählen
+
+`zaehler.js` lädt Umami Cloud (Auswertung auf cloud.umami.is). Gezählt wird nur auf marius-koenig.ch, ohne Cookies, und nicht in den Demos, die der Vorführraum einbettet.
+
+- **Aufrufe:** Jedes Projekt und jeder Abschnitt (`/#partyup`, `/#angebot`, `/#hafen/<demo>`) zählt pro Aufruf der Seite einmal.
+- **Klicks:** «E-Mail geklickt», «Adresse kopiert», «Link nach aussen».
+- **Herkunft:** Links mit `?utm_source=…&utm_medium=…` verteilen. Die Angabe geht nur mit dem ersten Aufruf mit und verschwindet danach aus der Adresszeile. `marius-koenig.ch/hafen` zählt ohne eigene Angabe als `kurzlink-hafen`.
+- **Eigene Besuche ausschliessen:** Fusszeile, «Datenschutz», «Meine Besuche nicht zählen» (gilt pro Browser).
+
+Ändert sich, was gezählt wird, muss der Datenschutzhinweis in der Fusszeile nachgezogen werden.
 
 ## PartyUp
 

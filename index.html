@@ -533,6 +533,7 @@ html.city-on.hf-insel[data-night] .welt.is-wide.is-over{background:#1C2C64}
 .xw .xw-card{transition:opacity .22s}
 .xw-frame.is-fahrt~.xw-card{opacity:0;pointer-events:none}
 </style>
+<script defer src="zaehler.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -4630,6 +4631,11 @@ WHERE NOT EXISTS (
 .foot{padding-block:28px 12px;border-top:1px solid var(--hair);color:var(--ink2);font-size:.88rem}
 .foot-in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 .foot p{max-width:70ch}
+.foot-ds{flex-basis:100%}
+.foot-ds summary{cursor:pointer;width:max-content;padding-block:6px;text-decoration:underline;text-underline-offset:3px}
+.foot-ds p{margin-top:.8em}
+.foot-ds a{color:inherit}
+.foot-ds [hidden]{display:none}
 
 /* ---------- Design-Umschalter (Werkzeug zum Auswählen, bewusst neutral gestaltet) ---------- */
 .dock{position:fixed;left:50%;bottom:14px;translate:-50% 0;z-index:60;display:flex;align-items:center;gap:3px;max-width:calc(100vw - 16px);padding:5px;border-radius:999px;background:#15171c;color:#fff;font:500 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.24),0 10px 30px rgba(0,0,0,.38);transition:opacity .25s ease}
@@ -4820,8 +4826,16 @@ WHERE NOT EXISTS (
 <footer class="foot wrap" data-bg>
   <div class="foot-in">
     <p>© 2026 Marius König</p>
-    <p lang="de">Gebaut ohne Framework und ohne Tracking: eine HTML-Datei mit CSS und JavaScript, Schriften lokal eingebunden. Die Stadt zeichnet ein eigener kleiner Renderer auf einer Zeichenfläche, ohne 3D-Bibliothek. Konzept und Inhalte von mir, Umsetzung zusammen mit Claude, einem KI-Assistenten.</p>
-    <p lang="en">Built without a framework and without tracking: one HTML file with CSS and JavaScript, fonts self-hosted. The city is drawn by a small renderer of its own on a canvas, without a 3D library. Concept and content are mine, built together with Claude, an AI assistant.</p>
+    <p lang="de">Gebaut ohne Framework: eine HTML-Datei mit CSS und JavaScript, Schriften lokal eingebunden, Besuche ohne Cookies gezählt. Die Stadt zeichnet ein eigener kleiner Renderer auf einer Zeichenfläche, ohne 3D-Bibliothek. Konzept und Inhalte von mir, Umsetzung zusammen mit Claude, einem KI-Assistenten.</p>
+    <p lang="en">Built without a framework: one HTML file with CSS and JavaScript, fonts self-hosted, visits counted without cookies. The city is drawn by a small renderer of its own on a canvas, without a 3D library. Concept and content are mine, built together with Claude, an AI assistant.</p>
+    <details class="foot-ds" id="datenschutz">
+      <summary><span lang="de">Datenschutz</span><span lang="en">Privacy</span></summary>
+      <p lang="de">Ich zähle, wie oft meine Seite besucht wird, woher die Besuche kommen und was angeklickt wird. Dafür nutze ich Umami Cloud von Umami Software, Inc. Das geht ohne Cookies. Festgehalten werden der aufgerufene Bereich, die verweisende Seite, Browser, Gerätetyp, Bildschirmgrösse, Sprache und ungefährer Standort. Die IP-Adresse wird dafür kurz verarbeitet, in der Statistik steht sie nicht.</p>
+      <p lang="en">I count how often my site is visited, where visits come from and what gets clicked. For this I use Umami Cloud by Umami Software, Inc. It works without cookies. Recorded are the section viewed, the referring page, browser, device type, screen size, language and approximate location. The IP address is processed briefly for this and does not appear in the statistics.</p>
+      <p lang="de">Die Seite liegt bei GitHub Pages (GitHub, Inc.). GitHub protokolliert beim Aufruf die IP-Adresse aus Sicherheitsgründen. Bei beiden Diensten können Daten in den USA verarbeitet werden. Einstellungen wie Tag oder Nacht bleiben in deinem Browser. Schreibst du mir, brauche ich deine Angaben, um dir zu antworten. Verantwortlich bin ich, Marius König, <a href="mailto:contact@marius-koenig.ch">contact@marius-koenig.ch</a>.</p>
+      <p lang="en">The site is hosted on GitHub Pages (GitHub, Inc.). GitHub logs the IP address on each visit for security reasons. Both services may process data in the USA. Settings such as day or night stay in your browser. If you write to me, I use your details to reply. I, Marius König, am responsible: <a href="mailto:contact@marius-koenig.ch">contact@marius-koenig.ch</a>.</p>
+      <p><button type="button" class="btn" data-zaehlen><span data-z="an"><span lang="de">Meine Besuche nicht zählen</span><span lang="en">Do not count my visits</span></span><span data-z="aus" hidden><span lang="de">Wird nicht gezählt. Wieder zählen</span><span lang="en">Not counted. Count again</span></span></button></p>
+    </details>
   </div>
 </footer>
 
