@@ -9267,7 +9267,7 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
 
   /* Figuren der Welt (Marius und Noxi): srcx/world.js füllt diese Stellen. plan nach dem Stadtplan, step vor dem Sortieren, draw je Figur, over zuletzt,
      pick für Zeiger und Finger, pins für die unsichtbaren Knöpfe, busy, solange eine Figur gerade reagiert. */
-  const FIG = { plan() {}, step() {}, draw() {}, over() {}, pick() { return null; }, pins() {}, busy() { return false; }, hover() {}, click() {}, show() { return false; }, away() {}, near() {}, sil() {}, face() {} };
+  const FIG = { plan() {}, step() {}, draw() {}, over() {}, pick() { return null; }, pins() {}, busy() { return false; }, hover() {}, click() {}, show() { return false; }, wer() { return null; }, away() {}, near() {}, sil() {}, face() {} };
   const TR = { on: false, nah: false, start() {}, ende() {}, redet: () => false, klick() {}, rahmen() {}, wieder() {}, wahl: () => null }; /* Führung: siehe Abschnitt «Führung» */
   const LIFE = { plan() {}, fit() {}, step() { return 0; }, sky() {}, draw() {}, over() {}, night() {}, busy() { return false; }, pace() {} };
   let wide = true, V = VW, th = VW.th, B = basisOf(VW, VW.th), EV = evOf(B), W = 0, H = 0, dpr = 1, slabs = [], objs = [], roads = [], river = null, bounds = null, box0 = null, sh = [0, 0], shN = 0;
@@ -10082,7 +10082,21 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
     $('[data-xw-go]', card1).dataset.xwGo = id;
     $$('[data-xw-more]', card1).forEach(a => { a.hidden = a.dataset.xwMore !== id; }); /* zweiter Verweis neben dem Knopf, nur beim genannten Ort (Werkstatt: «Zur Angebotsinsel») */
   }
-  function setHover(id) { if (hover === id) return; hover = id; frame.classList.toggle('is-over', !!id); if (id) show(id); wake(); }
+  /* Maus über einem Gebäude: Es leuchtet sofort, die Karte wechselt überlegter. Sonst käme man nie bis zu ihren Knöpfen, ohne unterwegs andere Gebäude zu streifen.
+     - Ist eine Figur angeklickt (Steckbrief, Noxi), bleibt ihre Karte, bis sie geschlossen wird (Kreuz, Esc, Klick auf freien Boden).
+     - Sonst wechselt die Karte nach RUHE Millisekunden, aber nicht, solange sich die Maus auf die Karte zubewegt (zurKarte).
+     Der Fokus per Tastatur zeigt die Karte weiterhin sofort (setHover ohne maus). */
+  const RUHE = 130, spur = []; let wechsel = 0;
+  const zurKarte = () => { const b = spur[spur.length - 1]; if (!b || performance.now() - b[2] > RUHE) return false; /* schon so lange keine Bewegung mehr: Die Maus steht */
+    while (b[2] - spur[0][2] > 170 && spur.length > 2) spur.shift(); const a = spur[0], dx = b[0] - a[0], dy = b[1] - a[1]; if (Math.hypot(dx, dy) < 6) return false; /* steht praktisch still */
+    const k = card.getBoundingClientRect(), w0 = Math.atan2(dy, dx), x0 = k.left - 16, x1 = k.right + 16, y0 = k.top - 16, y1 = k.bottom + 16;
+    for (const w of [0, -.22, .22]) { const ux = Math.cos(w0 + w) || 1e-9, uy = Math.sin(w0 + w) || 1e-9, p = (x0 - b[0]) / ux, q = (x1 - b[0]) / ux, u = (y0 - b[1]) / uy, v = (y1 - b[1]) / uy; if (Math.min(Math.max(p, q), Math.max(u, v)) >= Math.max(0, Math.min(p, q), Math.min(u, v))) return true; } /* trifft die Richtung (oder knapp daneben) die Karte? */
+    return false; };
+  const karteBald = () => { clearTimeout(wechsel); wechsel = 0; if (!hover || hover === shown) return;
+    wechsel = setTimeout(() => { const ich = wechsel; requestAnimationFrame(() => { if (wechsel !== ich) return; wechsel = 0; /* erst im nächsten Bild entscheiden: Stockt der Rechner, sind bis dahin auch die wartenden Mausbewegungen angekommen */
+      if (!hover || hover === shown || TR.on || busy || !state.city || FIG.wer()) return; if (zurKarte()) { karteBald(); return; } show(hover); }); }, RUHE); };
+  function setHover(id, maus) { if (hover === id) return; hover = id; frame.classList.toggle('is-over', !!id); if (maus) karteBald(); else { clearTimeout(wechsel); wechsel = 0; if (id) show(id); } wake(); }
+  card.addEventListener('pointerenter', ev => { if (ev.pointerType !== 'mouse' || TR.on || busy) return; clearTimeout(wechsel); wechsel = 0; const id = by[shown] ? shown : null; if (hover !== id) { hover = id; frame.classList.toggle('is-over', !!id); wake(); } }); /* auf der Karte leuchtet das Gebäude, zu dem sie gehört */
   let hitH = false;
   function pick(x, y) { let hit = null; hitH = false;
     for (const o of objs) { if (!o.id || !o.bb) continue; const dy = o.lift * cam.sc * .1;
@@ -10136,12 +10150,12 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
       return; }
     if (drag) { const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y; if (!drag.moved && Math.hypot(dx, dy) > 4) { drag.moved = true; frame.classList.add('is-drag'); an = null; }
       if (drag.moved) { if (drag.soft) { const give = v => Math.sign(v) * 70 * (1 - Math.exp(-Math.abs(v) / 260)); cam.ox = drag.ox + give(dx); cam.oy = drag.oy + give(dy); } else { cam.ox = drag.ox + dx; cam.oy = drag.oy + dy; clampCam(); } wake(); } return; }
-    if (ev.pointerType !== 'mouse' || busy) return;
+    if (ev.pointerType !== 'mouse' || busy) return; spur.push([ev.clientX, ev.clientY, ev.timeStamp]); if (spur.length > 40) spur.shift();
     const r = cv.getBoundingClientRect(), onCv = ev.target === cv, pin = onCv ? null : ev.target.closest('.xw-pin'), who = onCv ? FIG.pick(ev.clientX - r.left, ev.clientY - r.top) : null;
     FIG.near(ev.clientX - r.left, ev.clientY - r.top); FIG.hover(who); frame.classList.toggle('is-who', !!who);
     const id = who ? null : onCv ? pick(ev.clientX - r.left, ev.clientY - r.top) : pin ? pin.dataset.xw : null, oh = !who && onCv && hitH;
     if (oh !== overH) { overH = oh; wake(); } /* Zeiger auf Hortli: Er freut sich, solange der Zeiger dort bleibt */
-    setHover(id);
+    setHover(id, true);
   });
   const endDrag = () => { if (drag) { const m = drag.moved, soft = drag.soft; drag = null; frame.classList.remove('is-drag'); if (soft && m) camTo({ sc: home.sc, ox: home.ox, oy: home.oy }, reduced.matches ? 0 : 420); return m; } return false; };
   frame.addEventListener('pointerup', ev => { fingers.delete(ev.pointerId); if (endDrag()) frame.dataset.dragged = '1'; if (spin && ev.pointerId === spin.id && spinEnd(performance.now() - spin.lt < 90)) frame.dataset.dragged = '1'; });
@@ -10740,7 +10754,7 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
       if (!wide) { const o = id === 'marius' ? Mx : id === 'noxi' ? Nx : null; if (o) camTo(lookAt(o.u, o.v, .45), 400); else if (was && !by[sel]) camHome(); } /* schmal liegt die Karte unten über der Stadt: Die Figur rückt ins obere Drittel */
       if (id) requestAnimationFrame(() => { if (who === id && host.classList.contains('is-below')) { const r = card.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 60) card.scrollIntoView({ block: 'nearest', behavior: reduced.matches ? 'auto' : 'smooth' }); } }); };
     FIG.show = hide => { const on = hide ? null : who; cardM.hidden = on !== 'marius'; cardN.hidden = on !== 'noxi'; return !!on; };
-    FIG.away = () => { if (who) setWho(null); };
+    FIG.wer = () => who; FIG.away = () => { if (who) setWho(null); };
     FIG.click = (id, touch) => { if (id === 'post') { setWho(null); BLATT.open('links', btn.post); } else if (id === 'noxi') { pet('city'); setWho('noxi'); } else setWho(who === 'marius' ? null : 'marius'); };
     FIG.pins = A => { if (A) for (const a of A) { let thru = false; if (!a.off) for (const o of [Mx, Nx]) { const b = o.bb; if (b && b[0] + 3 < a.x + a.w / 2 && b[2] - 3 > a.x - a.w / 2 && b[1] + 4 < a.y - 7 && b[3] - 4 > a.y - a.h) thru = true; } if (a.pl.thru !== thru) { a.pl.thru = thru; a.pl.pin.classList.toggle('is-thru', thru); } }
       for (const o of [Mx, Nx, objs.find(q => q.mail) || {}]) { const b = btn[o.ch || 'post'], bb = o.bb; if (!b) continue; const off = !bb || bb[2] < 0 || bb[0] > W || bb[3] < 0 || bb[1] > H; b.classList.toggle('is-off', off); if (!off) b.style.transform = 'translate3d(' + ((bb[0] + bb[2]) / 2).toFixed(1) + 'px,' + ((bb[1] + bb[3]) / 2).toFixed(1) + 'px,0) translate(-50%,-50%)'; } };
