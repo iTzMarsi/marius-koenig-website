@@ -82,6 +82,15 @@ Die Startseite ist eine kleine Stadt. Sie füllt das Fenster, jedes Gebäude ist
 - **Ein Gebäude ergänzen:** ein Modell in `M` anlegen, eine Zeile in `PL` mit der Kennung des Projekts und seinem Grundstück, ein Knopf `.xw-pin` mit `data-xw="<kennung>"` im Markup. Mehr braucht es nicht, sofern das Projekt schon eine Projektseite hat. Was nachts leuchten soll, bekommt am Aufdruck `on: 1` oder eine eigene Leuchtfarbe `em: '#…'`.
 - **Die Figur austauschen:** Die Figur von Marius ist gezeichnet, kein Bild. Wer ein eigenes Porträt will, ersetzt die beiden kleinen Zeichenflächen (`.xw-face` im Steckbrief, `.blatt-face` im Blatt) durch ein `<img>`.
 
+## Führung
+
+Ein geführter Rundgang wie in einem Story-Game: Die Figur läuft voraus, Noxi läuft mit, die Kamera folgt, unten steht das Dialogfeld.
+
+- **Start:** Einladung in der Karte unten links beim ersten Besuch, danach über den Steckbrief (Klick auf die Figur), über die Karte «So geht’s» oder direkt mit der Adresse `marius-koenig.ch/#tour`. Dass die Einladung erledigt ist, steht im Browser unter `mk.tour`.
+- **Bedienung:** Knöpfe, Pfeiltasten, Wischen im Dialogfeld, Balken antippen (springt zum Halt), Esc oder «Tour beenden». Ein Projekt, das aus der Führung heraus geöffnet wird, führt beim Schliessen an dieselbe Stelle zurück. Die Fähre beendet die Führung.
+- **Texte ändern:** In `index.html` nach `const HALTE` suchen. Jeder Halt hat eine oder mehrere Seiten mit `de` und `en`. Eine Seite löschen heisst: ihre Zeile `{ … }` löschen, Leiste und Zähler ziehen nach.
+- **Wo es im Code steht:** Styles ab dem Kommentar «Führung» in `<style id="xw-css">`, Markup in `#xw-lad` (Einladung) und `#tr` (Dialogfeld), Ablauf im Abschnitt «Führung» im Skript, die Figuren dazu in `FIG.fuehr`.
+
 ## Campus-Ecke (Studium)
 
 Der Campus liegt jenseits eines Flusses, getrennt von den eigenen Projekten: breit als vierte Spalte rechts, auf dem Handy als zwei Reihen vorn. Seine Grundstücke sind Rasen statt Sand. Hinüber führt eine Brücke, die Strasse mit gelber Mittellinie läuft über sie weiter zur Unfallstelle. Die Figuren wechseln das Ufer nur über die Brücke (`river` in `srcx/explore.js`, Wegnetz in `srcx/world.js`).
@@ -113,6 +122,7 @@ Besucher können über die Seite ein Projekt anfragen. Dazu gehören vier Stelle
 
 - **Aufrufe:** Jedes Projekt und jeder Abschnitt (`/#partyup`, `/#angebot`, `/#hafen/<demo>`) zählt pro Aufruf der Seite einmal.
 - **Klicks:** «E-Mail geklickt», «Adresse kopiert», «Link nach aussen».
+- **Führung:** «Führung: Einladung gezeigt», «weggeklickt», «gestartet» (`von`: Einladung, Steckbrief, Karte, Link), «Seite» (jede Seite, die mindestens eine Sekunde stand), «Projekt geöffnet» und am Schluss «beendet» mit `wie` (fertig, Tour beenden, Fähre, Seite geschlossen, Seite verlassen aus Projekt, anderer Bereich), `seite`, `gelesen`, `gesprungen` und `sekunden`.
 - **Herkunft:** Links mit `?utm_source=…&utm_medium=…` verteilen. Die Angabe geht nur mit dem ersten Aufruf mit und verschwindet danach aus der Adresszeile. `marius-koenig.ch/hafen` zählt ohne eigene Angabe als `kurzlink-hafen`.
 - **Eigene Besuche ausschliessen:** Fusszeile, «Datenschutz», «Meine Besuche nicht zählen» (gilt pro Browser).
 

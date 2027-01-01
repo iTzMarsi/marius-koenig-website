@@ -45,7 +45,9 @@
     try { history.replaceState(history.state, '', location.pathname + (s ? '?' + s : '') + location.hash); } catch (e) { /* Adresse bleibt stehen */ }
   };
 
-  const melde = (name, daten) => { try { if (window.umami) window.umami.track(name, daten); } catch (e) { /* Zähler nicht geladen */ } };
+  const wartet = []; /* was gemeldet wird, bevor Umami geladen ist, geht gleich danach hinaus */
+  const melde = (name, daten) => { try { if (window.umami) window.umami.track(name, daten); else if (wartet.length < 30) wartet.push([name, daten]); } catch (e) { /* Zähler nicht geladen */ } };
+  window.mkMelde = melde; /* für die Führung durch die Stadt (index.html, Abschnitt «Führung») */
   const stelle = el => { const demo = /\/demos\/([^/]+)/.exec(location.pathname), s = el.closest('section[id]'); return demo ? 'demo ' + demo[1] : s ? s.id : 'start'; };
   doc.addEventListener('click', e => {
     const el = e.target.closest && e.target.closest('a[href],[data-copy]'); if (!el) return;
@@ -57,5 +59,6 @@
   const s = doc.createElement('script');
   s.src = 'https://cloud.umami.is/script.js'; s.async = true;
   s.setAttribute('data-website-id', ID); s.setAttribute('data-before-send', 'mkZaehler');
+  s.addEventListener('load', () => wartet.splice(0).forEach(w => melde(w[0], w[1])));
   doc.head.append(s);
 })();

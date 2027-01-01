@@ -532,6 +532,96 @@ html.city-on.hf-insel[data-night] .welt.is-wide.is-over{background:#1C2C64}
 /* Während der Fahrt weicht die Karte unten links: Sonst führe die Fähre drüben halb hinter ihr an den Steg. */
 .xw .xw-card{transition:opacity .22s}
 .xw-frame.is-fahrt~.xw-card{opacity:0;pointer-events:none}
+/* ---------- Führung: Ich zeige die Stadt wie in einem Story-Game ----------
+   .xw-lad: die Einladung in der Karte unten links (schmal über der Stadt), bis sie angenommen oder weggeklickt ist. .tr: das Dialogfeld der Führung.
+   Während der Führung (tour-on am html-Element) ruhen Einstieg, Karte, Werkzeuge und Hinweise. Ablauf und Texte stehen im Skript bei «Führung». */
+.xw-lad{display:none}
+.xw:not(.is-insel) .xw-card.is-lad .xw-card-0>:not(.xw-lad){display:none}
+.xw:not(.is-insel) .xw-card.is-lad .xw-lad{display:grid;gap:9px}
+.xw-lad .xw-talk{padding-right:0}
+.xw-knopf{border:0;background:none;font-family:inherit;cursor:pointer}
+.xw-lad .xw-h{white-space:normal}
+.xw-card .xw-lad>p{font-size:1rem}
+.xw-card .xw-lad .tr-dauer{display:flex;align-items:center;gap:.45em;font-weight:800;font-size:.95rem;color:var(--xw-ink)}
+.tr-uhr{flex:none;width:1.15em;height:1.15em;fill:none;stroke:var(--xw-acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.xw.is-narrow:not(.is-insel) .xw-card.is-idle.is-lad{display:grid}
+.xw.is-narrow .xw-frame.is-intro~.xw-card.is-lad{opacity:0;pointer-events:none}
+.xw.is-narrow:not(.is-insel):has(.xw-card.is-lad) .xw-tap{display:none}
+.xw-mehr{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0!important}
+.xw-mehr>*{display:inline-flex;align-items:center;justify-content:center;gap:.45em;flex:1 1 auto;min-height:42px;padding:0 .8em;border:2px solid var(--xw-line);border-radius:14px;background:transparent;color:var(--xw-ink);font:800 .9rem/1 "Nunito",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:border-color .14s ease,transform .14s var(--e-out)}
+.xw-mehr>*:active{transform:scale(.97)}
+.xw-mehr>*:focus-visible{outline:3px solid var(--xw-ink);outline-offset:2px}
+.xw-mehr .ic{width:1.05em;height:1.05em}
+.tr-play{width:.95em;height:.95em;fill:currentColor}
+@media (hover:hover) and (pointer:fine){.xw-mehr>*:hover{border-color:var(--xw-acc)}}
+
+.tr{position:absolute;left:50%;bottom:22px;z-index:6;width:min(800px,calc(100% - 36px));display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:14px 20px 18px;border-radius:24px;background:var(--xw-card);box-shadow:var(--xw-sh);color:var(--xw-ink);transform:translateX(-50%);animation:tr-auf .34s var(--e-out)}
+.tr[hidden]{display:none}
+@keyframes tr-auf{from{opacity:0;transform:translate(-50%,22px)}}
+/* Leiste der Halte: jeder Balken ist ein Knopf und führt direkt dorthin */
+.tr-top{display:flex;align-items:center;gap:14px}
+.tr-bar{display:flex;flex:1 1 auto;gap:5px;min-width:0;margin:0;padding:0;list-style:none}
+.tr-bar li{flex:1 1 0;min-width:0}
+.tr-bar button{position:relative;display:block;width:100%;height:32px;padding:0;border:0;background:none;cursor:pointer}
+.tr-bar i{position:absolute;left:0;right:0;top:13px;height:6px;border-radius:3px;overflow:hidden;background:var(--xw-line);transition:height .14s ease,top .14s ease}
+.tr-bar i::after{content:"";position:absolute;inset:0;border-radius:3px;background:var(--xw-acc);transform:scaleX(var(--f,0));transform-origin:left;transition:transform .28s var(--e-out)}
+.tr-bar button:focus-visible{outline:3px solid var(--xw-ink);outline-offset:0;border-radius:8px}
+@media (hover:hover) and (pointer:fine){.tr-bar button:hover i{top:11px;height:10px}}
+.tr-ende{flex:none;display:inline-flex;align-items:center;gap:.45em;min-height:40px;padding:0 .4em 0 .6em;border:0;border-radius:12px;background:none;color:var(--xw-mut);font:800 .9rem/1 "Nunito",system-ui,sans-serif;cursor:pointer}
+.tr-ende .ic{width:13px;height:13px}
+.tr-ende:focus-visible{outline:3px solid var(--xw-ink);outline-offset:0}
+@media (hover:hover) and (pointer:fine){.tr-ende:hover{color:var(--xw-ink)}}
+.tr-mid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;cursor:pointer}
+.tr-face{width:104px;height:104px;border-radius:50%;box-shadow:0 0 0 4px var(--xw-acc)}
+.tr-wo{display:flex;align-items:baseline;gap:.6em;margin:0 0 4px;font-weight:900;font-size:1.02rem;line-height:1.2}
+.tr-wo b{font-weight:900}
+.tr-wo span[hidden]{display:none}
+.tr-wo span{font-weight:800;font-size:.86rem;color:var(--xw-mut)}
+.tr-text{margin:0;font-weight:700;font-size:1.14rem;line-height:1.46;text-wrap:pretty}
+.tr-text .zu{visibility:hidden}
+.tr-acts{display:flex;align-items:center;gap:10px;padding-left:124px}
+.tr-zur,.tr-vor,.tr-mehr{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:46px;border:0;border-radius:14px;font:900 1rem/1 "Nunito",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .14s var(--e-out),box-shadow .14s var(--e-out),border-color .14s ease}
+.tr-zur{flex:none;width:46px;padding:0;border:2px solid var(--xw-line);background:transparent;color:var(--xw-ink)}
+.tr-zur:disabled{opacity:.35;cursor:default}
+.tr-mehr{margin-right:auto;white-space:nowrap;padding:0 1em;border:2px solid var(--xw-line);background:transparent;color:var(--xw-ink);font-weight:800;font-size:.95rem}
+.tr-mehr[hidden]{display:none}
+.tr-vor{margin-left:auto;padding:0 1.2em;background:var(--xw-acc);color:#2B1D12;box-shadow:0 3px 0 #C96A0C}
+.tr-vor:active{transform:translateY(2px);box-shadow:0 1px 0 #C96A0C}
+.tr-zur:not(:disabled):active,.tr-mehr:active{transform:scale(.96)}
+.tr-zur:focus-visible,.tr-vor:focus-visible,.tr-mehr:focus-visible{outline:3px solid var(--xw-ink);outline-offset:2px}
+.tr-acts .ic{width:1.05em;height:1.05em}
+@media (hover:hover) and (pointer:fine){.tr-zur:not(:disabled):hover,.tr-mehr:hover{border-color:var(--xw-acc)}.tr-vor:hover{background:#FF9A3D}}
+.tr.is-fertig .tr-vor .ic{animation:tr-stups 1.5s ease-in-out .5s infinite}
+@keyframes tr-stups{0%,60%,100%{transform:none}78%{transform:translateX(4px)}}
+
+/* was während der Führung ruht */
+html.tour-on .xw-card,html.tour-on .xw-tools,html.tour-on .xw-tip,html.tour-on .xw-tap,html.tour-on .xw-reset,html.tour-on .xw-who{visibility:hidden!important;pointer-events:none!important}
+html.tour-on .xw.is-below .xw-card,html.tour-on .xw.is-narrow .xw-card{display:none!important}
+.welt-intro{transition:opacity .3s ease}
+html.tour-on .welt.is-over .welt-intro{opacity:0;visibility:hidden}
+html.tour-on.tour-frei .welt-intro{display:none}
+html.tour-on .welt:not(.is-wide){padding-top:8px}
+html.tour-on:not(.tour-alle) .xw-pin:not(.is-on):not(.is-off){opacity:.34}
+html.tour-on.tour-nah .xw-pin:not(.is-on):not(.is-off){opacity:0;pointer-events:none}
+html.tour-on .xw-pin.is-on{opacity:1!important}
+/* schmal: das Dialogfeld füllt den unteren Rand */
+.xw.is-narrow .tr{left:6px;right:6px;bottom:6px;width:auto;gap:8px;padding:8px 14px 14px;border-radius:20px;transform:none;animation-name:tr-aufs}
+@keyframes tr-aufs{from{opacity:0;transform:translateY(22px)}}
+.xw.is-narrow .tr-top{gap:8px}
+.xw.is-narrow .tr-bar{gap:3px}
+.xw.is-narrow .tr-ende{font-size:.84rem}
+.xw.is-narrow .tr-mid{gap:13px}
+.xw.is-narrow .tr-face{width:62px;height:62px;box-shadow:0 0 0 3px var(--xw-acc)}
+.xw.is-narrow .tr-text{font-size:1rem;line-height:1.42}
+.xw.is-narrow .tr-acts{gap:8px;padding-left:0}
+.xw.is-narrow .tr-mehr{padding:0 .8em;font-size:.88rem;min-width:0}
+.xw.is-narrow .tr-vor{padding:0 1em}
+@media (max-width:359px){.xw-card .xw-lad .tr-dauer{font-size:.84rem;gap:.35em}.xw-lad .xw-face{width:48px;height:48px}.xw-card .xw-lad>p{font-size:.92rem}.xw.is-narrow .xw-lad .xw-acts .xw-go{padding:0 .7em}.xw.is-narrow .xw-lad .xw-2nd{font-size:.86rem;padding:0 .2em}.xw.is-narrow .tr:not(.is-noxi) .tr-face{display:none}.xw.is-narrow .tr:not(.is-noxi) .tr-mid{grid-template-columns:minmax(0,1fr)}.xw.is-narrow .tr-text{font-size:.92rem;line-height:1.38}.xw.is-narrow .tr-top{gap:5px}.xw.is-narrow .tr-ende{padding:0 2px;font-size:.8rem}.xw.is-narrow .tr-mehr{padding:0 .55em;font-size:.82rem}.xw.is-narrow .tr-vor{padding:0 .8em}}
+/* Platz für die Knöpfe «Führung starten» und «LinkedIn»: schmal und in niedrigen Fenstern fallen Zeilen im Steckbrief weg, sie stehen im Profil */
+.xw.is-narrow .xw-facts div:last-child{display:none}
+@media (max-height:800px){.xw:not(.is-narrow) .xw-card-m .xw-facts div:last-child{display:none}}
+@media (max-height:710px){.xw:not(.is-narrow) .xw-card-m .xw-facts{display:none}}
+@media (prefers-reduced-motion:reduce){.tr,.tr.is-fertig .tr-vor .ic{animation:none}.tr-bar i::after,.welt-intro,.tr button,.xw-mehr>*{transition:none}}
 </style>
 <script defer src="zaehler.js"></script>
 </head>
@@ -792,13 +882,24 @@ h3{font-size:clamp(1.45rem,2.8vw,2rem);font-weight:700}
     <p class="hf-ort" id="hf-ort" role="status"></p>
     <div class="xw-card" id="xw-card" aria-live="polite">
       <div class="xw-card-0">
+        <div class="xw-lad" id="xw-lad">
+          <div class="xw-talk">
+            <canvas class="xw-face" width="176" height="176" aria-hidden="true"></canvas>
+            <h2 class="xw-h"><span lang="de">Hi, ich bin Marius.</span><span lang="en">Hi, I’m Marius.</span></h2>
+          </div>
+          <p lang="de">Soll ich dir kurz zeigen, womit ich mich beschäftige und was du hier alles findest?</p>
+          <p lang="en">Shall I quickly show you what I’m working on and what you can find here?</p>
+          <p class="tr-dauer"><svg class="tr-uhr" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg><span lang="de">2 bis 3 Minuten, jederzeit abbrechbar</span><span lang="en">2 to 3 minutes, stop any time</span></p>
+          <p class="xw-acts"><button type="button" class="xw-go" data-tr-start><svg class="tr-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4a.8.8 0 0 0 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2A.8.8 0 0 0 3 1.8z"/></svg><span lang="de">Ja, zeig mal</span><span lang="en">Yes, show me</span></button><button type="button" class="xw-2nd xw-knopf" data-tr-nein><span lang="de">Ich schau selbst</span><span lang="en">I’ll look around</span></button></p>
+        </div>
         <p class="xw-k"><i></i><span lang="de">So geht’s</span><span lang="en">How it works</span></p>
         <h2 class="xw-h"><span lang="de">Acht Projekte, eine Stadt</span><span lang="en">Eight projects, one city</span></h2>
         <p lang="de"><span class="xw-fine">Fahr mit der Maus über ein Gebäude. Ein Klick öffnet das Projekt.<span class="xw-turn"> Ziehen dreht die Stadt.</span></span><span class="xw-coarse">Tippe auf ein Gebäude, um zu sehen, was dahintersteckt.<span class="xw-turn"> Seitlich wischen dreht die Stadt, zwei Finger zoomen.</span></span></p>
         <p lang="en"><span class="xw-fine">Move the mouse over a building. A click opens the project.<span class="xw-turn"> Drag to turn the city.</span></span><span class="xw-coarse">Tap a building to see what is behind it.<span class="xw-turn"> Swipe sideways to turn the city, pinch to zoom.</span></span></p>
-        <p class="xw-also" lang="de">Unterwegs bin auch ich mit meiner Katze Noxi: Sprich mich an, streichle sie. Über die Brücke geht es zum Campus mit den Projekten aus dem Studium. In der Werkstatt fragst du ein eigenes an, der gelbe Briefkasten führt zum Kontakt.</p>
-        <p class="xw-also" lang="en">My cat Noxi and I are out and about too: say hi to me, pet her. The bridge leads to the campus with the projects from my studies. In the workshop you can request one of your own, the yellow mailbox leads to contact.</p>
+        <p class="xw-also" lang="de">Unterwegs bin auch ich mit meiner Katze Noxi: Sprich mich an, streichle sie.</p>
+        <p class="xw-also" lang="en">My cat Noxi and I are out and about too: say hi to me, pet her.</p>
         <p class="xw-hint"><span class="xw-leg"><span lang="de">Technische Verbindung zwischen zwei Projekten</span><span lang="en">Technical connection between two projects</span></span></p>
+        <p class="xw-mehr"><button type="button" data-tr-start><svg class="tr-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4a.8.8 0 0 0 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2A.8.8 0 0 0 3 1.8z"/></svg><span lang="de">Führung starten</span><span lang="en">Start the tour</span></button></p>
         <p class="xw-k hf-k"><i></i><span lang="de">Angebotsinsel</span><span lang="en">Showcase island</span></p>
         <h2 class="xw-h hf-k"><span lang="de">Was ich für Betriebe baue</span><span lang="en">What I build for businesses</span></h2>
         <p class="hf-k" lang="de"><span class="xw-fine">Jedes Haus ist eine Demo mit einem erfundenen Betrieb. Ein Klick öffnet sie zum Ausprobieren.</span><span class="xw-coarse">Jedes Haus ist eine Demo mit einem erfundenen Betrieb. Tippe darauf, um sie auszuprobieren.</span></p>
@@ -843,6 +944,7 @@ h3{font-size:clamp(1.45rem,2.8vw,2rem);font-weight:700}
           <div><dt><span lang="de">Standort</span><span lang="en">Based in</span></dt><dd><span lang="de">Ostschweiz und Zürich</span><span lang="en">Eastern Switzerland and Zurich</span></dd></div>
           <div><dt>Noxi</dt><dd><span lang="de">streift hier herum</span><span lang="en">roams around here</span></dd></div>
         </dl>
+        <p class="xw-mehr"><button type="button" data-tr-start><svg class="tr-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4a.8.8 0 0 0 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2A.8.8 0 0 0 3 1.8z"/></svg><span lang="de">Führung starten</span><span lang="en">Start the tour</span></button><a href="https://www.linkedin.com/in/marius-alexander-oskar-koenig/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></p>
         <p class="xw-acts"><a class="xw-go" href="#profil" data-xw-away><span lang="de">Mehr über mich</span><span lang="en">More about me</span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a><a class="xw-2nd" href="#skills" data-xw-away>Skills</a><a class="xw-2nd" href="#links" data-xw-away><span lang="de">Kontakt</span><span lang="en">Contact</span></a></p>
       </div>
       <div class="xw-card-n" hidden>
@@ -851,6 +953,25 @@ h3{font-size:clamp(1.45rem,2.8vw,2rem);font-weight:700}
         <canvas class="xw-pet" width="608" height="300" role="img" aria-label="Noxi, eine schwarze Katze" data-label-de="Noxi, eine schwarze Katze" data-label-en="Noxi, a black cat"></canvas>
         <p class="xw-mood"><span lang="de" data-xw-f="mood-de">Sie lässt sich streicheln: klicken, tippen oder über sie streichen.</span><span lang="en" data-xw-f="mood-en">She likes being petted: click, tap or stroke her.</span></p>
         <p class="xw-acts"><button type="button" class="xw-go" data-xw-pet><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><span lang="de">Streicheln</span><span lang="en">Pet her</span></button><span class="xw-count" data-xw-f="count" hidden></span></p>
+      </div>
+    </div>
+    <div class="tr" id="tr" role="region" aria-label="Führung durch die Stadt" data-label-de="Führung durch die Stadt" data-label-en="Tour of the city" hidden>
+      <div class="tr-top">
+        <ol class="tr-bar"></ol>
+        <button type="button" class="tr-ende" data-tr-ende><span lang="de">Tour beenden</span><span lang="en">End tour</span><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="tr-mid">
+        <canvas class="tr-face" width="208" height="208" aria-hidden="true"></canvas>
+        <div class="tr-sagt">
+          <p class="tr-wo"><b>Marius</b> <span></span></p>
+          <p class="tr-text" aria-hidden="true"></p>
+        </div>
+      </div>
+      <p class="vh" role="status" data-tr-f="laut"></p>
+      <div class="tr-acts">
+        <button type="button" class="tr-zur" aria-label="Zurück" data-label-de="Zurück" data-label-en="Back"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg></button>
+        <button type="button" class="tr-mehr" hidden></button>
+        <button type="button" class="tr-vor"><span data-tr-f="vor"></span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
       </div>
     </div>
   </div>
@@ -4830,8 +4951,8 @@ WHERE NOT EXISTS (
     <p lang="en">Built without a framework: one HTML file with CSS and JavaScript, fonts self-hosted, visits counted without cookies. The city is drawn by a small renderer of its own on a canvas, without a 3D library. Concept and content are mine, built together with Claude, an AI assistant.</p>
     <details class="foot-ds" id="datenschutz">
       <summary><span lang="de">Datenschutz</span><span lang="en">Privacy</span></summary>
-      <p lang="de">Ich zähle, wie oft meine Seite besucht wird, woher die Besuche kommen und was angeklickt wird. Dafür nutze ich Umami Cloud von Umami Software, Inc. Das geht ohne Cookies. Festgehalten werden der aufgerufene Bereich, die verweisende Seite, Browser, Gerätetyp, Bildschirmgrösse, Sprache und ungefährer Standort. Die IP-Adresse wird dafür kurz verarbeitet, in der Statistik steht sie nicht.</p>
-      <p lang="en">I count how often my site is visited, where visits come from and what gets clicked. For this I use Umami Cloud by Umami Software, Inc. It works without cookies. Recorded are the section viewed, the referring page, browser, device type, screen size, language and approximate location. The IP address is processed briefly for this and does not appear in the statistics.</p>
+      <p lang="de">Ich zähle, wie oft meine Seite besucht wird, woher die Besuche kommen, was angeklickt wird und wie weit die Führung durch die Stadt angeschaut wird. Dafür nutze ich Umami Cloud von Umami Software, Inc. Das geht ohne Cookies. Festgehalten werden der aufgerufene Bereich, die verweisende Seite, Browser, Gerätetyp, Bildschirmgrösse, Sprache und ungefährer Standort. Die IP-Adresse wird dafür kurz verarbeitet, in der Statistik steht sie nicht.</p>
+      <p lang="en">I count how often my site is visited, where visits come from, what gets clicked and how far the tour of the city is watched. For this I use Umami Cloud by Umami Software, Inc. It works without cookies. Recorded are the section viewed, the referring page, browser, device type, screen size, language and approximate location. The IP address is processed briefly for this and does not appear in the statistics.</p>
       <p lang="de">Die Seite liegt bei GitHub Pages (GitHub, Inc.). GitHub protokolliert beim Aufruf die IP-Adresse aus Sicherheitsgründen. Bei beiden Diensten können Daten in den USA verarbeitet werden. Einstellungen wie Tag oder Nacht bleiben in deinem Browser. Schreibst du mir, brauche ich deine Angaben, um dir zu antworten. Verantwortlich bin ich, Marius König, <a href="mailto:kontakt@marius-koenig.ch">kontakt@marius-koenig.ch</a>.</p>
       <p lang="en">The site is hosted on GitHub Pages (GitHub, Inc.). GitHub logs the IP address on each visit for security reasons. Both services may process data in the USA. Settings such as day or night stay in your browser. If you write to me, I use your details to reply. I, Marius König, am responsible: <a href="mailto:contact@marius-koenig.ch">contact@marius-koenig.ch</a>.</p>
       <p><button type="button" class="btn" data-zaehlen><span data-z="an"><span lang="de">Meine Besuche nicht zählen</span><span lang="en">Do not count my visits</span></span><span data-z="aus" hidden><span lang="de">Wird nicht gezählt. Wieder zählen</span><span lang="en">Not counted. Count again</span></span></button></p>
@@ -9147,6 +9268,7 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
   /* Figuren der Welt (Marius und Noxi): srcx/world.js füllt diese Stellen. plan nach dem Stadtplan, step vor dem Sortieren, draw je Figur, over zuletzt,
      pick für Zeiger und Finger, pins für die unsichtbaren Knöpfe, busy, solange eine Figur gerade reagiert. */
   const FIG = { plan() {}, step() {}, draw() {}, over() {}, pick() { return null; }, pins() {}, busy() { return false; }, hover() {}, click() {}, show() { return false; }, away() {}, near() {}, sil() {}, face() {} };
+  const TR = { on: false, nah: false, start() {}, ende() {}, redet: () => false, klick() {}, rahmen() {}, wieder() {}, wahl: () => null }; /* Führung: siehe Abschnitt «Führung» */
   const LIFE = { plan() {}, fit() {}, step() { return 0; }, sky() {}, draw() {}, over() {}, night() {}, busy() { return false; }, pace() {} };
   let wide = true, V = VW, th = VW.th, B = basisOf(VW, VW.th), EV = evOf(B), W = 0, H = 0, dpr = 1, slabs = [], objs = [], roads = [], river = null, bounds = null, box0 = null, sh = [0, 0], shN = 0;
   /* cam: die Kamera jetzt. home: die Ruhelage beim jetzigen Winkel (ganze Stadt im Bild). home0: die Ruhelage beim Grundwinkel, danach richtet sich der Rahmen. */
@@ -9365,7 +9487,7 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
   }
 
   /* ----- Grösse und Kamera ----- */
-  function size() { const m = DREH.merke(); size0(); DREH.wieder(m); } /* dreh14: Rahmen und Ruhelage gelten dem Grundblick */
+  function size() { const m = DREH.merke(); size0(); DREH.wieder(m); if (TR.on) TR.rahmen(); } /* dreh14: Rahmen und Ruhelage gelten dem Grundblick */
   function size0() {
     const w = host.clientWidth; if (!w) return;
     const nowWide = w >= 720; if (nowWide !== wide || !box0) { wide = nowWide; host.classList.toggle('is-narrow', !wide); plan(); sway = null; if (state.city) swayStart(); }
@@ -9896,7 +10018,7 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
     LIFE.over(t, sc, still);
     /* Verbindungen als Bogen über den Dächern */
     if (introOn) c.globalAlpha = clamp((ia - 1.15) / .4, 0, 1);
-    for (const l of LINKS) { const a = by[l[0]].ob, b = by[l[1]].ob, p = P(a.u, a.v, a.m.h * .82), q = P(b.u, b.v, b.m.h * .82), d = Math.hypot(q[0] - p[0], q[1] - p[1]), hot = mark === l[0] || mark === l[1];
+    for (const l of TR.nah ? [] : LINKS) { const a = by[l[0]].ob, b = by[l[1]].ob, p = P(a.u, a.v, a.m.h * .82), q = P(b.u, b.v, b.m.h * .82), d = Math.hypot(q[0] - p[0], q[1] - p[1]), hot = mark === l[0] || mark === l[1];
       const mx = (p[0] + q[0]) / 2, my = Math.min(p[1], q[1]) - d * .3 - sc * .5;
       c.beginPath(); c.moveTo(p[0], p[1]); c.quadraticCurveTo(mx, my, q[0], q[1]); c.strokeStyle = 'rgba(43,29,18,' + (hot ? .42 : .2) + ')'; c.lineWidth = Math.max(3, sc * .075) + (hot ? 1.5 : 0); c.stroke();
       c.setLineDash([Math.max(6, sc * .2), Math.max(5, sc * .15)]); c.strokeStyle = hot ? '#FFB020' : '#F0A020'; c.lineWidth = Math.max(2, sc * .055) + (hot ? 1 : 0); c.stroke(); c.setLineDash([]);
@@ -9977,7 +10099,7 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
     if (pl.hf) { HF.oeffne(pl); return; } /* Hafen: Fähre, Demo im Vorführraum oder Anfrage */ if (pl.sheet) { BLATT.open(pl.sheet, pl.pin); return; }
     const prev = { sc: cam.sc, ox: cam.ox, oy: cam.oy }, o = pl.ob;
     const go = () => { busy = false; frame.classList.remove('is-busy'); const r = cv.getBoundingClientRect(), p = P(o.u, o.v, o.m.h * .45);
-      requestJump(id, [r.left + p[0], r.top + p[1]], null, pl.pin, () => { sel = null; hover = null; frame.classList.remove('is-over'); camTo(prev, 620); });
+      requestJump(id, [r.left + p[0], r.top + p[1]], null, pl.pin, () => { sel = null; hover = null; frame.classList.remove('is-over'); if (TR.on) TR.wieder(); camTo(prev, 620); });
       if (state.want !== id) camTo(prev, 300); };
     if (reduced.matches) { go(); return; }
     busy = true; frame.classList.add('is-busy'); camTo(focusOf(o), 460, go);
@@ -10046,6 +10168,7 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
     const touch = lastType === 'touch' && ev.detail > 0, pin = ev.target.closest('.xw-pin'), r = cv.getBoundingClientRect(), d = touch && down && performance.now() - down.t < 900 ? down : null; down = null;
     /* Finger: Browser ziehen einen Tipp knapp neben ein Schild auf das Schild oder rücken ihn dorthin, samt Ziel und Ort des Klicks. Echt bleibt nur, wo der Finger aufgesetzt hat. Lag er auf einem Gebäude oder auf Hortli, ist das gemeint. */
     const fig = d ? FIG.pick(d.x - r.left, d.y - r.top, true) : ev.target === cv ? FIG.pick(ev.clientX - r.left, ev.clientY - r.top, touch) : null;
+    if (TR.on) { TR.klick(fig, pin && !(d && d.off) ? pin.dataset.xw : d ? pick(d.x - r.left, d.y - r.top) || (pin && pin.dataset.xw) : ev.target === cv ? pick(ev.clientX - r.left, ev.clientY - r.top) : null); return; }
     if (fig) { const ap = doc.activeElement; if (ap && ap.classList && ap.classList.contains('xw-pin')) ap.blur(); if (pin) pin.blur(); sel = null; hover = null; frame.classList.remove('is-over'); FIG.click(fig, touch); return; } /* Figur unter dem Finger oder Zeiger: Sie ist gemeint, auch wenn ein Schild daneben liegt oder noch den Fokus hat */
     const at = d ? pick(d.x - r.left, d.y - r.top) : ev.target === cv ? pick(ev.clientX - r.left, ev.clientY - r.top) : null;
     if (pin) { if (d && d.off && at) { if (at !== pin.dataset.xw) pin.blur(); /* sonst bliebe das fremde Schild hervorgehoben */ activate(at, touch); } else activate(pin.dataset.xw, touch); return; }
@@ -10063,7 +10186,7 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
   /* ----- Ansicht wechseln. Die Welt ist der Normalfall und liegt ganz oben auf der Seite. Die Liste (die Bühne mit den schrägen Flächen) hat die Adresse #liste,
      damit Zurück und ein Direktlink funktionieren. ----- */
   function setCity(on, how) {
-    if (state.city === on) return; state.city = on; root.classList.toggle('city-on', on); host.hidden = !on;
+    if (state.city === on) return; if (TR.on) TR.ende(true); state.city = on; root.classList.toggle('city-on', on); host.hidden = !on;
     $$('[data-xw-set][aria-pressed]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.xwSet === '1') === on)));
     if (on) { sel = null; hover = null; shown = undefined; show(null); size(); swayStart(); wake(); } else { root.classList.remove('is-full'); sec.classList.remove('is-over'); an = null; busy = false; frame.classList.remove('is-busy'); if (stage.classList.contains('is-laid')) relayout(); kick(); }
     if (how === 'user') { try { if (!on) history.pushState({ xl: 1 }, '', '#liste'); else if (hs().xl) history.back(); else history.replaceState(null, '', homeUrl()); } catch (e) { /* ohne Adresse weiter */ } }
@@ -10269,7 +10392,7 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
         TEMPO.haus(lc, o, p[0], p[1] - o.lift * sc * .1, sc, 1) || LABM.draw(lc, o.m, p[0], p[1] - o.lift * sc * .1, sc, B, EV, { al: 1, lit: true, sh: 0, em: 1 }); lc.lineDashOffset = 0;
         if (o._tb && !TEMPO.st) TEMPO.regtHaus(o); if (o.fx && !TEMPO.st) o.fx(TEMPO.zwei(lc), o, sc, t, still, true); }
       /* die Verbindungen leuchten nach */
-      for (const l of LINKS) { const a = by[l[0]].ob, b = by[l[1]].ob, p = P(a.u, a.v, a.m.h * .82), q = P(b.u, b.v, b.m.h * .82), d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      for (const l of TR.nah ? [] : LINKS) { const a = by[l[0]].ob, b = by[l[1]].ob, p = P(a.u, a.v, a.m.h * .82), q = P(b.u, b.v, b.m.h * .82), d = Math.hypot(q[0] - p[0], q[1] - p[1]);
         lc.beginPath(); lc.moveTo(p[0], p[1]); lc.quadraticCurveTo((p[0] + q[0]) / 2, Math.min(p[1], q[1]) - d * .3 - sc * .5, q[0], q[1]); lc.setLineDash([Math.max(6, sc * .2), Math.max(5, sc * .15)]); lc.strokeStyle = 'rgba(255,176,32,.62)'; lc.lineWidth = Math.max(2, sc * .055); lc.stroke(); lc.setLineDash([]); }
       if (!still && !TEMPO.st) for (const f of flies) { const al = Math.pow(Math.max(0, Math.sin(t * .9 + f.ph * 3)), 2); if (al < .03) continue; const p = P(f.u + Math.sin(t * f.sp + f.ph) * .3, f.v + Math.cos(t * f.sp * .8 + f.ph * 1.7) * .3, f.z + Math.sin(t * 1.1 + f.ph) * .12);
         lc.globalAlpha = al; lc.fillStyle = '#E6FF8A'; lc.beginPath(); lc.arc(p[0], p[1], Math.max(1.3, sc * .024), 0, TAU); lc.fill(); TEMPO.regt(p[0] - 3 - sc * .03, p[1] - 3 - sc * .03, p[0] + 3 + sc * .03, p[1] + 3 + sc * .03); } lc.globalAlpha = 1;
@@ -10296,7 +10419,7 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
      und von dort gerade auf einen freien Platz am Rand eines Grundstücks. Kein Weg führt durch einen Körper.
      Bei reduzierter Bewegung stehen beide still, bleiben aber ansprechbar. */
   (() => {
-    const cardM = $('.xw-card-m', card), cardN = $('.xw-card-n', card), faceCv = $('.xw-face', card), petCv = $('.xw-pet', card); if (!cardM || !cardN || !petCv) return;
+    const cardM = $('.xw-card-m', card), cardN = $('.xw-card-n', card), faceCv = $('.xw-card-m .xw-face', card), petCv = $('.xw-pet', card); if (!cardM || !cardN || !petCv) return;
     const fc = faceCv && faceCv.getContext ? faceCv.getContext('2d') : null, pc = petCv.getContext('2d'), /* das Porträt darf durch ein Bild ersetzt sein, dann wird es nicht gezeichnet */ btn = { marius: $('.xw-who[data-xw-who="marius"]', frame), noxi: $('.xw-who[data-xw-who="noxi"]', frame), post: $('.xw-who[data-xw-who="post"]', frame) };
     const INKC = '#17151A', SKIN = '#F2C7A2', HAIR = '#6A4028', HAIR2 = '#8E5C39', HOOD = '#2C2346', HOOD2 = '#1E1733', HOOD3 = '#40336A', PANT = '#252A41', SHOE = '#F0EBFA', EYE = '#FFD66B', LOVE = '#FF5CA8';
     const en = () => root.lang === 'en', rnd = (a, b) => a + Math.random() * (b - a), one = a => a[Math.floor(Math.random() * a.length)];
@@ -10336,7 +10459,7 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
       if (ch.i >= ch.path.length) { ch.at = ch.dest; return true; } let d = ch.speed * dt;
       while (d > 0 && ch.i < ch.path.length) { const q = ch.path[ch.i], dx = q[0] - ch.u, dy = q[1] - ch.v, L = Math.hypot(dx, dy);
         if (L <= d) { ch.u = q[0]; ch.v = q[1]; d -= L; ch.i++; } else { ch.u += dx / L * d; ch.v += dy / L * d; const sx = dx * B[0] + dy * B[2], sy = dx * B[1] + dy * B[3]; if (Math.abs(sx) > 1e-4) ch.right = sx > 0; ch.away = sy < 0; d = 0; } }
-      ch.ph += ch.speed * dt * 8.2; if (ch.i >= ch.path.length) { ch.at = ch.dest; return true; } return false; };
+      ch.ph += Math.min(ch.speed, 2.3) * dt * 8.2; if (ch.i >= ch.path.length) { ch.at = ch.dest; return true; } return false; };
     const dist = (a, b) => Math.hypot(a.u - b.u, a.v - b.v);
     const fsM = () => wide ? 1.02 : 1.36, fsN = () => wide ? .84 : 1.12; /* Grösse der Figuren je Rastereinheit: schmal grösser, damit man sie auf dem Handy sieht und trifft */
     const len = pts => { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; };
@@ -10385,17 +10508,17 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
     const tag = () => { /* Noxi läuft Marius nach: an einen freien Platz neben seinem Ziel, sonst auf die Gasse davor */
       const d = Mx.dest; if (!d) return; const cu = x => clamp(x, ext[0] + .12, ext[2] - .12), cv = y => clamp(y, ext[1] + .12, ext[3] - .12), sp = mk(cu(d.u + .42), cv(d.v + .12), {}) || mk(cu(d.u - .42), cv(d.v + .12), {}) || { u: d.foot[0], v: d.foot[1], foot: d.foot, street: 1 };
       go(Nx, sp); Nx.st = 'walk'; Nx.speed = .95; Nx.goal = 'sit'; Nx.fol = (Nx.fol || 0) - 1; };
-    function stepM(t, dt) { const m = Mx, held = over === 'marius' || who === 'marius' || focus === 'marius';
+    function stepM(t, dt) { const m = Mx, held = !TR.on && (over === 'marius' || who === 'marius' || focus === 'marius');
       m.hi = clamp(m.hi + (held ? dt * 5 : -dt * 4), 0, 1);
       if (held) { m.walk = Math.max(0, m.walk - dt * 6); m.t0 += dt; return; } /* angesprochen: Er bleibt stehen, die Zeit seiner Handlung läuft nicht weiter */
       if (m.st === 'go') { const n = Nx;
         if (n.st === 'lie' && dist(m, n) < .66 && m.i < m.path.length && (m.path[m.i][0] - m.u) * (n.u - m.u) + (m.path[m.i][1] - m.v) * (n.v - m.v) > 0) { m.st = 'wait'; m.t0 = t; return; }
         m.walk = Math.min(1, m.walk + dt * 6);
-        if (move(m, dt)) { m.st = 'act'; m.t0 = t; m.act = m.dest.act || 'idle'; m.dur = DUR[m.act] || 3; m.away = !!m.dest.back; if (m.act === 'wave') { m.right = true; cheer(); } } }
-      else if (m.st === 'act') { m.walk = Math.max(0, m.walk - dt * 6); if (t - m.t0 > m.dur) nextM(t); }
+        if (move(m, dt)) { m.st = 'act'; m.t0 = t; m.act = m.dest.act || 'idle'; m.dur = TR.on ? (m.act === 'wave' ? 2.6 : 1e9) : DUR[m.act] || 3; m.away = !!m.dest.back; if (m.act === 'wave') { m.right = true; if (!TR.on) cheer(); } } }
+      else if (m.st === 'act') { m.walk = Math.max(0, m.walk - dt * 6); if (t - m.t0 > m.dur) { if (TR.on) { m.act = 'idle'; m.t0 = t; m.dur = 1e9; } else nextM(t); } }
       else if (m.st === 'wait') { m.walk = Math.max(0, m.walk - dt * 6); if (Nx.st !== 'lie') { m.st = 'go'; } else if (t - m.t0 > 6.5) { m.st = 'crouch'; m.t0 = t; m.done = 0; } }
       else if (m.st === 'crouch') { if (t - m.t0 > .55 && !m.done) { m.done = 1; pet('marius'); } if (t - m.t0 > 2.3) m.st = 'go'; } }
-    function nextN(t) { const n = Nx, r = Math.random(); n.speed = .7; n.goal = '';
+    function nextN(t) { const n = Nx, r = Math.random(); n.speed = .7; n.goal = ''; if (TR.on) { n.st = n.st === 'groom' ? 'sit' : 'groom'; n.t0 = t; n.dur = rnd(2.8, 4.6); return; }
       if (n.mode === 'follow') { if (n.fol > 0 && Mx.st === 'go' && r < .85) { tag(); return; } if (n.fol > 0 && r < .6) { n.st = 'sit'; n.t0 = t; n.dur = rnd(2, 4); return; } n.mode = ''; }
       if (r < .22 && n.at && n.at.nap) { n.st = 'loaf'; n.t0 = t; n.dur = rnd(10, 18); return; }
       if (r < .42 && n.was !== 'groom') { n.st = 'groom'; n.was = 'groom'; n.t0 = t; n.dur = rnd(2.8, 4.6); return; }
@@ -10556,7 +10679,7 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
         g.restore(); }
       g.restore(); }
     const poseN = (t, still) => { const n = Nx, st = n.st; return { t, a: still ? .9 : t - n.t0, ph: n.ph, right: n.right, kind: st === 'pet' ? n.kind : '', pose: st === 'pet' ? 'pet' : st === 'follow' ? 'walk' : st, sx: P(n.u, n.v)[0] }; };
-    const poseM = (t, still) => { const m = Mx, held = m.hi > 0; return { t, ph: m.ph, walk: m.walk, right: held ? true : m.right, back: held ? false : m.st === 'go' || m.st === 'wait' ? m.away : m.st === 'act' ? !!(m.dest && m.dest.back) : false, hi: m.hi, act: m.st === 'act' && !held ? m.act : m.st === 'wait' ? 'idle' : '', a: still ? 1 : t - m.t0, out: still || m.st !== 'act' ? 1 : clamp((m.dur - (t - m.t0)) * 3.5, 0, 1), crouch: m.st === 'crouch' ? Math.sin(clamp((t - m.t0) / 2.3, 0, 1) * Math.PI) : 0, talk: who === 'marius' ? (t - whoT < 2.4 ? 1 : .2) : 0 }; };
+    const poseM = (t, still) => { const m = Mx, held = m.hi > 0; return { t, ph: m.ph, walk: m.walk, right: held ? true : m.right, back: held ? false : m.st === 'go' || m.st === 'wait' ? m.away : m.st === 'act' ? !!(m.dest && m.dest.back) : false, hi: m.hi, act: m.st === 'act' && !held ? m.act : m.st === 'wait' ? 'idle' : '', a: still ? 1 : t - m.t0, out: still || m.st !== 'act' ? 1 : clamp((m.dur - (t - m.t0)) * 3.5, 0, 1), crouch: m.st === 'crouch' ? Math.sin(clamp((t - m.t0) / 2.3, 0, 1) * Math.PI) : 0, talk: TR.on ? (TR.redet() && m.st === 'act' && (m.act === 'idle' || m.act === 'look') ? 1 : 0) : who === 'marius' ? (t - whoT < 2.4 ? 1 : .2) : 0 }; };
     FIG.draw = (o, p, sc, t, still) => {
       if (o === Mx) { const s = sc * fsM(); drawM(c, p[0], p[1], s, poseM(t, still)); o.bb = [p[0] - s * .3, p[1] - s * 1.0, p[0] + s * .3, p[1] + s * .04]; }
       else { const s = sc * fsN(), q = poseN(t, still); drawN(c, p[0], p[1], s, q); const lowp = q.pose === 'loaf' || q.pose === 'lie' || q.kind === 'roll'; o.bb = [p[0] - s * .44, p[1] - s * (lowp ? .34 : .66), p[0] + s * .44, p[1] + s * .06]; } };
@@ -10633,6 +10756,35 @@ drehfx('work', (g, o, sc, t, still, em, H, alt) => {
     const strokeEnd = ev => { if (!stroke || ev.pointerId !== stroke.id) return; const s = stroke; stroke = null; if (ev.type === 'pointerup' && !s.n) pet('tap', nose(ev) ? 'nose' : ''); };
     petCv.addEventListener('pointerup', strokeEnd); petCv.addEventListener('pointercancel', strokeEnd);
     hooks.lang.push(() => count()); count();
+    /* ----- Führung: Die Figuren gehen dorthin, wo die Führung gerade ist (siehe Abschnitt «Führung») ----- */
+    const kuerz = (ch, max) => { /* langer Weg: nur das letzte Stück laufen. Die Kamera fährt gerade, den Sprung sieht man nicht. */
+      const pts = [[ch.u, ch.v]].concat(ch.path); let L = len(pts) - max; if (L <= 0) return len(pts); let i = 0;
+      while (i + 1 < pts.length) { const a = pts[i], b = pts[i + 1], d = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d >= L) { const f = d ? L / d : 0; ch.u = a[0] + (b[0] - a[0]) * f; ch.v = a[1] + (b[1] - a[1]) * f; ch.i = i; return max; } L -= d; i++; } return max; };
+    const setzt = (ch, sp) => { ch.u = sp.u; ch.v = sp.v; ch.at = sp; ch.dest = sp; ch.path = []; ch.i = 0; };
+    const startPlatz = () => { const u = US[Math.min(US.length - 1, 1)], v = VS[Math.min(VS.length - 1, wide ? 9 : 2)]; return { u, v, foot: [u, v], street: 1 }; };
+    const platzVon = s0 => { const s = s0.bei ? Object.assign({}, s0, { ort: s0.bei }) : s0; if (!s.ort) return Object.assign(startPlatz(), { act: s.act || 'idle' });
+      if (s.ort === 'hafen') { const b = by.hafen && by.hafen.ob, p = b && b.ufer ? b.ufer[1] : null; if (p) return { u: p[0], v: p[1], foot: b.land[0], act: s.act || 'idle' }; }
+      const o = by[s.ort].ob, fest = s.ort === 'nyc' ? [[1.42, .9], [1.42, .2], [1.42, -.3], [.62, 1.48], [-.8, 1.48], [-1.44, .7]].map(q => mk(o.u + q[0], o.v + q[1], {})).find(Boolean) || spots.find(q => q.id === 'nyc') : s.platz === 'vor' ? mk(o.u + .1, o.v + 1.3, {}) || mk(o.u + .5, o.v + 1.3, {}) : spots.find(q => q.id === (s.platz || s.ort));
+      return fest ? Object.assign({}, fest, s.act ? { act: s.act, back: 0 } : {}) : Object.assign(startPlatz(), { act: 'idle' }); };
+    FIG.fuehr = {
+      ort: () => [Mx.u, Mx.v], start: () => { const p = startPlatz(); return [p.u, p.v]; },
+      los() { over = null; focus = null; if (Nx.st !== 'pet') { Nx.st = 'sit'; Nx.t0 = clock(); Nx.dur = 3; } Nx.fled = 0; Nx.mode = ''; hearts.length = 0; },
+      zu(s, sofort) { const sp = platzVon(s), t = clock(); Mx.hi = 0; notes.length = 0;
+        if (sofort) { setzt(Mx, sp); Mx.st = 'act'; Mx.act = sp.act || 'idle'; Mx.t0 = t; Mx.dur = Mx.act === 'wave' ? 2.6 : 1e9; Mx.walk = 0; Mx.away = !!sp.back; }
+        else if (Math.hypot(Mx.u - sp.u, Mx.v - sp.v) < .05) { Mx.at = sp; Mx.dest = sp; Mx.path = []; Mx.i = 0; Mx.st = 'act'; Mx.act = sp.act || 'idle'; Mx.t0 = t; Mx.dur = Mx.act === 'wave' ? 2.6 : 1e9; Mx.away = !!sp.back; } /* steht schon dort */
+        else { go(Mx, sp); Mx.speed = clamp(kuerz(Mx, 6) / 1.35, 1.1, 4.4); Mx.st = 'go'; }
+        /* Noxi läuft mit und setzt sich daneben */
+        const cu = x => clamp(x, ext[0] + .12, ext[2] - .12), cv = y => clamp(y, ext[1] + .12, ext[3] - .12), hf = s.ort === 'hafen' && by.hafen.ob && by.hafen.ob.ufer;
+        const nb = hf ? { u: hf[0][0], v: hf[0][1], foot: by.hafen.ob.land[1] } : mk(cu(sp.u + .62), cv(sp.v + .1), {}) || mk(cu(sp.u - .62), cv(sp.v + .1), {}) || { u: sp.foot[0], v: sp.foot[1], foot: sp.foot, street: 1 };
+        if (sofort) { setzt(Nx, nb); Nx.st = 'sit'; Nx.t0 = t; Nx.dur = 4; } else if (Math.hypot(Nx.u - nb.u, Nx.v - nb.v) < .05) { Nx.at = nb; Nx.dest = nb; } else { go(Nx, nb); Nx.speed = clamp(kuerz(Nx, 5.4) / 1.6, .9, 3.8); Nx.st = 'walk'; Nx.goal = 'sit'; Nx.fled = 0; } },
+      tu(act) { if (!act || Mx.st !== 'act' || Mx.act === act) return; Mx.act = act; Mx.t0 = clock(); Mx.dur = act === 'wave' ? 2.6 : 1e9; Mx.away = false; },
+      miau() { if (Nx.st === 'walk') return; Nx.st = 'pet'; Nx.kind = 'chirp'; Nx.t0 = clock(); Nx.dur = 2; Nx.after = 'sit'; }, /* sie meldet sich kurz, zählt nicht als Streicheln */
+      bildN(cv2, t, still, a) { if (!cv2 || !cv2.getContext) return; const g = cv2.getContext('2d'), S2 = cv2.width; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, S2, S2); g.save(); g.beginPath(); g.arc(S2 / 2, S2 / 2, S2 / 2, 0, 6.2832); g.clip(); g.fillStyle = root.hasAttribute('data-night') ? '#5A61A8' : '#F4E6CC'; g.fillRect(0, 0, S2, S2);
+        const ruft = !still && a < 2; drawN(g, S2 * .5, S2 * 1.42, S2 * 1.85, { t, a: still ? 1 : a, ph: 0, right: true, big: 1, sx: -1e5, bare: 1, pose: ruft ? 'pet' : 'sit', kind: ruft ? 'chirp' : '' }); g.restore(); },
+      streicheln() { if (Nx.st !== 'walk') pet('city'); },
+      frei() { const t = clock(); Mx.speed = .78; Nx.speed = .7; if (Mx.st === 'act') { Mx.t0 = t; Mx.dur = reduced.matches ? 1e9 : 2.4; } if (Nx.st === 'sit' || Nx.st === 'groom') { Nx.t0 = t; Nx.dur = reduced.matches ? 1e9 : 3; } },
+      bild(cv2, t, still, redet, winkt) { if (!cv2 || !cv2.getContext) return; const g = cv2.getContext('2d'), S2 = cv2.width; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, S2, S2); g.save(); g.beginPath(); g.arc(S2 / 2, S2 / 2, S2 / 2, 0, 6.2832); g.clip(); g.fillStyle = root.hasAttribute('data-night') ? '#3A3F7A' : '#F4E6CC'; g.fillRect(0, 0, S2, S2);
+        drawM(g, S2 * .46, S2 * 1.42, S2 * 1.5, { t, ph: 0, walk: 0, right: true, hi: still ? 0 : winkt || 0, talk: still ? 0 : redet ? 1 : .2, bust: 1 }); g.restore(); } };
   })(); /* Ende der Figuren */
 
   /* ---------- Hafen, Überfahrt und Angebotsinsel ----------
@@ -12542,7 +12694,7 @@ HAFEN.modell('messehalle', K => {
     /* ----- Szene wechseln ----- */
     const melde = () => { if (!ort) return; ort.innerHTML = o.insel ? '<span lang="de">Du bist auf der Angebotsinsel: sieben Orte, sechs davon mit einer Demo zum Ausprobieren. Die Fähre bringt dich zurück in die Stadt.</span><span lang="en">You are on the showcase island: seven places, six of them with a demo to try. The ferry takes you back to the city.</span>' : '<span lang="de">Du bist zurück in der Stadt.</span><span lang="en">You are back in the city.</span>'; };
     function wechsel(on, still) {
-      on = !!on; if (o.insel === on) return; o.insel = on;
+      on = !!on; if (o.insel === on) return; if (TR.on) TR.ende(true); o.insel = on;
       PL.length = 0; (on ? INSEL : STADT).forEach(p => PL.push(p)); LINKS = on ? [] : LINKS0;
       STADT.concat(INSEL).forEach(p => { const da = PL.includes(p); p.pin.hidden = !da; p.pin.classList.toggle('is-off', !da); p.pin.classList.remove('is-on', 'is-thru'); p.thru = false; p.gx = null; });
       host.classList.toggle('is-insel', on); root.classList.toggle('hf-insel', on);
@@ -12582,7 +12734,7 @@ HAFEN.modell('messehalle', K => {
     function los(ziel, von) {
       const hin = ziel !== 'stadt'; if (fahrt || o.insel === hin || state.cur || state.busy || state.sw) return;
       if (BLATT.on()) { BLATT.close(); setTimeout(() => los(ziel, von), 300); return; }
-      if (!state.city) return;
+      if (!state.city) return; if (TR.on) TR.ende(true, 'Fähre');
       const tast = !!(von && von.matches && (() => { try { return von.matches(':focus-visible'); } catch (e) { return false; } })());
       { const r = host.getBoundingClientRect(); if (r.top < -40 || r.top > innerHeight * .5) host.scrollIntoView({ block: 'nearest', behavior: 'auto' }); }
       FIG.away(); sel = null; hover = null; frame.classList.remove('is-over'); show(null);
@@ -12771,6 +12923,160 @@ HAFEN.modell('messehalle', K => {
        (mit vier Knöpfen fällt das eher auf als mit dreien): Dann wird einmal neu ausgemessen. */
     { const i0 = [intro.offsetWidth, intro.offsetHeight]; if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(() => { if (state.city && !fahrt && !state.cur && (intro.offsetWidth !== i0[0] || intro.offsetHeight !== i0[1])) size(); }, () => {}); }
     return o;
+  })();
+
+  /* ---------- Führung ----------
+     Ich zeige die Stadt wie in einem Story-Game: Die Figur läuft voraus, Noxi läuft mit, die Kamera folgt, unten steht das Dialogfeld (.tr).
+     Freiwillig: Beim ersten Besuch lädt die Karte dazu ein (.xw-lad), später startet sie im Steckbrief, in der Karte «So geht's» oder über die Adresse #tour.
+     HALTE ist die Route. Jeder Halt ist ein Balken in der Leiste und hat eine oder mehrere Seiten (s). Je Seite: ort (Gebäude, das gezeigt wird), platz (wo ich
+     dort stehe: Kennung aus spots, sonst vor dem Gebäude), act (was ich dort tue), de und en (Text), mehr (zweiter Knopf). Ein Text ändert sich nur hier.
+     Bedienung: Knöpfe, Pfeiltasten, Wischen im Dialogfeld, Balken antippen, Esc oder «Tour beenden». Ein Projekt, das von hier aus geöffnet wird, führt beim
+     Schliessen an dieselbe Stelle der Führung zurück. Gemerkt wird nur, dass die Einladung erledigt ist (mk.tour im Browser). */
+  (() => {
+    const el = doc.getElementById('tr'), lad = doc.getElementById('xw-lad'); if (!el || !lad || !FIG.fuehr) return;
+    const LI = 'https://www.linkedin.com/in/marius-alexander-oskar-koenig/';
+    const HALTE = [
+      { n: ['Willkommen', 'Welcome'], s: [
+        { act: 'wave', de: 'Willkommen in meiner Welt! Ich zeige dir kurz, womit ich mich so beschäftige und was du hier alles findest.', en: 'Welcome to my world! Let me quickly show you what I’m working on and what you can find here.' },
+        { de: 'Falls du mehr über mich wissen willst: Du findest mich hier in der Stadt. Klick mich einfach an, dann siehst du meinen Steckbrief. Noch mehr steht auf LinkedIn.', en: 'If you’d like to know more about me: you’ll find me running around the city. Just click me to see my profile. There’s more on LinkedIn.', mehr: { de: 'LinkedIn', en: 'LinkedIn', url: LI } }] },
+      { n: ['PartyUp', 'PartyUp'], ort: 'partyup', s: [
+        { de: 'Damit ab zu meinen eigenen Projekten. Das mit Abstand grösste ist PartyUp, das ich seit 2023 selbst aufbaue.', en: 'On to my own projects. The biggest one by far is PartyUp, which I’ve been building myself since 2023.' },
+        { de: 'Angefangen hat es mit einem Gespräch unter Kollegen, im Ausgang: Es kann doch nicht sein, dass es keinen Ort gibt, wo man direkt sieht, was heute läuft.', en: 'It started with a conversation with friends on a night out: how can there be no place where you can see straight away what’s on tonight?' },
+        { de: 'Ursprünglich wollte ich nur ein paar Events auflisten. Daraus ist eine riesige Infrastruktur entstanden: eine App, die weit über simple Listen hinausgeht, mit automatischen Imports und einer Partnerschaft mit Eventfrog.', en: 'At first I only wanted to list a few events. It grew into a huge infrastructure: an app that goes far beyond simple lists, with automatic imports and a partnership with Eventfrog.' },
+        { de: 'Dazu kamen Dashboards für die Auswertung, eine Chrome-Extension für den Event-Import, Skripte für die nächtliche Wartung und einiges mehr.', en: 'Then came dashboards for analytics, a Chrome extension for importing events, nightly maintenance scripts and quite a bit more.' }] },
+      { n: ['SortUp', 'SortUp'], ort: 'sortup', s: [
+        { act: 'wave', de: 'Um etwas Abwechslung zu haben, läuft seit 2026 auch SortUp: ein Scanner, der dir schnell den Wert deiner Yu-Gi-Oh!- und Pokémon-Karten zeigt und dir hilft, deine Sammlung zu sortieren.', en: 'For a change of scenery there’s also SortUp, since 2026: a scanner that quickly shows you what your Yu-Gi-Oh! and Pokémon cards are worth and helps you sort your collection.' }] },
+      { n: ['Homelab', 'Homelab'], ort: 'homelab', s: [
+        { de: 'Im Sommer 2026 habe ich durch den Uni-Kurs zu Computernetzwerken das Homelabbing entdeckt. Seitdem betreibe ich meinen eigenen Server.', en: 'In summer 2026 a university course on computer networks got me into homelabbing. I’ve been running my own server ever since.' },
+        { de: 'Darauf laufen immer mehr meiner Projekte. Und er ermöglicht mir Dinge, für die vorher immer mein PC hätte laufen müssen.', en: 'More and more of my projects run on it. And it lets me do things that used to need my PC running all the time.' }] },
+      { n: ['Games', 'Games'], ort: 'exponential-power', s: [
+        { platz: 'vor', act: 'idle', de: 'Auch für Videospiele begeistere ich mich. Wenn ich mal Pause von meinen geschäftlichen Projekten brauche, bastle ich hin und wieder selbst an einem.', en: 'I’m also into video games. When I need a break from my business projects, I like to tinker with one of my own.' },
+        { platz: 'vor', act: 'think', de: 'Exponential Power war das erste seit Jahren: Zehn Jahre nach meinem ersten Unity-Spiel wollte ich es nochmal versuchen. Das Konzept hat mich in der Realität dann aber weniger überzeugt als in meiner Vorstellung.', en: 'Exponential Power was my first in years: ten years after my first Unity game I wanted to give it another go. In reality, though, the concept convinced me less than it had in my head.' },
+        { ort: 'mypocketfactory', platz: 'arcade', de: 'Darum habe ich daneben MyPocketFactory gestartet und dort wesentlich mehr Zeit investiert.', en: 'So I started MyPocketFactory alongside it and have put far more time into that one.' },
+        { ort: 'mypocketfactory', platz: 'arcade', de: 'Mein Ziel: den Spass von Satisfactory aufs Handy bringen, damit du auch unterwegs an einer gigantischen Fabrik bauen kannst. Noch nicht veröffentlicht, aber das kommt vielleicht bald :D', en: 'My goal: bring the fun of Satisfactory to your phone, so you can work on a gigantic factory on the go. Not released yet, but maybe soon :D' }] },
+      { n: ['MariusOS', 'MariusOS'], ort: 'mariusos', s: [
+        { act: 'idle', de: 'Ein letztes interessantes Projekt von 2026 ist MariusOS. Wie du siehst, läuft bei mir recht viel gleichzeitig. Ein bisschen mehr Organisation konnte also nicht schaden.', en: 'One last interesting project from 2026 is MariusOS. As you can see, I have quite a lot going on at once. A little more organisation couldn’t hurt.' },
+        { act: 'idle', de: 'Zuerst war es nur eine etwas übertriebene To-do-Liste. Mit der Zeit wurde daraus ein Begleiter für meinen ganzen Alltag: Notizen, Einkaufslisten, Kühlschrank-Inventar, Makro-Tracking und vieles mehr.', en: 'At first it was just a slightly over-the-top to-do list. Over time it became a companion for my whole day: notes, shopping lists, fridge inventory, macro tracking and much more.' }] },
+      { n: ['Noxi', 'Noxi'], s: [ /* bei: Standort ohne hervorgehobenes Gebäude. nah: Kamera auf die Figuren. wer: Noxi spricht, mit ihrem Porträt. */
+        { bei: 'mariusos', nah: 1, act: 'idle', wer: 'Noxi', de: 'Miau.', en: 'Meow.' },
+        { bei: 'mariusos', nah: 1, act: 'idle', de: 'Apropos Begleiter. Das ist Noxi. Sie leistet mir bei Nachtschichten Gesellschaft, erinnert mich an meine Pausen und übernimmt gelegentlich die Tastatur.', en: 'Speaking of companions. This is Noxi. She keeps me company on night shifts, reminds me to take my breaks and occasionally takes over the keyboard.' }] },
+      { n: ['Studium', 'Studies'], ort: 'campus', s: [
+        { act: 'idle', de: 'Damit genug zu meinen eigenen Projekten. Hier am Rand findest du noch zwei aus dem Studium, beide in der Dreiergruppe entstanden.', en: 'Enough about my own projects. Over here at the edge are two from my studies, both done in a group of three.' },
+        { ort: 'casino', act: 'idle', de: 'Das eine ist die Datenbank einer erfundenen Casino-Kette, von der Planung bis zur Umsetzung.', en: 'One is the database of a made-up casino chain, from planning to implementation.' },
+        { ort: 'nyc', act: 'idle', de: 'Das andere ist eine zwölfwöchige statistische Auswertung: sämtliche protokollierten Verkehrsunfälle in New York City von 2023 bis 2025.', en: 'The other is a twelve-week statistical analysis: every recorded traffic crash in New York City from 2023 to 2025.' }] },
+      { n: ['Fähre', 'Ferry'], ort: 'hafen', s: [
+        { act: 'wave', de: 'Suchst du jemanden, der für dich oder dein Unternehmen IT-Lösungen umsetzt? Dann lohnt sich ein Klick auf die Fähre hier. Sie bringt dich zur Angebotsinsel mit Projekten, die ich gerne auf Anfrage realisiere.', en: 'Looking for someone to build IT solutions for you or your business? Then the ferry here is worth a click. It takes you to the showcase island with projects I’d be happy to build on request.', mehr: { de: 'Zur Insel fahren', en: 'Sail to the island' } }] },
+      { n: ['Bis bald', 'See you'], s: [
+        { act: 'wave', de: 'Damit verabschiede ich mich fürs Erste. Schau dich ein bisschen um und entdecke meine Welt :D Diese kleine Führung kannst du jederzeit nochmal anschauen: Klick einfach auf mich.', en: 'That’s it from me for now. Have a look around and discover my world :D You can watch this little tour again any time: just click me.', vor: { de: 'Welt entdecken', en: 'Explore the world' } }] }
+    ];
+    const SEITEN = []; HALTE.forEach((h, i) => h.s.forEach((s, j) => SEITEN.push(Object.assign({ halt: i, nr: j, von: h.s.length, ort: h.ort || null }, s))));
+    const bar = $('.tr-bar', el), text = $('.tr-text', el), wo = $('.tr-wo span', el), wer = $('.tr-wo b', el), laut = $('[data-tr-f="laut"]', el), bZur = $('.tr-zur', el), bVor = $('.tr-vor', el), bMehr = $('.tr-mehr', el), mid = $('.tr-mid', el), face = $('.tr-face', el), ladFace = $('.xw-face', lad);
+    const L = () => root.dataset.lang === 'en' ? 'en' : 'de', li = () => L() === 'en' ? 1 : 0;
+    /* ----- Zählen (zaehler.js, Umami): ohne Namen und ohne Kennung. Gemeldet wird: Einladung gezeigt, weggeklickt, gestartet (von wo), jede Seite, die mindestens eine
+       Sekunde stand (je Durchgang einmal), geöffnetes Projekt und am Schluss einmal «beendet» mit Art, letzter Seite, Zahl der gelesenen Seiten und Dauer. Wird das
+       Fenster geschlossen, geht «beendet» beim Verlassen noch hinaus (pagehide). Kommt es auf einem Handy nicht an, bleibt die letzte gemeldete Seite. ----- */
+    const melde = (was, daten) => { if (window.mkMelde) window.mkMelde('Führung: ' + was, daten); };
+    const nameVon = n => String(n + 1).padStart(2, '0') + ' ' + HALTE[SEITEN[n].halt].n[0] + (SEITEN[n].von > 1 ? ' ' + (SEITEN[n].nr + 1) + '/' + SEITEN[n].von : '');
+    const LOG = { gelesen: new Set(), uhr: 0, zeit: 0, ab: 0, sprung: false, zu: true, lad: false,
+      los(von) { this.gelesen.clear(); this.zeit = 0; this.ab = performance.now(); this.sprung = false; this.zu = false; melde('gestartet', { von }); },
+      seite() { clearTimeout(this.uhr); const n = at; this.uhr = setTimeout(() => { if (!TR.on || at !== n || doc.hidden || this.gelesen.has(n)) return; this.gelesen.add(n); melde('Seite', { seite: nameVon(n) }); }, 1000); },
+      ende(wie) { clearTimeout(this.uhr); if (this.zu) return; this.zu = true; if (!doc.hidden && this.ab) this.zeit += performance.now() - this.ab;
+        melde('beendet', { wie: at === SEITEN.length - 1 && wie !== 'Fähre' ? 'fertig' : wie, seite: nameVon(at), gelesen: this.gelesen.size, gesprungen: this.sprung ? 'ja' : 'nein', sekunden: Math.round(this.zeit / 1000) }); } };
+    doc.addEventListener('visibilitychange', () => { if (!TR.on) return; if (doc.hidden) { if (LOG.ab) LOG.zeit += performance.now() - LOG.ab; LOG.ab = 0; } else { LOG.ab = performance.now(); LOG.seite(); } });
+    addEventListener('pagehide', () => { if (TR.on) LOG.ende(state.cur ? 'Seite verlassen aus Projekt' : 'Seite geschlossen'); });
+    let at = 0, voll = '', nTxt = 0, tTxt = 0, raus = 0, seit = 0, warte = 0;
+
+    HALTE.forEach((h, i) => { const l = doc.createElement('li'), b = doc.createElement('button'); b.type = 'button'; b.append(doc.createElement('i')); b.addEventListener('click', () => { LOG.sprung = true; zeig(SEITEN.findIndex(s => s.halt === i)); }); l.append(b); bar.append(l); });
+
+    /* ----- Text: läuft Zeichen für Zeichen ein. Der ganze Satz steht von Anfang an im Feld (der Rest unsichtbar), damit keine Zeile springt. ----- */
+    const tippen = () => { text.textContent = ''; const a = doc.createElement('span'), b = doc.createElement('span'); a.textContent = voll.slice(0, nTxt); b.className = 'zu'; b.textContent = voll.slice(nTxt); text.append(a, b); };
+    const wink = x => clamp(Math.min(x, 1.9 - x) * 5, 0, 1); /* im Porträt: kurz winken */
+    const redet = () => TR.on && nTxt < voll.length;
+    const fertig = () => { nTxt = voll.length; tippen(); el.classList.add('is-fertig'); };
+    const lauf = () => { raus = 0; if (!TR.on || nTxt >= voll.length) return; const n = Math.min(voll.length, Math.floor((performance.now() - tTxt) / 17)); if (n !== nTxt) { nTxt = n; tippen(); } if (nTxt >= voll.length) { el.classList.add('is-fertig'); return; } raus = requestAnimationFrame(lauf); };
+    const sag = (t, sofort) => { cancelAnimationFrame(raus); voll = t; laut.textContent = t; el.classList.remove('is-fertig'); if (sofort || reduced.matches) { fertig(); return; } nTxt = 0; tTxt = performance.now(); tippen(); lauf(); };
+    /* Das Feld ist auf jeder Seite gleich hoch: Gemessen wird der längste Text bei der jetzigen Breite. So stehen die Knöpfe immer am selben Ort. */
+    const masse = () => { const keep = text.innerHTML; text.style.minHeight = ''; let h = 0; SEITEN.forEach(s => { text.textContent = s[L()]; h = Math.max(h, text.offsetHeight); }); text.innerHTML = keep; text.style.minHeight = h + 'px'; };
+
+    /* ----- Kamera: holt den Ort in die Mitte des freien Stücks über dem Dialogfeld ----- */
+    const ziel = s => { const f = FIG.fuehr.ort();
+      if (s.nah) return { u: f[0] + .2, v: f[1], z: .42, k: wide ? 2.5 : 2.6, nah: 1 };
+      if (!s.ort) { if (s.halt) return null; const z = FIG.fuehr.start(); return { u: z[0], v: z[1], z: .5, k: wide ? 1.7 : 1.45 }; } /* Anfang: bei mir. Ende: die ganze Stadt. */
+      const o = by[s.ort].ob, c0 = s.ort === 'hafen' && o.heim ? o.heim : [o.u, o.v]; return { u: c0[0], v: c0[1] + (s.ort === 'hafen' ? 0 : .35), z: o.m.h * .34, k: wide ? 1.95 : 1.75 }; };
+    const blick = s => { const z = ziel(s), oben = wide && root.classList.contains('is-full') && topBar ? topBar.offsetHeight + 34 : 30, unten = Math.max(oben + 90, H - el.offsetHeight - 34), my = (oben + unten) / 2;
+      if (!z) { /* die ganze Stadt, so gross, wie sie über dem Dialogfeld Platz hat */ const b = bounds, sc = Math.min((W - 24) / (b[2] - b[0]), (unten - oben - 30) / (b[3] - b[1])); return wide ? { sc, ox: W / 2 - (b[0] + b[2]) / 2 * sc, oy: my + 14 - (b[1] + b[3]) / 2 * sc } : { sc, ox: W / 2 - (b[0] + b[2]) / 2 * sc, oy: my + 14 - (b[1] + b[3]) / 2 * sc }; }
+      const sc = clamp(Math.min(home.sc * z.k, (unten - oben) / (z.nah ? 2.05 : 3.1)), home.sc * .8, home.sc * ZMAX); return { sc, ox: W / 2 - (z.u * B[0] + z.v * B[2]) * sc, oy: my + sc * .12 - (z.u * B[1] + z.v * B[3] - z.z * B[4]) * sc }; };
+    const fahr = sofort => { const s = SEITEN[at], dann = () => { if (TR.on && SEITEN[at] === s) camTo(blick(s), sofort ? 0 : 760); };
+      an = null; spinTo = null;
+      if (wide && DREH.gedreht()) DREH.fahr(VW.th, DREH.n0, sofort ? 0 : 380, dann);
+      else if (!wide && Math.abs(th - V.th) > .4) { if (sofort || reduced.matches) { turn(V.th); dann(); } else { spinTo = { a: th, b: V.th, t0: performance.now(), dur: 300, then: dann }; wake(); } }
+      else dann(); };
+
+    /* ----- eine Seite zeigen ----- */
+    function zeig(n, sofort) {
+      if (!TR.on || n < 0) return; if (n >= SEITEN.length) { ende(false, 'fertig'); return; }
+      const alt = SEITEN[at], neu = SEITEN[n], erst = !seit; at = n; seit = performance.now(); hover = null; sel = neu.ort; { const a = doc.activeElement; if (a && a.classList && a.classList.contains('xw-pin')) a.blur(); }
+      root.classList.toggle('tour-alle', !neu.ort && !neu.nah); TR.nah = !!neu.nah; root.classList.toggle('tour-nah', TR.nah); el.classList.toggle('is-noxi', !!neu.wer); inhalt(sofort); LOG.seite();
+      if (neu.ort === 'sortup') cheer();
+      const anders = erst || sofort || alt.ort !== neu.ort || alt.bei !== neu.bei || alt.platz !== neu.platz || (alt.halt !== neu.halt);
+      if (anders) { FIG.fuehr.zu(neu, sofort || reduced.matches); fahr(sofort); } else FIG.fuehr.tu(neu.act); if (neu.wer) FIG.fuehr.miau();
+      if (reduced.matches) draw(now()); else wake();
+    }
+    /* was im Dialogfeld steht (auch nach einem Sprachwechsel) */
+    function inhalt(sofort) { const s = SEITEN[at], l = L(), k = li();
+      [text, wo, bMehr, $('[data-tr-f="vor"]', bVor)].forEach(e => { e.lang = l; }); /* mit Sprachkennzeichnung macht auch der Dialog beim Umschalten den Entschlüsselungs-Effekt mit (scrambleIn) */
+      wer.textContent = s.wer || 'Marius'; wo.textContent = HALTE[s.halt].n[k]; wo.hidden = wer.textContent === wo.textContent; sag(s[l], sofort);
+      $$('button', bar).forEach((b, i) => { b.style.setProperty('--f', i < s.halt ? 1 : i > s.halt ? 0 : (s.nr + 1) / s.von); if (i === s.halt) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); b.title = HALTE[i].n[k]; b.setAttribute('aria-label', (k ? 'Stop ' : 'Halt ') + (i + 1) + ': ' + HALTE[i].n[k]); });
+      bZur.disabled = at === 0; $('[data-tr-f="vor"]', bVor).textContent = s.vor ? s.vor[l] : k ? 'Next' : 'Weiter';
+      const p = s.mehr ? s.mehr[l] : s.ort && !by[s.ort].sheet ? (k ? 'View ' : '') + nameOf(s.ort).replace(/ in New York City$/, ' in NYC') + (k ? '' : ' ansehen') : ''; bMehr.hidden = !p; bMehr.textContent = !p || wide ? p : W < 340 && s.ort ? (s.mehr ? (k ? 'To the island' : 'Zur Insel') : k ? 'View' : 'Ansehen') : s.mehr ? p : k ? 'View project' : 'Projekt ansehen'; if (p) bMehr.setAttribute('aria-label', p); }
+
+    /* ----- Anfang und Ende ----- */
+    const gesehen = () => { store.set('mk.tour', '1'); card.classList.remove('is-lad'); };
+    function start(von) {
+      if (TR.on || !state.city || state.cur || state.busy || state.sw || busy || HF.insel) return;
+      gesehen(); clearTimeout(warte); swayStop(); FIG.away(); sel = null; hover = null; frame.classList.remove('is-over', 'is-who'); show(null);
+      TR.on = true; seit = 0; at = 0; root.classList.add('tour-on', 'tour-alle'); scrollTo(0, 0);
+      el.hidden = false; if (!sec.classList.contains('is-over')) { root.classList.add('tour-frei'); size(); } /* steht der Einstieg über der Stadt (Handy, Tablet), gibt er seinen Platz frei */
+      LOG.los(von || 'Link'); masse(); FIG.fuehr.los(); zeig(0); bVor.focus({ preventScroll: true });
+    }
+    function ende(still, wie) {
+      if (!TR.on) return; LOG.ende(wie || 'anderer Bereich'); TR.on = false; TR.nah = false; cancelAnimationFrame(raus); raus = 0; an = null; spinTo = null; sel = null; hover = null; const hatte = el.contains(doc.activeElement); el.hidden = true;
+      const frei = root.classList.contains('tour-frei'); root.classList.remove('tour-on', 'tour-alle', 'tour-nah', 'tour-frei'); FIG.fuehr.frei();
+      if (frei) { size(); if (!still) Object.assign(cam, { sc: home.sc, ox: home.ox, oy: home.oy }); tools(); draw(now()); } else if (!still) camTo({ sc: home.sc, ox: home.ox, oy: home.oy }, 620);
+      if (hatte && !still) { const b = $('.xw-card-0 [data-tr-start]:not(.xw-go)', card); if (b && b.offsetParent) b.focus({ preventScroll: true }); }
+      wake(); }
+    /* einen Ort aus der Führung heraus öffnen: Projekt und Blatt führen hierher zurück, die Fähre beendet die Führung (siehe los im Hafen) */
+    const ort = id => { const pl = by[id]; if (!pl || busy) return; if (!pl.hf) melde('Projekt geöffnet', { projekt: id }); open(id); };
+    const mehr = () => { const s = SEITEN[at]; if (s.mehr && s.mehr.url) window.open(s.mehr.url, '_blank', 'noopener'); else if (s.ort) ort(s.ort); };
+
+    /* ----- Bedienung ----- */
+    const frei = () => TR.on && !state.cur && !state.busy && !state.sw && !busy && !BLATT.on() && !root.classList.contains('vr-on');
+    bVor.addEventListener('click', () => { if (frei()) zeig(at + 1); }); bZur.addEventListener('click', () => { if (frei()) { zeig(at - 1); if (bZur.disabled) bVor.focus({ preventScroll: true }); } }); bMehr.addEventListener('click', () => { if (frei()) mehr(); });
+    $('[data-tr-ende]', el).addEventListener('click', () => ende(false, 'Tour beenden'));
+    let wisch = null, gewischt = 0;
+    mid.addEventListener('click', () => { if (performance.now() - gewischt < 400 || !frei()) return; if (redet()) fertig(); else zeig(at + 1); }); /* Klick ins Feld: erst den Satz fertig, dann weiter */
+    el.addEventListener('touchstart', ev => { wisch = ev.touches.length === 1 ? [ev.touches[0].clientX, ev.touches[0].clientY] : null; }, { passive: true });
+    el.addEventListener('touchend', ev => { if (!wisch || !frei()) return; const q = ev.changedTouches[0], dx = q.clientX - wisch[0], dy = q.clientY - wisch[1]; wisch = null; if (Math.abs(dx) < 46 || Math.abs(dx) < Math.abs(dy) * 1.4) return; gewischt = performance.now(); if (ev.cancelable) ev.preventDefault(); if (dx < 0) { if (at < SEITEN.length - 1) zeig(at + 1); } else if (at) zeig(at - 1); });
+    doc.addEventListener('keydown', ev => { if (!frei() || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return; const k = ev.key;
+      if (k === 'ArrowRight' || k === 'PageDown') { if (at < SEITEN.length - 1) zeig(at + 1); } else if (k === 'ArrowLeft' || k === 'PageUp') { if (at) zeig(at - 1); } else if (k === 'Escape') ende(false, 'Tour beenden');
+      else if ((k === 'Enter' || k === ' ') && (doc.activeElement === doc.body || !doc.activeElement)) zeig(at + 1); else return;
+      ev.preventDefault(); ev.stopPropagation(); }, true);
+    doc.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-tr-start],[data-tr-nein]'); if (!b) return; if (b.hasAttribute('data-tr-nein')) { gesehen(); melde('weggeklickt'); wake(); return; } start(b.closest('.xw-lad') ? 'Einladung' : b.closest('.xw-card-m') ? 'Steckbrief' : 'Karte'); });
+    hooks.lang.push(() => { if (TR.on) { masse(); inhalt(true); } });
+
+    Object.assign(TR, { start, ende, redet,
+      klick(fig, id) { if (fig === 'noxi') FIG.fuehr.streicheln(); else if (fig === 'post') BLATT.open('links'); else if (!fig && id) ort(id); },
+      rahmen() { if (!TR.on) return; masse(); sel = SEITEN[at].ort; FIG.fuehr.zu(SEITEN[at], true); fahr(true); }, /* Fenster hat eine neue Grösse */
+      wieder() { sel = SEITEN[at].ort; hover = null; wake(); if (!reduced.matches) setTimeout(() => { if (frei()) bVor.focus({ preventScroll: true }); }, 700); }, /* zurück aus einem Projekt */
+      wahl: () => TR.on ? SEITEN[at].ort : null });
+    { const o1 = FIG.over, b1 = FIG.busy;
+      FIG.over = (t, sc, still) => { o1(t, sc, still); if (TR.on) FIG.fuehr[SEITEN[at].wer ? 'bildN' : 'bild'](face, t, still, SEITEN[at].wer ? t - seit / 1000 : redet(), SEITEN[at].ort || SEITEN[at].nah ? 0 : wink(t - seit / 1000)); else if (card.classList.contains('is-lad') && !card0.hidden && !HF.insel) { if (!LOG.lad && !state.cur && !BLATT.on()) { LOG.lad = true; melde('Einladung gezeigt'); } FIG.fuehr.bild(ladFace, t, still, false, wink(t % 7)); } };
+      FIG.busy = () => TR.on || b1(); }
+
+    /* Einladung beim ersten Besuch, dazu die Adresse #tour */
+    if (store.get('mk.tour') !== '1') card.classList.add('is-lad');
+    const adr = () => { if (location.hash !== '#tour') return; try { history.replaceState(hs(), '', homeUrl()); } catch (e) { /* Adresse bleibt stehen */ } lastHash = location.hash; let n = 0; const los = () => { if (TR.on) return; if (introOn || introT === -1 || !sized || state.cur || state.busy) { if (n++ < 60) warte = setTimeout(los, 120); return; } start(); }; warte = setTimeout(los, reduced.matches ? 60 : 300); };
+    addEventListener('hashchange', adr); setTimeout(adr, 0);
   })();
 
   /* Start: Die Welt ist da, ausser die Adresse nennt die Liste oder der Verlauf sagt, dass das offene Projekt aus der Liste heraus geöffnet wurde. */
